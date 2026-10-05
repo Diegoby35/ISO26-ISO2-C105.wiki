@@ -8,6 +8,7 @@ Esta wiki es la guía de lectura de toda la documentación del proyecto.
 |---|---|---|
 | Diego Pérez Camacho | Coordinador | @Diegoby35 |
 | Pablo Santillana Fernandez | Colaborador | @pablosky40 |
+| Pablo Menchén Sánchez | Colaborador | @pabloMenchen06 |
 | Nombre Apellido | ... | @usuario |
 
 ## 1. Planificación (PUD)
