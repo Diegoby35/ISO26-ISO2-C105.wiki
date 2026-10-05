@@ -3,16 +3,6 @@ Proyecto de Ingeniería del Software II · Curso 2026/27 · Grupo C105
 
 Esta wiki es la guía de lectura de toda la documentación del proyecto.
 
-## Equipo
-| Miembro | Rol | GitHub |
-|---|---|---|
-| Diego Pérez Camacho | Coordinador | @Diegoby35 |
-| Óscar Puebla López | Secretario | @oskarpl06 |
-| Pablo Santillana Fernandez | Colaborador | @pablosky40 |
-| Pablo Menchén Sánchez | Colaborador | @pabloMenchen06 |
-| Ángel Sánchez-Mateos Camacho | Colaborator | @Angel35-2006 |
-| Carla Rodríguez Romero | Colaborator | @carlarr19
-| Nombre Apellido | ... | @usuario |
 
 ## 1. Planificación (PUD)
 - [[Requisitos funcionales y casos de uso]]
