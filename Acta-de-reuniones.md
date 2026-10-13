@@ -35,9 +35,7 @@
 | **Redactar Casos de Uso:** Bloque Administración e integración | Ángel | 13/10/2026 | #[Número] |
 | Redactar y publicar el Acta 01 en la Wiki | Pablo Santillana | 13/10/2026 | #[Número] |
 
-## Dudas para el profesor
 
-- Formato exacto del nombre del repositorio (el enunciado indica ISO26-ISO2-Grupo, pero el ejemplo usa 2025-ISO2-...).
 
 ## Próxima reunión
 
