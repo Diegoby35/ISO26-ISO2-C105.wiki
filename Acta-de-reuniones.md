@@ -1,6 +1,6 @@
 # Acta de reunión nº 01 — Reunión de arranque
 
-**Fecha:** 06/10/2026 · **Hora:** [hh:mm] – [hh:mm] · **Lugar/medio:** Presencial
+**Fecha:** 06/10/2026 ·  · **Lugar/medio:** Presencial
 **Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
 **Redacta el acta:** Pablo Santillana
 
