@@ -41,3 +41,6 @@
 
 **Fecha:** 13/10/2026
 **Objetivo:** Revisar que todos los Casos de Uso estén subidos al Kanban, juntar las partes del diagrama general en PlantUML y empezar a estimar tiempos para planificar las fases (Inicio, Elaboración, Construcción y Transición).
+
+
+# Acta de reunión nº 02
