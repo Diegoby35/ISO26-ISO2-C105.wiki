@@ -1,68 +1,111 @@
-# Acta de reunión nº 01 — Reunión de arranque
+# Acta de reunión nº 01 — Reunión de arranque y configuración de Git
 
-**Fecha:** 06/10/2026 · **Hora:** [hh:mm] – [hh:mm] · **Lugar/medio:** Discord
+**Fecha:** 06/10/2026 · **Hora:** 16:00-17:15 · **Lugar/medio:** ALU(Escuela Superior de Informatica)
 **Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
 **Redacta el acta:** Pablo Santillana
 
 ## Orden del día
 
-1. Presentación del equipo y asignación de roles.
-2. Herramientas de trabajo (agente IA y modelo, Visual Paradigm, comunicación).
-3. Funcionamiento del repositorio (Kanban, issues, Git Flow, colaboradores y Pull Requests).
-4. Reparto de tareas para la semana (asignación de bloques temáticos y desglose definitivo de los Requisitos Funcionales).
+1. Presentación del equipo y asignación de roles para el proyecto de ISO II.
+2. Configuración del entorno de estudiante (licencias UCLM y GitHub Education)[cite: 42].
+3. Metodología de trabajo colaborativo con Git y GitHub (Git Flow, ramas y Pull Requests)[cite: 42].
+4. Reparto de tareas para la semana (asignación de bloques temáticos y desglose definitivo de los Requisitos Funcionales)[cite: 42].
 
 ## Desarrollo y decisiones
 
 | ID | Decisión | Justificación |
 | :--- | :--- | :--- |
-| D01 | Roles base: Diego actúa como coordinador del repositorio y Pablo Santillana redacta las actas iniciales. | Organización interna del grupo. |
-| D02 | Agente IA: VS Code + GitHub Copilot. | Licencia UCLM gratuita y recomendación del enunciado. |
-| D03 | Gestión en GitHub: Todos los miembros pueden hacer Pull Requests a `develop`. Se obligará a añadir al menos un revisor por PR antes de fusionar. | Garantizar la revisión de código cruzada. |
-| D04 | Toda decisión se convierte en un issue asignado y una tarjeta del Kanban. | Asegurar la trazabilidad. |
-| D05 | Desglose de Requisitos y Casos de Uso: Se ha refinado la lista del enunciado hasta obtener un catálogo definitivo de **38 Requisitos Funcionales (RF)**. Cada miembro creará los Issues correspondientes a los RF de su bloque temático. | Aumentar el nivel de detalle y facilitar el desarrollo en iteraciones futuras. |
+| D01 | **Roles base:** Diego actúa como coordinador del repositorio y Pablo Santillana redacta las actas iniciales[cite: 42]. | Organización interna del grupo para la asignatura[cite: 42]. |
+| D02 | **Herramientas (Versión Estudiante):** Usaremos VS Code + GitHub Copilot, aprovechando el *GitHub Student Developer Pack* con nuestros correos de la UCLM (@alu.uclm.es)[cite: 42]. | Aprovechar las licencias académicas gratuitas recomendadas en el enunciado[cite: 42]. |
+| D03 | **Estrategia Git Flow Académica:** Para aprender a trabajar en equipo sin romper el código de los demás, nadie programará en `main` o `develop`. Cada miembro creará su propia rama `feature/nombre-tarea` para trabajar aislado[cite: 42]. | Aplicar la teoría de control de versiones de la asignatura[cite: 42]. |
+| D04 | **Pull Requests y Revisiones:** Todos los miembros harán Pull Requests hacia `develop`. Para practicar, será obligatorio añadir al menos a un compañero como revisor antes de fusionar el código[cite: 42]. | Fomentar la revisión de código cruzada y ayudarnos si alguien se atasca con un comando de Git[cite: 42]. |
+| D05 | **Desglose de Requisitos y Casos de Uso:** Se ha refinado la lista del enunciado hasta obtener un catálogo definitivo de **38 Requisitos Funcionales (RF)**. Cada miembro creará los Issues correspondientes a los RF de su bloque temático[cite: 42]. | Aumentar el nivel de detalle y facilitar el desarrollo en iteraciones futuras[cite: 42]. |
 
 ## Tareas asignadas (Semana del 6 de octubre)
 
 | Tarea (Bloque Temático y RFs Asignados) | Responsable | Fecha límite | Issue |
 | :--- | :--- | :--- | :--- |
-| Añadir a los miembros/profesor como colaboradores y configurar Kanban | Diego | 13/10/2026 | #[Número] |
-| **Bloque Paciente** (Citas y seguimiento): Redactar Issues del **RF01 al RF10** | Diego | 13/10/2026 | #[Número] |
-| **Bloque Médico** (Prescripción y agendas): Redactar Issues del **RF11 al RF17** | Oscar | 13/10/2026 | #[Número] |
-| **Bloque Realización** (Informes e imagen): Redactar Issues del **RF18 al RF21** | Carla | 13/10/2026 | #[Número] |
-| **Bloque Admisión** (Gestión de pacientes y citas): Redactar Issues del **RF23 al RF29** | Pablo Menchén | 13/10/2026 | #[Número] |
-| **Bloque Estadísticas y Auditoría:** Redactar Issues **RF22, RF31, RF34, RF35, RF37 y RF38** | Pablo Santillana | 13/10/2026 | #[Número] |
-| **Bloque Administración:** Redactar Issues de configuración e integración **RF32, RF33 y RF36** | Ángel | 13/10/2026 | #[Número] |
-| Redactar y publicar el Acta 01 en la Wiki | Pablo Santillana | 13/10/2026 | #[Número] |
+| Añadir a los miembros/profesor como colaboradores y configurar Kanban[cite: 42] | Diego[cite: 42] | 13/10/2026 | #[Número] |
+| **Bloque Paciente** (Citas y seguimiento): Redactar Issues del **RF01 al RF10**[cite: 42] | Diego[cite: 42] | 13/10/2026 | #[Número] |
+| **Bloque Médico** (Prescripción y agendas): Redactar Issues del **RF11 al RF17**[cite: 42] | Oscar[cite: 42] | 13/10/2026 | #[Número] |
+| **Bloque Realización** (Informes e imagen): Redactar Issues del **RF18 al RF21**[cite: 42] | Carla[cite: 42] | 13/10/2026 | #[Número] |
+| **Bloque Admisión** (Gestión de pacientes y citas): Redactar Issues del **RF23 al RF29**[cite: 42] | Pablo Menchén[cite: 42] | 13/10/2026 | #[Número] |
+| **Bloque Estadísticas y Auditoría:** Redactar Issues **RF22, RF31, RF34, RF35, RF37 y RF38**[cite: 42] | Pablo Santillana[cite: 42] | 13/10/2026 | #[Número] |
+| **Bloque Administración:** Redactar Issues de configuración e integración **RF32, RF33 y RF36**[cite: 42] | Ángel[cite: 42] | 13/10/2026 | #[Número] |
+| Redactar y publicar el Acta 01 en la Wiki[cite: 42] | Pablo Santillana[cite: 42] | 13/10/2026 | #[Número] |
 
-# Acta de reunión nº 02 — Priorización de Casos de Uso
+## Dudas para el profesor
+Creacion de ramas y estructuracion del sistema
 
-**Fecha:** 13/10/2026 · **Hora:** [hh:mm] – [hh:mm] · **Lugar/medio:** Discord
+# Acta de reunión nº 02 — Priorización de Casos de Uso y Diagrama Global
+
+**Fecha:** 13/10/2026 · **Hora:** 16:00-17:00 · **Lugar/medio:** ALU(Escuela Superior de Informatica)
 **Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
 **Redacta el acta:** Pablo Santillana
 
 ## Orden del día
 
-1. Revisión de los 38 Casos de Uso (CU) subidos al tablero Kanban.
+1. Revisión de los 38 Casos de Uso (CU) subidos al tablero Kanban por todos los miembros.
 2. **Priorización de todos los Casos de Uso (CU)** del sistema.
-3. Organización de tareas para la próxima iteración.
+3. Integración de los modelos individuales en un único diagrama global (Visual Paradigm).
+4. Organización de tareas para la próxima iteración (estimaciones de tiempo).
 
 ## Desarrollo y decisiones
 
 | ID | Decisión | Justificación |
 | :--- | :--- | :--- |
-| D01 | Revisión del Kanban: Se confirma que todos los miembros han creado los Issues de sus respectivos bloques temáticos y los han enlazado correctamente. | Mantener la trazabilidad del proyecto al día. |
-| **D02** | **Priorización de CUs: Se ha evaluado y asignado un nivel de prioridad a todos y cada uno de los Casos de Uso (CU) del repositorio.** | **Es un paso obligatorio para poder planificar qué CUs entrarán en la Fase de Elaboración (para definir la arquitectura) y cuáles se dejarán para la Fase de Construcción.** |
+| D01 | **Revisión del Kanban:** Se confirma que todos los miembros han creado los Issues de sus respectivos bloques temáticos con la plantilla correcta. | Mantener la trazabilidad del proyecto al día. |
+| **D02** | **Priorización de CUs:** Se ha evaluado y asignado un nivel de prioridad a todos los Casos de Uso mediante etiquetas (*labels*) en GitHub (Ej: `priority: high`, `priority: low`). | **Paso obligatorio para poder planificar qué CUs entrarán en la Fase de Elaboración (arquitectura base) y cuáles se dejarán para Construcción.** |
+| D03 | **Unificación del Diagrama:** Cada miembro dibujará su módulo y enviará su archivo `.vpp`. Diego (coordinador) se encargará de integrarlos todos en un único proyecto maestro de Visual Paradigm. | Consolidar la visión global del sistema y evitar conflictos al editar un mismo archivo simultáneamente. |
 
 ## Tareas asignadas (Semana del 13 de octubre)
 
 | Tarea | Responsable | Fecha límite | Issue |
 | :--- | :--- | :--- | :--- |
-| Actualizar las etiquetas (labels) de prioridad en los Issues de GitHub | Todos (en sus respectivos CUs) | 20/10/2026 | #[Número] |
-| Juntar las partes del diagrama general de Casos de Uso en PlantUML | Todos | 20/10/2026 | #[Número] |
+| Actualizar las etiquetas (*labels*) de prioridad en los Issues de GitHub | Todos (en sus respectivos CUs) | 20/10/2026 | #[Número] |
+| Exportar y enviar los diagramas individuales (`.vpp`) de cada bloque | Todos | 16/10/2026 | #[Número] |
+| Integrar los diagramas en un único proyecto global de Visual Paradigm | Diego | 20/10/2026 | #[Número] |
 | Redactar y publicar el Acta 02 en la Wiki | Pablo Santillana | 20/10/2026 | #[Número] |
 | Comenzar a estimar los tiempos de desarrollo para planificar las iteraciones | Todos | 20/10/2026 | #[Número] |
 
 ## Próxima reunión
 
 **Fecha:** 20/10/2026
-**Objetivo:** Revisar el diagrama global de PlantUML finalizado, revisar las estimaciones de tiempo y cerrar la planificación de la primera iteración de desarrollo.
+**Objetivo:** Aprobar el diagrama global de Visual Paradigm finalizado, debatir las estimaciones de tiempo propuestas por cada miembro y cerrar la planificación de la Iteración 1 (Fase de Elaboración).
+
+# Acta de reunión nº 03 — Reestructuración Cliente-Servidor y Planificación
+
+**Fecha:** 20/10/2026 · **Hora:** [hh:mm] – [hh:mm] · **Lugar/medio:** Discord
+**Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
+**Redacta el acta:** Pablo Santillana
+
+## Orden del día
+
+1. Revisión de las estimaciones de tiempo de los Casos de Uso.
+2. **Urgente:** Reestructuración de los Casos de Uso (CU) y del diagrama global hacia una arquitectura Cliente-Servidor (C/S).
+3. Aprobación final del diagrama general unificado.
+4. Cierre de la planificación de la primera iteración (Fase de Elaboración).
+
+## Desarrollo y decisiones
+
+| ID | Decisión | Justificación |
+| :--- | :--- | :--- |
+| **D01** | **Cambio de Arquitectura (Cliente-Servidor):** Tras indicaciones de la profesora, se abandona el enfoque monolítico. Todos los Casos de Uso se reestructurarán separando explícitamente las responsabilidades del Cliente (Frontend/Vista) y del Servidor (Backend/Lógica y BD). | Cumplir con los requisitos reales de evaluación de la asignatura para el diseño del sistema. |
+| **D02** | **Actualización de Issues en GitHub:** Cada miembro debe editar sus *Issues* actuales para reescribir los "Contratos e interfaces" y los "Criterios de aceptación" adaptándolos al modelo Cliente-Servidor (peticiones API, separación de cálculos, etc.). | Mantener la documentación y trazabilidad de los requisitos actualizada. |
+| D03 | **Actualización del Diagrama Global:** El diagrama de Visual Paradigm se modificará para incluir dos grandes bloques (límites del sistema): "Aplicación Cliente" y "Servidor Central", conectándolos entre sí. | Reflejar visualmente la arquitectura C/S exigida. |
+| D04 | **Estimaciones de Tiempo:** Se han debatido y fijado las horas estimadas para los Casos de Uso más críticos del sistema. | Necesario para poder repartir la carga de trabajo de forma realista. |
+| D05 | **Planificación Iteración 1:** Se acuerda qué Casos de Uso (de prioridad alta) entrarán en la primera iteración de desarrollo (Fase de Elaboración) para establecer la línea base de la nueva arquitectura. | Seguir la metodología iterativa del Proceso Unificado (PUD). |
+
+## Tareas asignadas (Semana del 20 de octubre)
+
+| Tarea | Responsable | Fecha límite | Issue |
+| :--- | :--- | :--- | :--- |
+| Editar y adaptar los Casos de Uso propios a la arquitectura Cliente-Servidor en GitHub | Todos | 27/10/2026 | #[Número] |
+| Actualizar el diagrama global en Visual Paradigm separando Frontend y Backend | Diego (Coordinador) / Todos | 27/10/2026 | #[Número] |
+| Actualizar los Issues en GitHub (Kanban) con los tiempos estimados | Todos | 27/10/2026 | #[Número] |
+| Redactar y publicar el Acta 03 en la Wiki | Pablo Santillana | 27/10/2026 | #[Número] |
+
+## Próxima reunión
+
+**Fecha:** 27/10/2026
+**Objetivo:** Revisar que todos los Casos de Uso estén correctamente adaptados a Cliente-Servidor, validar el diagrama de Visual Paradigm final y hacer seguimiento del inicio de la Iteración 1.
