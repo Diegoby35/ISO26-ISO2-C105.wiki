@@ -7,32 +7,32 @@
 ## Orden del día
 
 1. Presentación del equipo y asignación de roles para el proyecto de ISO II.
-2. Configuración del entorno de estudiante (licencias UCLM y GitHub Education)[cite: 42].
-3. Metodología de trabajo colaborativo con Git y GitHub (Git Flow, ramas y Pull Requests)[cite: 42].
-4. Reparto de tareas para la semana (asignación de bloques temáticos y desglose definitivo de los Requisitos Funcionales)[cite: 42].
+2. Configuración del entorno de estudiante (licencias UCLM y GitHub Education).
+3. Metodología de trabajo colaborativo con Git y GitHub (Git Flow, ramas y Pull Requests).
+4. Reparto de tareas para la semana (asignación de bloques temáticos y desglose definitivo de los Requisitos Funcionales).
 
 ## Desarrollo y decisiones
 
 | ID | Decisión | Justificación |
 | :--- | :--- | :--- |
-| D01 | **Roles base:** Diego actúa como coordinador del repositorio y Pablo Santillana redacta las actas iniciales[cite: 42]. | Organización interna del grupo para la asignatura[cite: 42]. |
-| D02 | **Herramientas (Versión Estudiante):** Usaremos VS Code + GitHub Copilot, aprovechando el *GitHub Student Developer Pack* con nuestros correos de la UCLM (@alu.uclm.es)[cite: 42]. | Aprovechar las licencias académicas gratuitas recomendadas en el enunciado[cite: 42]. |
-| D03 | **Estrategia Git Flow Académica:** Para aprender a trabajar en equipo sin romper el código de los demás, nadie programará en `main` o `develop`. Cada miembro creará su propia rama `feature/nombre-tarea` para trabajar aislado[cite: 42]. | Aplicar la teoría de control de versiones de la asignatura[cite: 42]. |
-| D04 | **Pull Requests y Revisiones:** Todos los miembros harán Pull Requests hacia `develop`. Para practicar, será obligatorio añadir al menos a un compañero como revisor antes de fusionar el código[cite: 42]. | Fomentar la revisión de código cruzada y ayudarnos si alguien se atasca con un comando de Git[cite: 42]. |
-| D05 | **Desglose de Requisitos y Casos de Uso:** Se ha refinado la lista del enunciado hasta obtener un catálogo definitivo de **38 Requisitos Funcionales (RF)**. Cada miembro creará los Issues correspondientes a los RF de su bloque temático[cite: 42]. | Aumentar el nivel de detalle y facilitar el desarrollo en iteraciones futuras[cite: 42]. |
+| D01 | **Roles base:** Diego actúa como coordinador del repositorio y Pablo Santillana redacta las actas iniciales. | Organización interna del grupo para la asignatura. |
+| D02 | **Herramientas (Versión Estudiante):** Usaremos VS Code + GitHub Copilot, aprovechando el *GitHub Student Developer Pack* con nuestros correos de la UCLM (@alu.uclm.es). | Aprovechar las licencias académicas gratuitas recomendadas en el enunciado. |
+| D03 | **Estrategia Git Flow Académica:** Para aprender a trabajar en equipo sin romper el código de los demás, nadie programará en `main` o `develop`. Cada miembro creará su propia rama `feature/nombre-tarea` para trabajar aislado. | Aplicar la teoría de control de versiones de la asignatura. |
+| D04 | **Pull Requests y Revisiones:** Todos los miembros harán Pull Requests hacia `develop`. Para practicar, será obligatorio añadir al menos a un compañero como revisor antes de fusionar el código. | Fomentar la revisión de código cruzada y ayudarnos si alguien se atasca con un comando de Git. |
+| D05 | **Desglose de Requisitos y Casos de Uso:** Se ha refinado la lista del enunciado hasta obtener un catálogo definitivo de **38 Requisitos Funcionales (RF)**. Cada miembro creará los Issues correspondientes a los RF de su bloque temático. | Aumentar el nivel de detalle y facilitar el desarrollo en iteraciones futuras]. |
 
 ## Tareas asignadas (Semana del 6 de octubre)
 
 | Tarea (Bloque Temático y RFs Asignados) | Responsable | Fecha límite | Issue |
 | :--- | :--- | :--- | :--- |
-| Añadir a los miembros/profesor como colaboradores y configurar Kanban[cite: 42] | Diego[cite: 42] | 13/10/2026 | #[Número] |
-| **Bloque Paciente** (Citas y seguimiento): Redactar Issues del **RF01 al RF10**[cite: 42] | Diego[cite: 42] | 13/10/2026 | #[Número] |
-| **Bloque Médico** (Prescripción y agendas): Redactar Issues del **RF11 al RF17**[cite: 42] | Oscar[cite: 42] | 13/10/2026 | #[Número] |
-| **Bloque Realización** (Informes e imagen): Redactar Issues del **RF18 al RF21**[cite: 42] | Carla[cite: 42] | 13/10/2026 | #[Número] |
-| **Bloque Admisión** (Gestión de pacientes y citas): Redactar Issues del **RF23 al RF29**[cite: 42] | Pablo Menchén[cite: 42] | 13/10/2026 | #[Número] |
-| **Bloque Estadísticas y Auditoría:** Redactar Issues **RF22, RF31, RF34, RF35, RF37 y RF38**[cite: 42] | Pablo Santillana[cite: 42] | 13/10/2026 | #[Número] |
-| **Bloque Administración:** Redactar Issues de configuración e integración **RF32, RF33 y RF36**[cite: 42] | Ángel[cite: 42] | 13/10/2026 | #[Número] |
-| Redactar y publicar el Acta 01 en la Wiki[cite: 42] | Pablo Santillana[cite: 42] | 13/10/2026 | #[Número] |
+| Añadir a los miembros/profesor como colaboradores y configurar Kanban | Diego | 13/10/2026 | #[Número] |
+| **Bloque Paciente** (Citas y seguimiento): Redactar Issues del **RF01 al RF10** | Diego | 13/10/2026 | #[Número] |
+| **Bloque Médico** (Prescripción y agendas): Redactar Issues del **RF11 al RF17** | Oscar | 13/10/2026 | #[Número] |
+| **Bloque Realización** (Informes e imagen): Redactar Issues del **RF18 al RF21** | Carla| 13/10/2026 | #[Número] |
+| **Bloque Admisión** (Gestión de pacientes y citas): Redactar Issues del **RF23 al RF29** | Pablo Menchén | 13/10/2026 | #[Número] |
+| **Bloque Estadísticas y Auditoría:** Redactar Issues **RF22, RF31, RF34, RF35, RF37 y RF38** | Pablo Santillana | 13/10/2026 | #[Número] |
+| **Bloque Administración:** Redactar Issues de configuración e integración **RF32, RF33 y RF36** | Ángel | 13/10/2026 | #[Número] |
+| Redactar y publicar el Acta 01 en la Wiki | Pablo Santillana | 13/10/2026 | #[Número] |
 
 ## Dudas para el profesor
 Creacion de ramas y estructuracion del sistema
