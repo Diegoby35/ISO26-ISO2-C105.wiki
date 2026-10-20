@@ -75,7 +75,7 @@ Creacion de ramas y estructuracion del sistema
 
 # Acta de reunión nº 03 — Reestructuración Cliente-Servidor y Planificación
 
-**Fecha:** 20/10/2026 · **Hora:** [hh:mm] – [hh:mm] · **Lugar/medio:** Discord
+**Fecha:** 20/10/2026 · **Hora:** 16:00-17:00 · **Lugar/medio:** ALU(Escuela Superior de Informatica)
 **Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
 **Redacta el acta:** Pablo Santillana
 
