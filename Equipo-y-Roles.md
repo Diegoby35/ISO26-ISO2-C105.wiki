@@ -1,6 +1,3 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>👥 Equipo y Roles</h1>
 <p>Esta página recoge quién forma parte del equipo, qué rol desempeña cada persona y cómo nos organizamos para trabajar en el proyecto.</p>
 <hr>
 <h2>🧑‍💻 Miembros del equipo</h2>
