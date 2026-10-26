@@ -6,7 +6,7 @@
  
 ## 🧑 Pacientes
  
-| ID | Requisito | Estado |
+| ID | Requisito | 
 |:-:|---|:-:|
 | **RF01** | El paciente podrá consultar sus citas programadas.
 | **RF02** | El paciente podrá confirmar sus citas programadas. 
@@ -25,7 +25,7 @@
  
 > ℹ️ Los médicos tienen, además, las funcionalidades de paciente que les apliquen.
  
-| ID | Requisito | Estado |
+| ID | Requisito |
 |:-:|---|:-:|
 | **RF11** | El médico podrá solicitar pruebas diagnósticas indicando la indicación clínica, la justificación y el nivel de prioridad (urgente, preferente u ordinario).
 | **RF12** | El médico podrá prescribir pruebas de seguimiento con una periodicidad (por ejemplo, control de nódulos, revisiones oncológicas o cribados).
@@ -44,7 +44,7 @@
  
 ## 🗂️ Personal administrativo / admisión
  
-| ID | Requisito | Estado |
+| ID | Requisito | 
 |:-:|---|:-:|
 | **RF23** | El personal administrativo podrá dar de alta y modificar los datos de los pacientes. 
 | **RF24** | El personal administrativo podrá dar de baja pacientes. 
@@ -60,7 +60,7 @@
  
 ## ⚙️ Administradores del sistema
  
-| ID | Requisito | Estado |
+| ID | Requisito | 
 |:-:|---|:-:|
 | **RF32** | El administrador podrá configurar los parámetros del sistema (tipos de pruebas, protocolos, horarios, políticas de citación y prioridades). 
 | **RF33** | El administrador podrá gestionar los roles y permisos de los usuarios.
