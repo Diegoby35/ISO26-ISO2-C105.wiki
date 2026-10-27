@@ -69,3 +69,6 @@ En este apartado se encuentran los enlaces directos a los repositorios de los pr
 ---
 
 ### ✨ ¡Gracias por visitarnos! ✨
+<p align="center">
+  <img src="https://media.giphy.com/media/unQ3IJU2RG7DO/giphy.gif" width="300" alt="Cat Coding GIF" />
+</p>
