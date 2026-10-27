@@ -24,8 +24,10 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 ## 🛠️ Tecnologías Utilizadas en el Proyecto
 
 | 🔨 Herramienta | 📅 Versión |
+
+
 | :--- | :--- |
-| **Visual Paradigm** | 17.1 |
+| **Visual Paradigm** | 17.1 | <img width="166" height="200" alt="vp" src="https://github.com/user-attachments/assets/65c402bc-3dad-4821-b5b1-c9771ff72146" />
 | **GitHub / Git** | Última versión |
 | **Visual Studio Code** | Última versión |
 | **Markdown** | N/A |
