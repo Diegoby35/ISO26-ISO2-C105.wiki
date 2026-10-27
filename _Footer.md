@@ -1,6 +1,6 @@
 # 📘 Bienvenidos al Proyecto de Ingeniería de Software II - Grupo C02
 
-![Logo UCLM](https://raw.githubusercontent.com/Diegoby35/ISO26-ISO2-C105/main/logo_uclm.png)
+![Logo UCLM](https://raw.githubusercontent.com/Diegoby35/ISO26-ISO2-C105/pablosky40-patch-1/logo_uclm.png)
 ## 🔍 Navega por nuestra Wiki
 
 En esta wiki iremos publicando los documentos, la planificación y las actas de las reuniones referidas al trabajo de la asignatura de Ingeniería del Software II. El objetivo es simular la gestión de un proyecto utilizando el Proceso Unificado de Desarrollo (PUD).
