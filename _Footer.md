@@ -1,6 +1,6 @@
 # 📘 Bienvenidos al Proyecto de Ingeniería de Software II - Grupo C02
 
-<img width="474" height="122" alt="logo_uclm" src="https://github.com/user-attachments/assets/b9d5bd11-f528-47a3-b317-822c70b86afb" />
+                                    <img width="474" height="122" alt="logo_uclm" src="https://github.com/user-attachments/assets/b9d5bd11-f528-47a3-b317-822c70b86afb" />
 
 ## 🔍 Navega por nuestra Wiki
 
