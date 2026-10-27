@@ -18,7 +18,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 | **Carla** | Experto en Maven | [Correo de Carla] |
 | **Pablo Menchén** | Experto en [Rol] | [Correo de Pablo M.] |
 | **Ángel** | Experto en [Rol] | [Correo de Ángel] |
-<img width="474" height="266" alt="maven" src="https://github.com/user-attachments/assets/1cbf4ad9-99da-4631-976e-9bff4743bb1b" />
+
 
 ---
 
@@ -28,7 +28,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 | 🔨 Herramienta | 📅 Versión |
 
-<img width="166" height="200" alt="vp" src="https://github.com/user-attachments/assets/1f13d834-d19f-410c-979e-b17a2d47296c" />
+
 
 | :--- | :--- |
 | <img width="35" height="35" alt="vp" src="https://github.com/user-attachments/assets/0ef689a7-c2ef-45b0-b1ac-0842db46c5c8" /> **Visual Paradigm** | 17.1 |
