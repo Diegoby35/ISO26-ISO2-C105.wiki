@@ -26,6 +26,8 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 | 🔨 Herramienta | 📅 Versión |
 | :--- | :--- |
 | **Visual Paradigm** | 17.1 |<img width="166" height="200" alt="vp" src="https://github.com/user-attachments/assets/6ab049ad-470e-4f24-970f-91cedd5e91a7" />
+<img width="166" height="200" alt="vp" src="https://github.com/user-attachments/assets/0ef689a7-c2ef-45b0-b1ac-0842db46c5c8" />
+
 | **GitHub / Git** | Última versión |
 | **Visual Studio Code** | Última versión |
 | **Markdown** | N/A |
