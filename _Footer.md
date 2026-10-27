@@ -21,13 +21,6 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 ---
 
-
-
-
-<img width="474" height="474" alt="git" src="https://github.com/user-attachments/assets/e7b12e62-2ed9-4f2b-a1d3-59c04ef1c50d" />
-
-
-
 ## 🛠️ Tecnologías Utilizadas en el Proyecto
 
 | 🔨 Herramienta | 📅 Versión |
