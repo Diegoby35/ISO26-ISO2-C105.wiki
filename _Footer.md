@@ -67,8 +67,5 @@ En este apartado se encuentran los enlaces directos a los repositorios de los pr
 *   [Enlace al Problema 1](#) *(Si aplica)*
 
 ---
+<img width="474" height="291" alt="gr" src="https://github.com/user-attachments/assets/04aa9996-4038-43f0-bf7f-9f5b14379ab1" />
 
-### ✨ ¡Gracias por visitarnos! ✨
-<p align="center">
-  <img src="https://media.giphy.com/media/unQ3IJU2RG7DO/giphy.gif" width="300" alt="Cat Coding GIF" />
-</p>
