@@ -18,16 +18,25 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 | **Carla** | Experto en Maven | [Correo de Carla] |
 | **Pablo Menchén** | Experto en [Rol] | [Correo de Pablo M.] |
 | **Ángel** | Experto en [Rol] | [Correo de Ángel] |
+<img width="474" height="266" alt="maven" src="https://github.com/user-attachments/assets/1cbf4ad9-99da-4631-976e-9bff4743bb1b" />
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas en el Proyecto
 
+
+
 | 🔨 Herramienta | 📅 Versión |
+
+<img width="166" height="200" alt="vp" src="https://github.com/user-attachments/assets/1f13d834-d19f-410c-979e-b17a2d47296c" />
+
 | :--- | :--- |
 | <img width="35" height="35" alt="vp" src="https://github.com/user-attachments/assets/0ef689a7-c2ef-45b0-b1ac-0842db46c5c8" /> **Visual Paradigm** | 17.1 |
 | <img width="35" height="35" alt="git" src="https://github.com/user-attachments/assets/e7b12e62-2ed9-4f2b-a1d3-59c04ef1c50d" /> **GitHub / Git** | Última versión |
 | <img width="35" height="35" alt="visual" src="https://github.com/user-attachments/assets/fcfacf01-033f-4a7e-bcad-0f4fe727d1d0" /> **Visual Studio Code** | Última versión |
+| <img width="35" height="35" alt="clau" src="https://github.com/user-attachments/assets/eab91a8c-f1f5-46e5-a300-c470be85bfaa" /> **Claude** | Última versión |
+| <img width="35" height="35" alt="word" src="https://github.com/user-attachments/assets/4fe1e7d1-d5d7-4aad-bac6-2e17279c5c27" /> **Microsoft Word** | Última versión |
+| <img width="35" height="35" alt="maven" src="https://github.com/user-attachments/assets/64f85d50-0791-45c5-917a-80e1f5517a59" /> **Maven** | Última versión |
 
 
 ---
