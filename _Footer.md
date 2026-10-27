@@ -1,8 +1,6 @@
 # 📘 Bienvenidos al Proyecto de Ingeniería de Software II - Grupo C02
 
-![Logo UCLM](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Logotipo_de_la_Universidad_de_Castilla-La_Mancha.svg/1200px-Logotipo_de_la_Universidad_de_Castilla-La_Mancha.svg.png)
-*(Nota: Puedes cambiar este enlace por el logo específico de vuestro grupo o de la ESI si lo prefieres).*
-
+![Logo UCLM](https://raw.githubusercontent.com/Diegoby35/ISO26-ISO2-C105/develop/logo_uclm.png)
 ---
 
 ## 🔍 Navega por nuestra Wiki
