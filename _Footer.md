@@ -25,12 +25,14 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 | 🔨 Herramienta | 📅 Versión |
 | :--- | :--- |
-| **Visual Paradigm** | 17.1 |
+| **Visual Paradigm** | 17.1 |<img width="35" height="35" alt="vp" src="https://github.com/user-attachments/assets/6ab049ad-470e-4f24-970f-91cedd5e91a7" />
 | **GitHub / Git** | Última versión |
 | **Visual Studio Code** | Última versión |
 | **Markdown** | N/A |
 
 ---
+
+
 ## 📂 Contenido de Nuestra Wiki
 
 **¿Qué encontrarás aquí?**
