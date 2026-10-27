@@ -24,6 +24,8 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 
 
+<img width="474" height="474" alt="git" src="https://github.com/user-attachments/assets/e7b12e62-2ed9-4f2b-a1d3-59c04ef1c50d" />
+
 
 
 ## 🛠️ Tecnologías Utilizadas en el Proyecto
@@ -31,9 +33,9 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 | 🔨 Herramienta | 📅 Versión |
 | :--- | :--- |
 | <img width="35" height="35" alt="vp" src="https://github.com/user-attachments/assets/0ef689a7-c2ef-45b0-b1ac-0842db46c5c8" /> **Visual Paradigm** | 17.1 |
-| <img width="35" height="35" alt="Logo Git" src="URL_DEL_LOGO_GIT" /> **GitHub / Git** | Última versión |
-| <img width="35" height="35" alt="Logo VSC" src="URL_DEL_LOGO_VSC" /> **Visual Studio Code** | Última versión |
-| <img width="35" height="35" alt="Logo MD" src="URL_DEL_LOGO_MARKDOWN" /> **Markdown** | N/A |
+| <img width="35" height="35" alt="git" src="https://github.com/user-attachments/assets/e7b12e62-2ed9-4f2b-a1d3-59c04ef1c50d" /> **GitHub / Git** | Última versión |
+| <img width="35" height="35" alt="visual" src="https://github.com/user-attachments/assets/fcfacf01-033f-4a7e-bcad-0f4fe727d1d0" /> **Visual Studio Code** | Última versión |
+
 
 ---
 
