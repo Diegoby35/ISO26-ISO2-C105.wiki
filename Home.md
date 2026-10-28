@@ -13,7 +13,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 | 👤 Miembro | 🎯 Rol | Correo Electrónico |
 | :--- | :--- | :--- |
-| <img width="80" height="80" style="border-radius: 50%; object-fit: cover;" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced"/> **Diego Pérez** | Coordinador | [Correo de Diego] |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced"/> **Diego Pérez** | Coordinador | [Correo de Diego] |
 | <img width="80" height="80" style="border-radius: 80; object-fit: cover;" alt="Pablo S." src="URL_FOTO_PABLO_S" /> **Pablo Santillana** | Secretario / Actas | [Tu correo] |
 | <img width="80" height="80" style="border-radius: 50%; object-fit: cover;" alt="Oscar" src="URL_FOTO_OSCAR" /> **Oscar** | Experto en Git | [Correo de Oscar] |
 | <img width="80" height="80" style="border-radius: 50%; object-fit: cover;" alt="Carla" src="URL_FOTO_CARLA" /> **Carla** | Experto en Maven | [Correo de Carla] |
