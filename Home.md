@@ -14,12 +14,12 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 | 👤 Miembro | 🎯 Rol | Correo Electrónico |
 | :--- | :--- | :--- |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced"/> **Diego Pérez** | Coordinador | [Correo de Diego] |
-| <img width="200" height="200" style="border-radius: 80; object-fit: cover;" alt="Fotografía " src="https://github.com/user-attachments/assets/5f4b8d58-0fcd-4610-bf20-84e8ace013db" /> **Pablo Santillana** | Secretario / Actas | [Tu correo] |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="oscar png" src="https://github.com/user-attachments/assets/d0fab1fe-f0b1-42e5-b868-7195070d6d39" /> **Oscar** | Experto en Git | [Correo de Oscar] |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="carla png" src="https://github.com/user-attachments/assets/9b56cfe2-621b-48cd-89fd-13f6cf8a1d0b" /> **Carla** | Experto en Maven | [Correo de Carla] |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="menchen png" src="https://github.com/user-attachments/assets/ce99360f-e3af-4304-824c-3fc1cac4d938" /> **Pablo Menchén** | Experto en [Rol] | [Correo de Pablo M.] |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" /> **Ángel** | Experto en [Rol] | [Correo de Ángel] |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced"/> **Diego Pérez** | Coordinador | Diego.Perez22@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 80; object-fit: cover;" alt="Fotografía " src="https://github.com/user-attachments/assets/5f4b8d58-0fcd-4610-bf20-84e8ace013db" /> **Pablo Santillana** | Secretario / Actas | Pablo.Santillana@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="oscar png" src="https://github.com/user-attachments/assets/d0fab1fe-f0b1-42e5-b868-7195070d6d39" /> **Oscar** | Experto en Git | Oscar.Puebla1@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="carla png" src="https://github.com/user-attachments/assets/9b56cfe2-621b-48cd-89fd-13f6cf8a1d0b" /> **Carla** | Experto en Maven | Carla.Rodriguez8@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="menchen png" src="https://github.com/user-attachments/assets/ce99360f-e3af-4304-824c-3fc1cac4d938" /> **Pablo Menchén** | Experto en Programación | Pablo.Menchen1@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" /> **Ángel** | Experto en Inteligencia Artificial | [Correo de Ángel] |
 ---
 
 
