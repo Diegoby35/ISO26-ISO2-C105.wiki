@@ -54,7 +54,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 | 📄 Documento / Acta | 🔗 Enlace |
 | :--- | :--- |
-| **Acta nº 01 — Arranque** | [Ver Acta 01](Enlace_a_tu_pagina_del_Acta_01) |
+| **Acta nº 01 — Arranque** | [Ver Acta 01](./Acta-de-reunión-n%C2%BA-01-——Reunión-de-arranque) |
 | **Acta nº 02 — Priorización de Casos de Uso** | [Ver Acta 02](Enlace_a_tu_pagina_del_Acta_02) |
 | **Acta nº 03 — Reestructuración Cliente-Servidor** | [Ver Acta 03](Enlace_a_tu_pagina_del_Acta_03) |
 | **Diagrama General de Casos de Uso** | [Ver Diagrama](Enlace_a_tu_diagrama) |
