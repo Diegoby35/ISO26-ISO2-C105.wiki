@@ -109,3 +109,37 @@ Creacion de ramas y estructuracion del sistema
 
 **Fecha:** 27/10/2026
 **Objetivo:** Revisar que todos los Casos de Uso estén correctamente adaptados a Cliente-Servidor, validar el diagrama de Visual Paradigm final y hacer seguimiento del inicio de la Iteración 1.
+# Acta de reunión nº 04 — Revisión de Requisitos, Replanificación y Reparto de Tareas
+
+**Fecha:** 27/10/2026 · **Hora:** [hh:mm] – [hh:mm] · **Lugar/medio:** ALU (Escuela Superior de Informática) / Discord
+**Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
+**Redacta el acta:** Pablo Santillana
+
+## Orden del día
+
+1. Puesta en común y revisión definitiva de todos los requisitos funcionales y no funcionales del sistema.
+2. Replanificación global del proyecto teniendo en cuenta el alcance real de los requisitos reestructurados.
+3. Reparto definitivo de los casos de uso (CU) entre los miembros del equipo.
+4. Asignación de tareas y directrices para comenzar la programación e implementación del trabajo.
+
+## Desarrollo y decisiones
+
+| ID | Decisión | Justificación |
+| :--- | :--- | :--- |
+| **D01** | **Consolidación de Requisitos:** Se han integrado y validado conjuntamente todos los requisitos funcionales y no funcionales del sistema en el repositorio. | Asegurar que todo el equipo trabaja sobre el mismo alcance y visión unificada del proyecto. |
+| **D02** | **Replanificación y Ajuste de Fases:** Se ha adaptado la planificación temporal y el tablero Kanban para reflejar los cambios estructurales derivados de la arquitectura y el desglose final de requisitos. | Mantener una estimación realista del esfuerzo y alinear las iteraciones con el Proceso Unificado de Desarrollo (PUD). |
+| **D03** | **Reparto Definitivo de Casos de Uso:** Se han distribuido formalmente los casos de uso finales entre los 6 integrantes del grupo para iniciar de forma individualizada la fase de desarrollo y codificación. | Asignar responsabilidades claras a cada miembro y dar inicio a la programación del proyecto. |
+
+## Tareas asignadas (Semana del 27 de octubre)
+
+| Tarea | Responsable | Fecha límite | Issue |
+| :--- | :--- | :--- | :--- |
+| Actualizar los *Issues* y tarjetas del Kanban con los casos de uso definitivos repartidos | Todos | 03/11/2026 | #[Número] |
+| Unificar el diagrama global de casos de uso en Visual Paradigm (versión final) | Diego | 03/11/2026 | #[Número] |
+| Iniciar la implementación y codificación de los casos de uso asignados en la rama de trabajo | Todos | 03/11/2026 | #[Número] |
+| Redactar y publicar el Acta 04 en la Wiki | Pablo Santillana | 03/11/2026 | #[Número] |
+
+## Próxima reunión
+
+**Fecha:** 03/11/2026
+**Objetivo:** Puesta en común de los primeros avances en la codificación, resolución de posibles conflictos o dudas técnicas con Git y revisión del estado de las tareas de la iteración.
