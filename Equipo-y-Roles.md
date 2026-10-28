@@ -1,16 +1,17 @@
 <p>Esta página recoge quién forma parte del equipo, qué rol desempeña cada persona y cómo nos organizamos para trabajar en el proyecto.</p>
 <hr>
-<h2>🧑‍💻 Miembros del equipo</h2>
+## 👨‍💻 Miembros del Proyecto
 
-  | Miembro | Rol | GitHub
--- | -- | -- | --
-<img src="https://github.com/Diegoby35.png" width="45"> | Diego Pérez Camacho | 🧭 Coordinador | @Diegoby35
-<img src="https://github.com/oskarpl06.png" width="45"> | Óscar Puebla López | 📝 Secretario | @oskarpl06
-<img src="https://github.com/pablosky40.png" width="45"> | Pablo Santillana Fernández | 🤝 Colaborador | @pablosky40
-<img src="https://github.com/pabloMenchen06.png" width="45"> | Pablo Menchén Sánchez | 🤝 Colaborador | @pabloMenchen06
-<img src="https://github.com/Angel35-2006.png" width="45"> | Ángel Sánchez-Mateos Camacho | 🤝 Colaborador | @Angel35-2006
-<img src="https://github.com/carlarr19.png" width="45"> | Carla Rodríguez Romero | 🤝 Colaboradora | @carlarr19
 
+| 👤 Miembro | 🎯 Rol | Correo Electrónico |
+| :--- | :--- | :--- |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced"/> **Diego Pérez** | Coordinador | Diego.Perez22@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 80; object-fit: cover;" alt="Fotografía " src="https://github.com/user-attachments/assets/5f4b8d58-0fcd-4610-bf20-84e8ace013db" /> **Pablo Santillana** | Secretario | Pablo.Santillana@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="oscar png" src="https://github.com/user-attachments/assets/d0fab1fe-f0b1-42e5-b868-7195070d6d39" /> **Oscar** | Experto en Git | Oscar.Puebla1@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="carla png" src="https://github.com/user-attachments/assets/9b56cfe2-621b-48cd-89fd-13f6cf8a1d0b" /> **Carla** | Experto en Maven | Carla.Rodriguez8@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="menchen png" src="https://github.com/user-attachments/assets/ce99360f-e3af-4304-824c-3fc1cac4d938" /> **Pablo Menchén** | Experto en Programación | Pablo.Menchen1@alu.uclm.es |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" /> **Ángel** | Experto en Inteligencia Artificial | Angel.Sanchez31@alu.uclm.es |
+---
 
 <hr>
 <h2>💬 Comunicación</h2>
