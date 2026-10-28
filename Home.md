@@ -7,6 +7,9 @@
 
 En esta wiki iremos publicando los documentos, la planificación y las actas de las reuniones referidas al trabajo de la asignatura de Ingeniería del Software II. El objetivo es simular la gestión de un proyecto utilizando el Proceso Unificado de Desarrollo (PUD).
 
+* 🗺️ [Planificación del Proyecto](./Planificacion)
+* 📋 [Requisitos y Casos de Uso](./Requisitos-y-Casos-de-uso)
+
 ---
 
 
