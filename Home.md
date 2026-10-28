@@ -12,7 +12,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 | 👤 Nombre | 🎯 Rol | Correo Electrónico |
 | :--- | :--- | :--- |
-| **Diego Pérez** | Coordinador | [Correo de Diego] |
+| **Diego Pérez** | Coordinador | Diego.Perez22@alu.uclm.es |
 | **Pablo Santillana** | Secretario / Actas | [Tu correo] |
 | **Oscar** | Experto en Git | [Correo de Oscar] |
 | **Carla** | Experto en Maven | [Correo de Carla] |
