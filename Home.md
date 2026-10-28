@@ -3,15 +3,6 @@
 <img width="474" height="122" alt="logo_uclm" src="https://github.com/user-attachments/assets/b9d5bd11-f528-47a3-b317-822c70b86afb" />
 <div>
 
-
-
-## 🔍 Navega por nuestra Wiki
-
-En esta wiki iremos publicando los documentos, la planificación y las actas de las reuniones referidas al trabajo de la asignatura de Ingeniería del Software II. El objetivo es simular la gestión de un proyecto utilizando el Proceso Unificado de Desarrollo (PUD).
-
-* 🗺️ [Planificación del Proyecto](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Planificaci%C3%B3n)
-* 📋 [Requisitos y Casos de Uso](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Requisitos-y-Casos-de-uso)
-
 ---
 
 
