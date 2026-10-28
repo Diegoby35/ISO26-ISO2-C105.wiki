@@ -4,7 +4,29 @@
 <div>
 
 ---
+## 📂 Contenido de Nuestra Wiki
 
+**¿Qué encontrarás aquí?**
+
+*   **Introducción:** Objetivos y alcance del proyecto.
+*   **Actas de Reunión:** Registro detallado de nuestras decisiones y avances semanales.
+*   **Gestión de la Configuración:** Control de versiones y organización del repositorio.
+*   **Iteraciones (PUD):** Desarrollo estructurado en fases (Inicio, Elaboración, Construcción, Transición).
+
+---
+## 🔗 Enlaces a nuestros Contenidos
+
+| 📄 Contenido | 🔗 Enlace |
+| :--- | :--- |
+|**🗺️ Planificación del proyecto**| [Planificación del Proyecto](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Planificaci%C3%B3n)|
+|**📋 Requisitos y Casos de Uso** |[Requisitos y Casos de Uso](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Requisitos-y-Casos-de-uso)|
+| **Acta nº 01   Arranque** | [Acta 01](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-01--reuni%C3%B3n-de-arranque-y-configuraci%C3%B3n-de-git) |
+| **Acta nº 02   Priorización de Casos de Uso** | [Acta 02](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-02--priorizaci%C3%B3n-de-casos-de-uso-y-diagrama-global) |
+| **Acta nº 03   Reestructuración Cliente-Servidor** | [Acta 03](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-03--reestructuraci%C3%B3n-cliente-servidor-y-planificaci%C3%B3n) |
+| **Diagrama General de Casos de Uso** | <img width="3000" height="500" alt="diagrama png" src="https://github.com/user-attachments/assets/16062fdc-3f44-4880-895e-c8e2f16a059a" />
+ |
+
+---
 
 ## 👨‍💻 Miembros del Proyecto
 
@@ -32,34 +54,6 @@
 | <img width="35" height="35" alt="word" src="https://github.com/user-attachments/assets/4fe1e7d1-d5d7-4aad-bac6-2e17279c5c27" /> **Microsoft Word** | Última versión |
 | <img width="35" height="35" alt="maven" src="https://github.com/user-attachments/assets/64f85d50-0791-45c5-917a-80e1f5517a59" /> **Maven** | Última versión |
 
-
----
-
-
-
-
-## 📂 Contenido de Nuestra Wiki
-
-**¿Qué encontrarás aquí?**
-
-*   **Introducción:** Objetivos y alcance del proyecto.
-*   **Actas de Reunión:** Registro detallado de nuestras decisiones y avances semanales.
-*   **Gestión de la Configuración:** Control de versiones y organización del repositorio.
-*   **Iteraciones (PUD):** Desarrollo estructurado en fases (Inicio, Elaboración, Construcción, Transición).
-
----
-
-## 🔗 Enlaces a nuestros Contenidos
-
-| 📄 Contenido | 🔗 Enlace |
-| :--- | :--- |
-| **Acta nº 01   Arranque** | [Acta 01](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-01--reuni%C3%B3n-de-arranque-y-configuraci%C3%B3n-de-git) |
-| **Acta nº 02   Priorización de Casos de Uso** | [Acta 02](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-02--priorizaci%C3%B3n-de-casos-de-uso-y-diagrama-global) |
-| **Acta nº 03   Reestructuración Cliente-Servidor** | [Acta 03](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-03--reestructuraci%C3%B3n-cliente-servidor-y-planificaci%C3%B3n) |
-|**🗺️ Planificación del proyecto**| [Planificación del Proyecto](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Planificaci%C3%B3n)|
-|**📋 Requisitos y Casos de Uso** |[Requisitos y Casos de Uso](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Requisitos-y-Casos-de-uso)|
-| **Diagrama General de Casos de Uso** | <img width="3000" height="500" alt="diagrama png" src="https://github.com/user-attachments/assets/16062fdc-3f44-4880-895e-c8e2f16a059a" />
- |
 
 ---
 
