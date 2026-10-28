@@ -10,10 +10,6 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 
 ## 👨‍💻 Miembros del Proyecto
-<img width="568" height="1010" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" />
-
-
-
 
 
 | 👤 Miembro | 🎯 Rol | Correo Electrónico |
