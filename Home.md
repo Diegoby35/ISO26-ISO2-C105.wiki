@@ -19,7 +19,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 | <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="oscar png" src="https://github.com/user-attachments/assets/d0fab1fe-f0b1-42e5-b868-7195070d6d39" /> **Oscar** | Experto en Git | Oscar.Puebla1@alu.uclm.es |
 | <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="carla png" src="https://github.com/user-attachments/assets/9b56cfe2-621b-48cd-89fd-13f6cf8a1d0b" /> **Carla** | Experto en Maven | Carla.Rodriguez8@alu.uclm.es |
 | <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="menchen png" src="https://github.com/user-attachments/assets/ce99360f-e3af-4304-824c-3fc1cac4d938" /> **Pablo Menchén** | Experto en Programación | Pablo.Menchen1@alu.uclm.es |
-| <img width="200" height="220" style="border-radius: 50%; object-fit: cover;" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" /> **Ángel** | Experto en Inteligencia Artificial | [Correo de Ángel] |
+| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" /> **Ángel** | Experto en Inteligencia Artificial | [Correo de Ángel] |
 ---
 
 
