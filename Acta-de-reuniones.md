@@ -111,7 +111,7 @@ Creacion de ramas y estructuracion del sistema
 **Objetivo:** Revisar que todos los Casos de Uso estén correctamente adaptados a Cliente-Servidor, validar el diagrama de Visual Paradigm final y hacer seguimiento del inicio de la Iteración 1.
 # Acta de reunión nº 04 — Revisión de Requisitos, Replanificación y Reparto de Tareas
 
-**Fecha:** 27/10/2026 · **Hora:** [hh:mm] – [hh:mm] · **Lugar/medio:** ALU (Escuela Superior de Informática) / Discord
+**Fecha:** 27/10/2026 · **Hora:** 16:00-18:00 · **Lugar/medio:** ALU (Escuela Superior de Informática) / Discord
 **Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
 **Redacta el acta:** Pablo Santillana
 
