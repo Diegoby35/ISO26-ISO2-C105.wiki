@@ -20,6 +20,7 @@
 | :--- | :--- |
 |**🗺️ Planificación del proyecto**| [Planificación del Proyecto](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Planificaci%C3%B3n)|
 |**📋 Requisitos y Casos de Uso** |[Requisitos y Casos de Uso](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Requisitos-y-Casos-de-uso)|
+|**Equipo y Roles** |[Equipo y roles]()|
 | **Acta nº 01   Arranque** | [Acta 01](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-01--reuni%C3%B3n-de-arranque-y-configuraci%C3%B3n-de-git) |
 | **Acta nº 02   Priorización de Casos de Uso** | [Acta 02](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-02--priorizaci%C3%B3n-de-casos-de-uso-y-diagrama-global) |
 | **Acta nº 03   Reestructuración Cliente-Servidor** | [Acta 03](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-03--reestructuraci%C3%B3n-cliente-servidor-y-planificaci%C3%B3n) |
