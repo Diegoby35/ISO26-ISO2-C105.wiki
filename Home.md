@@ -65,10 +65,10 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 En este apartado se encuentran los enlaces directos a los repositorios de los problemas del trabajo.
 
-*   [Enlace al Repositorio Principal](#)
-*   [Enlace al Problema 1](#) *(Si aplica)*
+*   [Enlace al Repositorio Principal](https://github.com/[Diegoby35/ISO26-ISO2-C105](https://github.com/Diegoby35/ISO26-ISO2-C105))
 
----+
+
+---
 ## 
 <div align="center">
   <img width="474" height="291" alt="gr" src="https://github.com/user-attachments/assets/04aa9996-4038-43f0-bf7f-9f5b14379ab1" />
