@@ -3,8 +3,19 @@
 <img width="474" height="122" alt="logo_uclm" src="https://github.com/user-attachments/assets/b9d5bd11-f528-47a3-b317-822c70b86afb" />
 <div>
 
-## 🔍 Navega por nuestra Wiki
 
+
+## 🔍 Navega por nuestra Wiki
+<div style="background-color: #f0f4f8; border-left: 5px solid #0969da; padding: 12px 16px; margin: 12px 0; border-radius: 6px;">
+  <h4 style="margin: 0 0 8px 0; color: #1f2328;">🔍 Navega por nuestra Wiki</h4>
+  <p style="margin: 0 0 10px 0; font-size: 14px;">En esta wiki iremos publicando los documentos, la planificación y las actas de las reuniones referidas al trabajo de la asignatura de Ingeniería del Software II. El objetivo es simular la gestión de un proyecto utilizando el Proceso Unificado de Desarrollo (PUD).</p>
+  <ul style="margin: 0; padding-left: 20px;">
+    <li>🗺️ <a href="./Planificacion">Planificación del Proyecto</a></li>
+    <li>📋 <a href="./Requisitos-y-Casos-de-uso">Requisitos y Casos de Uso</a></li>
+    <li>📄 <a href="./Acta-de-reuniones">Actas de Reunión</a></li>
+    <li>📈 <a href="./Diagrama-General-de-Casos-de-Uso">Diagrama General de Casos de Uso</a></li>
+  </ul>
+</div>
 En esta wiki iremos publicando los documentos, la planificación y las actas de las reuniones referidas al trabajo de la asignatura de Ingeniería del Software II. El objetivo es simular la gestión de un proyecto utilizando el Proceso Unificado de Desarrollo (PUD).
 
 * 🗺️ [Planificación del Proyecto](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Planificaci%C3%B3n)
@@ -63,6 +74,8 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 | **Acta nº 01 — Arranque** | [Acta 01](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-01--reuni%C3%B3n-de-arranque-y-configuraci%C3%B3n-de-git) |
 | **Acta nº 02 — Priorización de Casos de Uso** | [Acta 02](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-02--priorizaci%C3%B3n-de-casos-de-uso-y-diagrama-global) |
 | **Acta nº 03 — Reestructuración Cliente-Servidor** | [Acta 03](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-03--reestructuraci%C3%B3n-cliente-servidor-y-planificaci%C3%B3n) |
+|* 🗺️ [Planificación del Proyecto](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Planificaci%C3%B3n)|
+|* 📋 [Requisitos y Casos de Uso](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Requisitos-y-Casos-de-uso)|
 | **Diagrama General de Casos de Uso** | <img width="3000" height="500" alt="diagrama png" src="https://github.com/user-attachments/assets/16062fdc-3f44-4880-895e-c8e2f16a059a" />
  |
 
