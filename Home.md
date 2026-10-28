@@ -1,4 +1,5 @@
-# 📘 Bienvenidos al Proyecto de Ingeniería de Software II -Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica — SESCAM - Grupo C105
+# 📘 Bienvenidos al Proyecto de Ingeniería de Software II 
+# Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica — SESCAM - Grupo C105
 <div align="center">
 <img width="474" height="122" alt="logo_uclm" src="https://github.com/user-attachments/assets/b9d5bd11-f528-47a3-b317-822c70b86afb" />
 <div>
