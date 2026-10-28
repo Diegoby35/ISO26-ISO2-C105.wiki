@@ -60,7 +60,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 | **Acta nº 01 — Arranque** | [Acta 01](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-01--reuni%C3%B3n-de-arranque-y-configuraci%C3%B3n-de-git) |
 | **Acta nº 02 — Priorización de Casos de Uso** | [Acta 02](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-02--priorizaci%C3%B3n-de-casos-de-uso-y-diagrama-global) |
 | **Acta nº 03 — Reestructuración Cliente-Servidor** | [Acta 03](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-03--reestructuraci%C3%B3n-cliente-servidor-y-planificaci%C3%B3n) |
-| **Diagrama General de Casos de Uso** | [Ver Diagrama](<img width="1600" height="1077" alt="diagrama png" src="https://github.com/user-attachments/assets/16062fdc-3f44-4880-895e-c8e2f16a059a" />
+| **Diagrama General de Casos de Uso** | [Ver Diagrama](<img width="3000" height="1077" alt="diagrama png" src="https://github.com/user-attachments/assets/16062fdc-3f44-4880-895e-c8e2f16a059a" />
 ) |
 
 ---
