@@ -61,14 +61,13 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 ---
 
-## 📁 Enlaces a Nuestros Repositorios
+## 📁 Código Fuente y Repositorios
 
-En este apartado se encuentran los enlaces directos a los repositorios de los problemas del trabajo.
+En este apartado se encuentra el enlace directo al repositorio del trabajo y al código fuente gestionado mediante Git Flow.
 
-*   [Enlace al Repositorio Principal](https://github.com/[Diegoby35/ISO26-ISO2-C105](https://github.com/Diegoby35/ISO26-ISO2-C105))
+* [Enlace al Repositorio Principal (GitHub)](https://github.com/Diegoby35/ISO26-ISO2-C105)
+-----
 
-
----
 ## 
 <div align="center">
   <img width="474" height="291" alt="gr" src="https://github.com/user-attachments/assets/04aa9996-4038-43f0-bf7f-9f5b14379ab1" />
