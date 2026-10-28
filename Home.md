@@ -4,6 +4,17 @@
 <div>
 
 ---
+
+<div style="background-color: #f6f8fa; border-left: 5px solid #57606a; padding: 12px 16px; margin: 12px 0; border-radius: 6px;">
+  <h4 style="margin: 0 0 8px 0; color: #1f2328;">📂 Contenido de Nuestra Wiki</h4>
+  <p style="margin: 0 0 10px 0; font-size: 14px;"><strong>¿Qué encontrarás aquí?</strong></p>
+  <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6;">
+    <li><strong>Introducción:</strong> Objetivos y alcance del proyecto.</li>
+    <li><strong>Actas de Reunión:</strong> Registro detallado de nuestras decisiones y avances semanales.</li>
+    <li><strong>Gestión de la Configuración:</strong> Control de versiones y organización del repositorio.</li>
+    <li><strong>Iteraciones (PUD):</strong> Desarrollo estructurado en fases (Inicio, Elaboración, Construcción, Transición).</li>
+  </ul>
+</div>
 ## 📂 Contenido de Nuestra Wiki
 
 **¿Qué encontrarás aquí?**
