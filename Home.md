@@ -10,14 +10,15 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 ## 👨‍💻 Miembros del Proyecto
 
-| 👤 Nombre | 🎯 Rol | Correo Electrónico |
+
+| 👤 Miembro | 🎯 Rol | Correo Electrónico |
 | :--- | :--- | :--- |
-| **Diego Pérez** | Coordinador | Diego.Perez22@alu.uclm.es |
-| **Pablo Santillana** | Secretario / Actas | [Tu correo] |
-| **Oscar** | Experto en Git | [Correo de Oscar] |
-| **Carla** | Experto en Maven | [Correo de Carla] |
-| **Pablo Menchén** | Experto en [Rol] | [Correo de Pablo M.] |
-| **Ángel** | Experto en [Rol] | [Correo de Ángel] |
+| <img width="35" height="35" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced" /> **Diego Pérez** | Coordinador | [Correo de Diego] |
+| <img width="35" height="35" alt="Pablo S." src="URL_FOTO_PABLO_S" /> **Pablo Santillana** | Secretario / Actas | [Tu correo] |
+| <img width="35" height="35" alt="Oscar" src="URL_FOTO_OSCAR" /> **Oscar** | Experto en Git | [Correo de Oscar] |
+| <img width="35" height="35" alt="Carla" src="URL_FOTO_CARLA" /> **Carla** | Experto en Maven | [Correo de Carla] |
+| <img width="35" height="35" alt="Pablo M." src="URL_FOTO_PABLO_M" /> **Pablo Menchén** | Experto en [Rol] | [Correo de Pablo M.] |
+| <img width="35" height="35" alt="Ángel" src="URL_FOTO_ANGEL" /> **Ángel** | Experto en [Rol] | [Correo de Ángel] |
 
 
 ---
