@@ -60,7 +60,7 @@ En esta wiki iremos publicando los documentos, la planificación y las actas de 
 
 ## 🔗 Enlaces a nuestros Contenidos
 
-| 📄 Documento / Acta | 🔗 Enlace |
+| 📄 Contenido | 🔗 Enlace |
 | :--- | :--- |
 | **Acta nº 01   Arranque** | [Acta 01](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-01--reuni%C3%B3n-de-arranque-y-configuraci%C3%B3n-de-git) |
 | **Acta nº 02   Priorización de Casos de Uso** | [Acta 02](https://github.com/Diegoby35/ISO26-ISO2-C105/wiki/Acta-de-reuniones#acta-de-reuni%C3%B3n-n%C2%BA-02--priorizaci%C3%B3n-de-casos-de-uso-y-diagrama-global) |
