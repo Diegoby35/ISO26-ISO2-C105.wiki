@@ -148,9 +148,9 @@ Como todo el equipo trabaja en cada CU, una iteración dura entre 0,375 y 1 día
 | It. | CU | Caso de uso | Actor principal | Clase | Horas | Inicio | Fin | Responsable del CU |
 |---|---|---|---|---|---|---|---|---|
 | 1 | CU33 | Gestionar roles y permisos (RBAC) | Administrador | A | 48 | 03/11 | 03/11 | Ángel |
-| 2 | CU32 | Configurar parámetros del sistema (catálogo de pruebas, protocolos, horarios, políticas) | Administrador | A | 48 | 04/11 | 04/11 | Ángel |
+| 2 | CU32 | Configurar parámetros del sistema (catálogo de pruebas, protocolos, horarios, políticas) | Administrador | A | 48 | 04/11 | 04/11 | Diego |
 | 3 | CU35 | Auditoría de accesos a datos clínicos (registro inmutable) | Administrador | A | 48 | 05/11 | 05/11 | Pablo S. |
-| 4 | CU23 | Dar de alta y modificar datos de pacientes | Administrativo | M | 30 | 06/11 | 06/11 | Pablo M. |
+| 4 | CU23 | Dar de alta y modificar datos de pacientes | Administrativo | M | 30 | 06/11 | 06/11 | Diego |
 | 5 | CU25 | Creación y reprogramación de citas | Administrativo | A | 48 | 06/11 | 09/11 | Pablo M. |
 
 ### Construcción: bloque P0, ciclo clínico (It. 6 – 13)
@@ -160,9 +160,9 @@ Como todo el equipo trabaja en cada CU, una iteración dura entre 0,375 y 1 día
 | 6 | CU27 | Gestión de la agenda diaria de los médicos | Administrativo | M | 30 | 09/11 | 10/11 | Pablo M. |
 | 7 | CU11 | Solicitud de pruebas diagnósticas con prioridad | Médico | A | 48 | 10/11 | 11/11 | Óscar |
 | 8 | CU14 | Gestión de solicitudes de pruebas | Médico | M | 30 | 11/11 | 11/11 | Óscar |
-| 9 | CU15 | Consulta del estado de las solicitudes | Médico | B | 18 | 11/11 | 12/11 | Óscar |
-| 10 | CU16 | Gestión de agendas de realización | Médico | M | 30 | 12/11 | 12/11 | Óscar |
-| 11 | CU17 | Consulta de agendas de realización | Médico | B | 18 | 12/11 | 13/11 | Óscar |
+| 9 | CU15 | Consulta del estado de las solicitudes | Médico | B | 18 | 11/11 | 12/11 | Ángel |
+| 10 | CU16 | Gestión de agendas de realización | Médico | M | 30 | 12/11 | 12/11 | Pablo S. |
+| 11 | CU17 | Consulta de agendas de realización | Médico | B | 18 | 12/11 | 13/11 | Carla |
 | 12 | CU20 | Registro de realización de la prueba | Médico | M | 30 | 13/11 | 13/11 | Carla |
 | 13 | CU18 | Creación de informes de las pruebas | Médico | M | 30 | 13/11 | 16/11 | Carla |
 

@@ -35,7 +35,7 @@ Esta página recoge quién forma parte del equipo, qué rol desempeña cada pers
 | | Miembro | Rol | GitHub |
 |:-:|---|:-:|---|
 | <img src="https://github.com/Diegoby35.png" width="45"> | **Diego Pérez Camacho** | 🧭 Coordinador | [[@Diegoby35](https://github.com/Diegoby35)](https://github.com/Diegoby35) |
-| <img src="https://github.com/oskarpl06.png" width="45"> | **Óscar Puebla López** | 📝 Secretario | [[@oskarpl06](https://github.com/oskarpl06)](https://github.com/oskarpl06) |
+| <img src="https://github.com/oscarpl06.png" width="45"> | **Óscar Puebla López** | 📝 Secretario | [[@oscarpl06](https://github.com/oscarpl06)](https://github.com/oscarpl06) |
 | <img src="https://github.com/pablosky40.png" width="45"> | **Pablo Santillana Fernández** | 🤝 Colaborador | [[@pablosky40](https://github.com/pablosky40)](https://github.com/pablosky40) |
 | <img src="https://github.com/pabloMenchen06.png" width="45"> | **Pablo Menchén Sánchez** | 🤝 Colaborador | [[@pabloMenchen06](https://github.com/pabloMenchen06)](https://github.com/pabloMenchen06) |
 | <img src="https://github.com/Angel35-2006.png" width="45"> | **Ángel Sánchez-Mateos Camacho** | 🤝 Colaborador | [[@Angel35-2006](https://github.com/Angel35-2006)](https://github.com/Angel35-2006) |
