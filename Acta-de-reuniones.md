@@ -143,3 +143,38 @@ Creacion de ramas y estructuracion del sistema
 
 **Fecha:** 03/11/2026
 **Objetivo:** Puesta en común de los primeros avances en la codificación, resolución de posibles conflictos o dudas técnicas con Git y revisión del estado de las tareas de la iteración.
+
+# Acta de reunión nº 05 — Arranque de Programación y Relaciones entre Casos de Uso
+
+**Fecha:** 17/11/2026 · **Hora:** 16:00 – 17:00 · **Lugar/medio:** ALU (Escuela Superior de Informática) / Discord
+**Asistentes:** Diego Pérez (coordinador), Oscar, Carla, Pablo Menchén, Pablo Santillana, Ángel.
+**Redacta el acta:** Pablo Santillana
+
+## Orden del día
+
+1. Arranque de la programación de los casos de uso asignados a cada miembro.
+2. Identificación y revisión de las relaciones y dependencias entre casos de uso.
+3. Puesta en común técnica del equipo para acordar cómo implementar los casos de uso relacionados.
+4. Seguimiento de ramas, Pull Requests y tablero Kanban.
+
+## Desarrollo y decisiones
+
+| ID | Decisión | Justificación |
+| :--- | :--- | :--- |
+| **D01** | **Inicio de la programación por casos de uso:** Se da comienzo formal a la implementación del código correspondiente a los casos de uso asignados a cada integrante del equipo. | Avanzar en el desarrollo funcional del sistema sobre la base acordada. |
+| **D02** | **Identificación de relaciones entre casos de uso:** Se han revisado los puntos de conexión y dependencias entre distintos casos de uso para evitar duplicidades o inconsistencias. | Asegurar la coherencia del flujo entre módulos y facilitar la integración posterior. |
+| **D03** | **Acuerdo técnico conjunto:** Los miembros del equipo hemos puesto en común cómo abordar la implementación de los casos de uso relacionados, alineando criterios técnicos y de interfaz/comunicación. | Evitar bloqueos o criterios dispares al programar funcionalidades que interactúan entre sí. |
+
+## Tareas asignadas (Semana del 17 de noviembre)
+
+| Tarea | Responsable | Fecha límite | Issue |
+| :--- | :--- | :--- | :--- |
+| Avanzar en la programación de los casos de uso asignados en su rama correspondiente | Todos | 24/11/2026 | #[Número] |
+| Coordinar y aplicar los acuerdos técnicos en los casos de uso con dependencias entre sí | Todos | 24/11/2026 | #[Número] |
+| Abrir Pull Requests hacia `develop` con revisión cruzada al completar avances | Todos | 24/11/2026 | #[Número] |
+| Redactar y publicar el acta en la Wiki | Pablo Santillana | 24/11/2026 | #[Número] |
+
+## Próxima reunión
+
+**Fecha:** 24/11/2026
+**Objetivo:** Revisar el avance de la programación de los casos de uso, comprobar cómo se resuelven las relaciones entre ellos en el código y resolver dudas o conflictos técnicos.
