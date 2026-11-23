@@ -1,0 +1,71 @@
+# 🌿 Gestión de la Configuración
+
+Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, integración continua y versiones. Aplica la decisión D-09 y los acuerdos D03 y D04 del [Acta 01](Acta-de-reuniones).
+
+## 1. Elementos de configuración
+
+| Elemento | Dónde está |
+|---|---|
+| Código fuente (proyecto Maven multimódulo) | `pom.xml` padre, `servidor/`, `cliente/cliente-web/`, `cliente/cliente-movil/` |
+| Pruebas | `src/test/java` de cada módulo (JUnit Jupiter) |
+| Decisiones de diseño y de proceso | [`decisions.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/decisions.md) |
+| Guía para implementar un CU | [`GUIA_DESARROLLO_CU.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/GUIA_DESARROLLO_CU.md) |
+| Requisitos, CU y tareas | Issues de GitHub (plantilla "Caso de uso", con sub-issues de Cliente y Servidor) y [tablero del proyecto](https://github.com/users/Diegoby35/projects/1) |
+| Planificación, actas y documentación | Esta wiki |
+| Integración continua | `.github/workflows` (GitHub Actions) |
+
+## 2. Ramas (Git Flow)
+
+| Rama | Uso | Quién escribe |
+|---|---|---|
+| `main` | Versiones entregadas (releases etiquetadas) | Solo mediante PR desde `develop` al cerrar una release |
+| `develop` | Integración: siempre compila y pasa las pruebas | Solo mediante PR revisado |
+| `feature/CUxx` | Trabajo de un caso de uso (servidor, cliente, pruebas y documentación) | El responsable del CU |
+| `feature/<tarea>` | Tareas que no son un CU (estructura Maven, frontend común, documentación…) | Quien la tiene asignada |
+
+**Reglas:**
+- Nadie programa directamente en `main` ni en `develop`.
+- Cada rama sale de `develop` **actualizado** (`git checkout develop`, `git pull`, `git checkout -b feature/CUxx`).
+- No se suben ficheros generados ni copias locales (`target/`, `bin/`, `.zip`…). Se añaden al commit solo las rutas del CU (`git add servidor/src …`), nunca `git add .` a ciegas, y se revisa `git status` antes de cada commit.
+
+## 3. Pull Requests y revisión
+
+1. Al terminar el CU, el responsable abre un **PR hacia `develop`** con la plantilla: `Closes #<issue>`, qué incluye, cómo se ha probado y avisos para los compañeros afectados.
+2. **Al menos un compañero debe aprobarlo** antes de integrarlo (regla del repositorio). Si el PR toca código o modelos de otro CU, se pide revisión a su responsable (D-15).
+3. La **integración continua** debe estar en verde.
+4. Tras el merge, las issues se cierran solas (`Closes`) y pasan a **Done** en el tablero.
+
+**Estados del tablero:** Backlog → Ready → In progress → In review (PR abierto) → Done (integrado en `develop`).
+
+### Casos de uso que dependen de otros (D-15)
+- El modelo compartido (`solicitud`, `cita`, `agenda`, `auditoria`…) lo crea el primer CU que lo necesita; los demás lo reutilizan.
+- Si dos PR abiertos tocan los mismos ficheros (por ejemplo `AplicacionClienteWeb` o `decisions.md`), se acuerda el orden y **el segundo se actualiza con `develop`** y resuelve los conflictos antes de integrarse.
+
+## 4. Integración continua y calidad
+
+- **GitHub Actions** ejecuta el *workflow* **"Build con Maven"** en cada PR: compila todos los módulos y pasa todas las pruebas.
+- **JaCoCo** mide la cobertura de líneas; el umbral acordado es del **75 %**.
+- Las pruebas siguen la sección 5 de la guía: JUnit Jupiter, `@Nested` por criterio de aceptación, estructura *Preparar / Ejecutar / Comprobar* y dobles de prueba escritos a mano.
+
+## 5. Versiones (Semantic Versioning)
+
+`MAJOR.MINOR.PATCH`, con dos niveles (ver el apartado 9 de la [Planificación](Planificación)):
+- **Producto** (pom padre): `-SNAPSHOT` durante el desarrollo; cada release se etiqueta en `main` (R1 `v0.1.0`, R2 `v0.2.0`, R3 `v0.3.0`) y la entrega final es la **`v1.0.0`**.
+- **Módulos** (`servidor`, `cliente-web`, `cliente-movil`): **MINOR** sube al integrar un CU que añade funcionalidad; **PATCH** con correcciones y refactorizaciones sin cambio funcional.
+
+| Módulo | Versión en `develop` (23/11/2026) |
+|---|---|
+| `servidor` | 1.8.0-SNAPSHOT |
+| `cliente-web` | 1.8.0-SNAPSHOT |
+| `cliente-movil` | sin cambios (los CU del paciente aún no están integrados) |
+
+> **Desviación respecto al plan:** la planificación preveía versiones `0.k.0` (k = nº de CU integrados, MAJOR en 0 hasta la entrega). En la práctica los módulos empezaron en `1.0.0` y suben un MINOR por CU (`1.8.0` el 23/11, tras el CU20, el CU35 y el CU18). **Pendiente del equipo:** mantener la numeración actual y actualizar el plan, o volver a la `0.k.0` en la próxima release.
+
+## 6. Releases
+
+| Release | Iteración | Fecha prevista | Estado |
+|---|---|---|---|
+| R1 `v0.1.0` | It. 13 | 16/11/2026 | Pendiente de etiquetar *(actualizar)* |
+| R2 `v0.2.0` | It. 33 | 03/12/2026 | — |
+| R3 `v0.3.0` | It. 38 | 07/12/2026 | — |
+| Entrega `v1.0.0` | It. N | 15/12/2026 | — |
