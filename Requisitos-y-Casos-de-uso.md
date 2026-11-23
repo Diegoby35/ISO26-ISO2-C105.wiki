@@ -1,4 +1,4 @@
-# 📋 Catálogo de pruebas
+# 📋 Requisitos funcionales y casos de uso
  
 ---
  
@@ -998,3 +998,50 @@ A diferencia de la baja de un paciente, al cancelar una cita, esta si desaparece
 - Se separa la generación de reportes de uso de las gráficas de estadísticas globales (CU19) para mantener interfaces más limpias y no saturar el panel principal.
 
 </details>
+
+---
+
+## 🔗 Correspondencia requisito → caso de uso → iteración
+
+Aplicamos la simplificación del enunciado **1 RF = 1 CU = 1 iteración** (D-01): el CU tiene el mismo número que su requisito. La prioridad se acordó en el [Acta 02](Acta-de-reuniones) y la iteración y el responsable salen de la [Planificación](Planificación). El estado real de cada iteración está en [Iteraciones (PUD)](Iteraciones-(PUD)) y cada CU tiene su issue (con sub-issues de Cliente y Servidor) en el [tablero](https://github.com/users/Diegoby35/projects/1).
+
+| RF | CU | Prioridad | Iteración | Responsable |
+|---|---|---|---|---|
+| RF01 | CU01 | P1 | It. 14 | Diego |
+| RF02 | CU02 | P1 | It. 15 | Diego |
+| RF03 | CU03 | P1 | It. 16 | Diego |
+| RF04 | CU04 | P1 | It. 17 | Diego |
+| RF05 | CU05 | P1 | It. 18 | Diego |
+| RF06 | CU06 | P1 | It. 19 | Diego |
+| RF07 | CU07 | P1 | It. 20 | Diego |
+| RF08 | CU08 | P2 | It. 34 | Diego |
+| RF09 | CU09 | P2 | It. 35 | Diego |
+| RF10 | CU10 | P1 | It. 21 | Diego |
+| RF11 | CU11 | P0 | It. 7 | Óscar |
+| RF12 | CU12 | P1 | It. 22 | Óscar |
+| RF13 | CU13 | P1 | It. 23 | Óscar |
+| RF14 | CU14 | P0 | It. 8 | Óscar |
+| RF15 | CU15 | P0 | It. 9 | Ángel |
+| RF16 | CU16 | P0 | It. 10 | Pablo S. |
+| RF17 | CU17 | P0 | It. 11 | Carla |
+| RF18 | CU18 | P0 | It. 13 | Carla |
+| RF19 | CU19 | P1 | It. 24 | Carla |
+| RF20 | CU20 | P0 | It. 12 | Carla |
+| RF21 | CU21 | P1 | It. 25 | Carla |
+| RF22 | CU22 | P2 | It. 36 | Pablo S. |
+| RF23 | CU23 | P0 | It. 4 | Diego |
+| RF24 | CU24 | P1 | It. 26 | Pablo M. |
+| RF25 | CU25 | P0 | It. 5 | Pablo M. |
+| RF26 | CU26 | P1 | It. 27 | Pablo M. |
+| RF27 | CU27 | P0 | It. 6 | Pablo M. |
+| RF28 | CU28 | P1 | It. 28 | Pablo M. |
+| RF29 | CU29 | P1 | It. 29 | Pablo M. |
+| RF30 | CU30 | P1 | It. 30 | Pablo M. |
+| RF31 | CU31 | P1 | It. 31 | Pablo S. |
+| RF32 | CU32 | P0 | It. 2 | Diego |
+| RF33 | CU33 | P0 | It. 1 | Ángel |
+| RF34 | CU34 | P1 | It. 32 | Pablo S. |
+| RF35 | CU35 | P0 | It. 3 | Pablo S. |
+| RF36 | CU36 | P1 | It. 33 | Ángel |
+| RF37 | CU37 | P2 | It. 37 | *(ver plan)* |
+| RF38 | CU38 | P2 | It. 38 | *(ver plan)* |
