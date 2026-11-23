@@ -27,8 +27,10 @@ Seguimos los pasos de la metodología del Tema 1 (T.01.02): identificar los RF (
 | Entrega del Trabajo de Teoría 1 | 13 de noviembre de 2026 | Enunciado |
 | Calendario laboral | Lunes a viernes. No laborables en el periodo: 2/11 (traslado de Todos los Santos en Castilla-La Mancha) y 8/12 (Inmaculada Concepción) | Decreto 44/2025 de CLM |
 | Arquitectura | Cliente/servidor con MVC: un módulo `servidor` y dos clientes (`cliente-web` y `cliente-movil`) | Enunciado y Acta 03 (20/10) |
-| Stack de desarrollo | Java con Spring Boot y proyecto multimódulo Apache Maven; Visual Paradigm y PlantUML para los modelos | Enunciado (Java, Maven, Visual Paradigm) y decisión del equipo (Spring Boot) |
+| Stack de desarrollo | Java 21 y proyecto multimódulo Apache Maven, con el cliente web en HTML generado en Java (sin frameworks); Visual Paradigm y PlantUML para los modelos | Enunciado (Java, Maven, Visual Paradigm) y D-17 (sustituye a la idea inicial de Spring Boot) |
 | Stack de soporte (AI4SE) | VS Code + GitHub Copilot (licencia de estudiante UCLM, 0 €) y una suscripción compartida de Claude (20 €/mes) para tareas de arquitectura | Acta 01 (D02) para Copilot; Claude, decisión del equipo |
+
+> **Cambio respecto al plan inicial (D-17):** al principio se pensó en Spring Boot. Al empezar la construcción el equipo decidió generar el HTML del cliente en Java, con el servidor HTTP del JDK y comunicación simulada (D-13), para que todo el código quede dentro de Maven, se pruebe con JUnit y cuente para la cobertura de JaCoCo. La API REST real se deja para una fase posterior (D-17, fase 2).
 
 **Supuestos adicionales** (también recogidos en `DECISIONS.md`):
 
@@ -298,3 +300,5 @@ Todos los CU afectan al `servidor` y al `cliente-web`. Solo los CU del paciente 
 | Entrega (It. N) | 1.0.0 | 1.0.0 | 1.0.0 | **v1.0.0** |
 
 La versión del módulo tras cada CU es 0.*k*.0, donde *k* es el número de CU integrados en ese módulo. El título del issue de cada CU indica la versión esperada ("CU25 – Creación y reprogramación de citas (servidor v0.5.0)"), de modo que la planificación, el issue, la rama y el `pom.xml` cuentan la misma historia.
+
+> **Seguimiento (23/11/2026):** los módulos empezaron en `1.0.0` en lugar de `0.0.0` y suben un MINOR por CU integrado (`servidor` y `cliente-web` en `1.8.0-SNAPSHOT`). Ver [Gestión de la Configuración](Gestión-de-la-Configuración), apartado 5.
