@@ -43,6 +43,7 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 
 ## 👨‍💻 Miembros del Proyecto
 
+
 | 👤 Miembro | 🎯 Rol | Correo Electrónico |
 | :--- | :--- | :--- |
 | <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced"/> **Diego Pérez** | Coordinador | Diego.Perez22@alu.uclm.es |
@@ -51,8 +52,8 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 | <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="carla png" src="https://github.com/user-attachments/assets/9b56cfe2-621b-48cd-89fd-13f6cf8a1d0b" /> **Carla** | Experto en Maven | Carla.Rodriguez8@alu.uclm.es |
 | <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="menchen png" src="https://github.com/user-attachments/assets/ce99360f-e3af-4304-824c-3fc1cac4d938" /> **Pablo Menchén** | Experto en Programación | Pablo.Menchen1@alu.uclm.es |
 | <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" /> **Ángel** | Experto en Inteligencia Artificial | Angel.Sanchez31@alu.uclm.es |
-
 ---
+
 
 ## 📁 Documentos del repositorio
 
