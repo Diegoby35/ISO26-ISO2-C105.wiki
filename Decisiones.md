@@ -1,1 +1,45 @@
-Decisiones
+# 🧭 Decisiones
+
+Las decisiones de diseño y de proceso del proyecto se registran en el fichero **[`decisions.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/decisions.md)** del repositorio, junto al código, para que cada decisión viaje con el cambio que la origina (mismo PR). Esta página es el índice; el detalle (motivo, consecuencias y pendientes) está en el fichero.
+
+> Las decisiones **D01–D05** de las [actas](Acta-de-reuniones) son acuerdos de organización del equipo. Las **D-01, D-02…** (con guion) son las decisiones del proyecto registradas en `decisions.md`.
+
+## Decisiones vigentes en `develop`
+
+| ID | Decisión | Ámbito / CU |
+|---|---|---|
+| D-01 | Trazabilidad requisito → caso de uso → iteración (1 RF = 1 CU = 1 iteración) | Proceso |
+| D-02 | Fases e iteraciones de planificación (Iteración 0 e Iteración N) | Proceso |
+| D-03 | Arquitectura por componentes con contratos (interfaces) | Arquitectura |
+| D-04 | Integraciones hospitalarias (SSO, HCE, admisión, RIS/PACS) detrás de contratos y simuladas | Arquitectura |
+| D-05 | Roles y permisos: acceso mínimo necesario a la información clínica | Seguridad |
+| D-06 | Catálogo de pruebas y prioridades clínicas (urgente, preferente, ordinaria) | Dominio |
+| D-07 | Seguimiento y citas: separar la prescripción de seguimiento de las citas concretas | Dominio |
+| D-08 | Calidad y pruebas: criterios de aceptación → pruebas; datos ficticios | Calidad |
+| D-09 | Gestión del trabajo y de la configuración: ramas, PR, Semantic Versioning, wiki | Proceso |
+| D-10 | Modelo común de solicitud de prueba (paquete compartido `solicitud`) | CU11, CU14, CU15… |
+| D-11 | Un médico solo solicita pruebas para pacientes a su cargo | CU11 |
+| D-12 | Gestión de citas, restricciones de reprogramación y preservación del historial | CU25 |
+| D-13 | Comunicación cliente-servidor simulada (el cliente llama a las interfaces del servidor) | Arquitectura |
+| D-14 | Agendas de realización y su gestión por el médico (modelo compartido `agenda`) | CU16 |
+| D-15 | Casos de uso que dependen de otros: modelo compartido, quién lo crea, revisión y orden de integración | Proceso |
+| D-16 | Reparto entre el CU16 (gestión) y el CU17 (consulta) de agendas | CU16, CU17 |
+| D-17 | Estrategia de desarrollo del cliente: HTML generado en Java dentro de cada CU, REST en una fase posterior | Arquitectura / cliente |
+| D-18 | Consulta de agendas de realización por el médico | CU17 |
+| D-19 | Gestión de solicitudes de pruebas por el médico | CU14 |
+| D-20 | Registro de la realización de la prueba por el médico (vínculo cita-solicitud; se retira `marcarCitaRealizada` del CU25) | CU20 |
+| D-22 | Auditoría de accesos a datos clínicos: registro de solo añadir y decoradores sobre CU11, CU14, CU20 y CU25 | CU35 |
+| D-23 | Creación de informes de las pruebas por el médico | CU18 |
+
+## Números reservados
+
+| ID | Para | Motivo |
+|---|---|---|
+| D-21 | CU23 - Alta y modificación de pacientes (Diego) | Reparto acordado el 23/11 para que las ramas abiertas no coincidan de número (D-21 CU23, D-22 CU35, D-23 CU18) |
+
+## Cómo se registra una decisión
+
+1. Se añade en `decisions.md` con el **siguiente número libre** (comprobar `develop` antes de numerar).
+2. Formato: **Decisión · Motivo · Consecuencias · Pendiente del equipo**.
+3. Va en el **mismo PR** que el código que la aplica, y se enlaza desde el acta de la reunión en que se acordó.
+4. Si dos PR abiertos usan el mismo número, el que se integre en segundo lugar se renumera. Si se sabe de antemano que varias ramas van a crear decisiones a la vez, se **reservan los números** en esta página.
