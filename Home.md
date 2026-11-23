@@ -31,7 +31,7 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 | [Acta 02](Acta-de-reuniones#acta-de-reunión-nº-02--priorización-de-casos-de-uso-y-diagrama-global) | 13/10/2026 | Priorización de casos de uso y diagrama global |
 | [Acta 03](Acta-de-reuniones#acta-de-reunión-nº-03--reestructuración-cliente-servidor-y-planificación) | 20/10/2026 | Reestructuración cliente-servidor y planificación |
 | [Acta 04](Acta-de-reuniones#acta-de-reunión-nº-04--revisión-de-requisitos-replanificación-y-reparto-de-tareas) | 27/10/2026 | Revisión de requisitos, replanificación y reparto de tareas |
-| [Acta 05](Acta-de-reuniones#acta-de-reunión-nº-05--arranque-de-programación-y-relaciones-entre-casos-de-uso) | — | Arranque de la programación y relaciones entre casos de uso |
+| [Acta 05](Acta-de-reuniones#acta-de-reunión-nº-05--arranque-de-programación-y-relaciones-entre-casos-de-uso) | 17/11/2026 | Arranque de la programación y relaciones entre casos de uso |
 
 ## 🧩 Diagrama general de casos de uso
 
