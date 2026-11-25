@@ -175,22 +175,22 @@ Como todo el equipo trabaja en cada CU, una iteración dura entre 0,375 y 1 día
 | 14 | CU01 | Consulta de citas programadas | Paciente | B | 18 | 16/11 | 16/11 | Diego |
 | 15 | CU02 | Confirmación de citas programadas | Paciente | B | 18 | 16/11 | 17/11 | Diego |
 | 16 | CU03 | Solicitud de cambio de citas | Paciente | M | 30 | 17/11 | 17/11 | Diego |
-| 17 | CU04 | Solicitud de cancelación de citas | Paciente | M | 30 | 17/11 | 18/11 | Diego |
-| 18 | CU05 | Notificaciones y recordatorios de citas y preparación | Paciente | M | 30 | 18/11 | 19/11 | Diego |
-| 19 | CU06 | Notificación de disponibilidad de informes | Paciente | M | 30 | 19/11 | 19/11 | Diego |
-| 20 | CU07 | Consulta del historial de pruebas | Paciente | B | 18 | 19/11 | 20/11 | Diego |
-| 21 | CU10 | Información sobre pruebas de seguimiento y revisiones | Paciente | B | 18 | 20/11 | 20/11 | Diego |
+| 17 | CU04 | Solicitud de cancelación de citas | Paciente | M | 30 | 17/11 | 18/11 | Pablo S. |
+| 18 | CU05 | Notificaciones y recordatorios de citas y preparación | Paciente | M | 30 | 18/11 | 19/11 | Ángel |
+| 19 | CU06 | Notificación de disponibilidad de informes | Paciente | M | 30 | 19/11 | 19/11 | Carla |
+| 20 | CU07 | Consulta del historial de pruebas | Paciente | B | 18 | 19/11 | 20/11 | Pablo S. |
+| 21 | CU10 | Información sobre pruebas de seguimiento y revisiones | Paciente | B | 18 | 20/11 | 20/11 | Óscar |
 | 22 | CU12 | Prescripción de pruebas de seguimiento | Médico | M | 30 | 20/11 | 23/11 | Óscar |
 | 23 | CU13 | Generación automática de citas de seguimiento | Sistema (temporizador) | A | 48 | 23/11 | 24/11 | Óscar |
 | 24 | CU19 | Consulta de informes e imágenes (visor DICOM) | Médico | A | 48 | 24/11 | 25/11 | Carla |
 | 25 | CU21 | Registro de incidencias de la prueba | Médico | M | 30 | 25/11 | 25/11 | Carla |
-| 26 | CU24 | Baja de un paciente | Administrativo | M | 30 | 25/11 | 26/11 | Pablo M. |
-| 27 | CU26 | Cancelación de una cita | Administrativo | M | 30 | 26/11 | 26/11 | Pablo M. |
+| 26 | CU24 | Baja de un paciente | Administrativo | M | 30 | 25/11 | 26/11 | Diego |
+| 27 | CU26 | Cancelación de una cita | Administrativo | M | 30 | 26/11 | 26/11 | Pablo S. |
 | 28 | CU28 | Gestionar la lista de espera | Administrativo | M | 30 | 27/11 | 27/11 | Pablo M. |
 | 29 | CU29 | Gestionar las prioridades de las citas | Administrativo | M | 30 | 27/11 | 30/11 | Pablo M. |
 | 30 | CU30 | Gestionar huecos en la agenda | Administrativo | M | 30 | 30/11 | 30/11 | Pablo M. |
 | 31 | CU31 | Informes operativos de ocupación, esperas y cancelaciones | Administrativo | M | 30 | 30/11 | 01/12 | Pablo S. |
-| 32 | CU34 | Auditoría de actividades del sistema | Administrador | M | 30 | 01/12 | 02/12 | Pablo S. |
+| 32 | CU34 | Auditoría de actividades del sistema | Administrador | M | 30 | 01/12 | 02/12 | Ángel |
 | 33 | CU36 | Integración con sistemas hospitalarios (SSO, HCE, admisión, RIS/PACS con HL7/FHIR/DICOM) | Administrador | A | 48 | 02/12 | 03/12 | Ángel |
 
 ### Construcción: bloque P2, analítica, *feedback* y reportes (It. 34 – 38)
