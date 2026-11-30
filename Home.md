@@ -41,6 +41,8 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 <img width="3000" height="500" alt="diagrama png" src="https://github.com/user-attachments/assets/16062fdc-3f44-4880-895e-c8e2f16a059a" />
 </div>
 
+👉 **[Diagramas de Cliente y Servidor, con un diagrama por caso de uso](Diagramas-Cliente-Servidor)**
+
 ---
 
 ## 👨‍💻 Miembros del Proyecto
