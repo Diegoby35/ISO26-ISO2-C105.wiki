@@ -187,7 +187,7 @@ Creacion de ramas y estructuracion del sistema
 **Asistentes:** *(pendiente de completar)*
 **Redacta el acta:** Diego Pérez (coordinador). Publicada el 30/11/2026.
 
-> El apartado **Registro de desviaciones** se añadió el 30/11/2026, tras la revisión de la profesora, a partir de las fechas de la página [Iteraciones (PUD)](Iteraciones-(PUD)) y de la historia de `develop`. Los motivos marcados *(a confirmar)* los tiene que validar el responsable de cada CU.
+> El apartado **Registro de desviaciones** se añadió el 30/11/2026, tras la revisión de la profesora, a partir de las fechas de la página [Iteraciones (PUD)](Iteraciones-(PUD)) y de la historia de `develop`. Los responsables de cada CU confirmaron los motivos el 30/11/2026.
 
 ## Orden del día
 
@@ -220,16 +220,16 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | It1 | CU33 | 03/11 | 17/11 | +14 d | C1 y C3: empezó el 14/11, en cuanto hubo estructura Maven, y se integró el 17/11 con la parte del cliente. |
 | It2 | CU32 | 04/11 | 23/11 | +19 d | C4: necesitaba el control de acceso del administrador (CU33, 17/11) y aplica el horario de citación al CU25 (16/11). Se dejó tras el flujo clínico. |
-| It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. *(a confirmar)* |
+| It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. |
 | It4 | CU23 | 06/11 | 25/11 | +19 d | C4: el primer PR (#180) se cerró por conflictos con `develop` y hubo que rehacerlo (#191 y #192), con la ficha del paciente auditable. |
 | It5 | CU25 | 09/11 | 16/11 | +7 d | C1: empezó el 14/11, al tener la estructura Maven. |
-| It6 | CU27 | 10/11 | 24/11 | +14 d | C4: la agenda diaria se apoya en las agendas del CU16 y del CU17 (17 y 18/11). *(a confirmar)* |
+| It6 | CU27 | 10/11 | 24/11 | +14 d | C4: la agenda diaria se apoya en las agendas del CU16 y del CU17 (17 y 18/11). |
 | It7 | CU11 | 11/11 | 16/11 | +5 d | C1: empezó el 14/11, al tener la estructura Maven. |
-| It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. *(a confirmar)* |
-| It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). *(a confirmar)* |
+| It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. |
+| It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). |
 | It10 | CU16 | 12/11 | 17/11 | +5 d | C1 y C3. |
 | It11 | CU17 | 13/11 | 18/11 | +5 d | C1 y C3. |
-| It12 | CU20 | 13/11 | 23/11 | +10 d | C4: registra la realización de pruebas citadas en las agendas (CU17, 18/11). *(a confirmar)* |
+| It12 | CU20 | 13/11 | 23/11 | +10 d | C4: registra la realización de pruebas citadas en las agendas (CU17, 18/11). |
 | It13 | CU18 | 16/11 | 23/11 | +7 d | C4: el informe se hace sobre una prueba ya realizada (CU20, integrado el mismo 23/11). |
 
 El **CU34** (auditoría de actividades) no se entregó en la Release 1: se aplaza a la Release 2 porque el CU35 cubre lo imprescindible (D-31).
@@ -244,6 +244,6 @@ El **CU34** (auditoría de actividades) no se entregó en la Release 1: se aplaz
 
 | Tarea | Responsable | Fecha límite | Issue |
 | :--- | :--- | :--- | :--- |
-| Confirmar los motivos marcados *(a confirmar)* de sus CU | Responsable de cada CU | 02/12/2026 | — |
+| Confirmar el motivo del retraso de sus CU (CU35, CU27, CU14, CU15 y CU20) | Responsable de cada CU | 02/12/2026 | — · ✅ hecho el 30/11 |
 | Completar hora, lugar y asistentes de esta acta | Óscar Puebla (secretario) | 02/12/2026 | — |
 | Publicar el Plan v3 en la wiki manteniendo el plan original visible (D-31) | Por asignar | 02/12/2026 | — |
