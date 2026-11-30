@@ -2,8 +2,6 @@
 
 El enunciado pide que **todos los miembros del grupo** incorporen aquí una autoevaluación y una autocrítica de su experiencia en el proyecto. La autocrítica no tiene por qué ser negativa: se trata de identificar si hemos mejorado como ingenieros software.
 
-> Cada miembro rellena **solo su apartado**. Conviene escribirlo poco a poco (por ejemplo, al terminar cada CU) y no todo el último día.
-
 ## Experiencia general del equipo
 
 ### Por fases
@@ -17,9 +15,9 @@ El enunciado pide que **todos los miembros del grupo** incorporen aquí una auto
 | --- | --- | --- |
 | Surgió un desfase con las versiones: teníamos dos *pull requests*, cada una con un versionado diferente, que cuando fueron aprobadas descolocaron las versiones provocando saltos en ellas. | Se modificó la versión "al vuelo" directamente en cada rama problemática, pero tardamos demasiado en llegar a un consenso para la modificación de las versiones. Todo esto está reflejado en `decisions.md`. | Vamos a tener una visión más clara del versionado e intentaremos que haya un consenso previo para poder solventar estos problemas sin tener que debatir nada. |
 | Otro problema estaba relacionado con los conflictos que lanza una *pull request*, ya que teníamos varias abiertas. Si se hubieran mergeado en orden de llegada no habrían surgido conflictos entre ellas, pero al mergear primero las más nuevas comenzaron a salir conflictos por todos lados. | Se resolvió yendo a cada *pull request* no mergeada, bajando los cambios de `develop` a local, fusionando y resolviendo todos los conflictos. | Desde entonces intentamos que las *pull requests* se vayan mergeando a `develop` en el mismo orden en el que se van abriendo. |
-### Uso de la IA en el proyecto
-*(Para qué la usamos, cómo revisamos lo que generaba, qué decisiones no le dejamos tomar y qué aprendimos de trabajar con agentes.)*
 
+### Uso de la IA en el proyecto
+En este proyecto hemos utilizado la IA básicamente para programar el código y generar los paquetes, esto último es muy importante aclarar que la estructura de paquetes que la IA montaba estaba totalmente condicionada a una serie de especificaciones que de declaran en el archivo `GUIA_DESARROLLO.md` un archivo que el agente de IA debía leer al empezar con la implementación, otra decisión que la IA no tenía permitido tomar libremente es el nombre de las clases el cual también predefinido por unas pautas escritas también en el archivo `GUIA_DESARROLLO.md`, el flujo de comunicación entre el cliente y el servidor tampoco es algo que se deja a criterio del agente de IA ya que si lo hicieramos así, cada agente de cada alumno hubiera hecho esa conexión de una manera diferente lo que sería desastroso a nivel de mantenibilidad por ello, la IA puede consultar cual es el flujo de comunicaciones del archivo ´AGENTS.md´
 ---
 
 ## Autoevaluación individual
