@@ -3,6 +3,8 @@
 Planificación del Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica (SESCAM) según el Proceso Unificado de Desarrollo: fases, iteraciones, estimaciones (en horas y en tokens), costes, fechas, releases y versiones.
 
 > **Resumen:** 38 CU (1 RF = 1 CU = 1 iteración) · 6 personas · 30 €/h · Inicio el 06/10/2026 · Línea base de la arquitectura el 09/11 · Releases el 16/11 (v0.1.0), el 03/12 (v0.2.0) y el 07/12 (v0.3.0) · Entrega el **15/12/2026 (v1.0.0)** · Presupuesto **39.040 €** (43.360 € con contingencia) · ≈ 13,5 M tokens
+>
+> **Plan v3 (30/11/2026):** las iteraciones pendientes se han replanificado (D-31). Las fechas de esta página son las del **plan original y no se modifican**; las nuevas están en el [apartado 10. Plan v3](#10-plan-v3-replanificación-del-30112026).
 
 ---
 
@@ -214,6 +216,8 @@ El responsable de cada CU es quien redactó su issue según el reparto por bloqu
 | **Release 3**: versión funcional completa | It. 38 | 07/12/2026 | **v0.3.0** | *Feedback* del paciente (CU08, CU09) y cuadro de mando analítico (CU22, CU37, CU38) | Capacidad operacional inicial (fin de la Construcción) |
 | **Entrega final** | It. N | 15/12/2026 | **v1.0.0** | Sistema integrado, probado, empaquetado, desplegado y documentado | Entrega del producto |
 
+> **Plan v3 (30/11/2026):** las iteraciones pendientes se han replanificado (D-31). Las fechas de esta página son las del **plan original y no se modifican**; las nuevas están en el [apartado 10. Plan v3](#10-plan-v3-replanificación-del-30112026).
+
 El fin de la Elaboración (It. 5, 09/11) es un hito interno y no genera release. Cada release se cierra con una rama `release/x.y.z` que se fusiona en `main` con su etiqueta.
 
 ## 7. Presupuesto
@@ -320,3 +324,35 @@ Los módulos empezaron en `1.0.0` en lugar de `0.0.0`, así que la numeración r
 - El seguimiento real de cada iteración (versión con la que se integró cada CU, fechas y desviaciones) está en [Iteraciones (PUD)](Iteraciones-(PUD)).
 
 > **Pendiente de confirmar en reunión:** las versiones de los hitos futuros de esta tabla y el paso a `2.0.0` en la entrega.
+
+---
+
+## 10. Plan v3 (replanificación del 30/11/2026)
+
+> **Versión 3 del plan.** Todo lo anterior es la **planificación original**, que se mantiene visible y sin cambios. Esta versión solo cambia las fechas de las iteraciones pendientes y de las releases 2 y 3. Decisión: **D-31** de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md). Motivos de los retrasos: [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones). Seguimiento real: [Iteraciones (PUD)](Iteraciones-(PUD)).
+
+**Por qué.** Las iteraciones 1 a 13 terminaron entre 5 y 19 días tarde, así que las fechas originales de las iteraciones 14 a 38 ya no eran viables. El trabajo pendiente se reparte entre los seis miembros y se hace en paralelo, en lugar de una iteración tras otra.
+
+### Releases: plan original y Plan v3
+
+| Release | Versión | Plan original | Plan v3 | Cambio |
+|---|---|---|---|---|
+| Release 1 | `v0.1.0` | 16/11/2026 (14 CU) | Cerrada el 27/11/2026 con 13 CU y rehecha el 30/11/2026 (D-30) | El CU34 pasa a la Release 2 |
+| Release 2 | `v0.2.0` | 03/12/2026 | **viernes 11/12/2026** | Se añade el CU34. Último CU: CU24 |
+| Release 3 | `v0.3.0` | 07/12/2026 | **lunes 14/12/2026** | Los mismos 5 CU: CU08, CU09, CU22, CU37 y CU38 |
+| Entrega final | `v1.0.0` | 15/12/2026 | 15/12/2026 | Sin cambios |
+
+### Fecha de fin de cada CU pendiente
+
+| Responsable | CU y fecha de fin |
+|---|---|
+| Ángel | CU05 lun 30/11 · CU34 mié 02/12 · CU36 mié 09/12 |
+| Diego | CU01 mar 01/12 · CU02 jue 03/12 · CU03 mié 09/12 · CU24 vie 11/12 |
+| Pablo Santillana | CU26 lun 30/11 · CU04 mié 02/12 · CU07 vie 04/12 · CU31 mié 09/12 |
+| Pablo Menchén | CU28 lun 30/11 · CU29 jue 03/12 · CU30 mié 09/12 |
+| Óscar | CU12 lun 30/11 · CU13 vie 04/12 · CU10 mié 09/12 |
+| Carla | CU21 lun 30/11 · CU19 vie 04/12 · CU06 jue 10/12 |
+
+A 30/11/2026 ya están integrados en `develop` el CU12 (28/11), el CU28 y el CU26 (30/11).
+
+**Cómo se sigue:** al integrar cada CU se apunta su fin real, su versión y su release en [Iteraciones (PUD)](Iteraciones-(PUD)). Si una fecha del Plan v3 deja de ser viable, se decide en reunión, se registra en `DECISIONS.md` y se publica una nueva versión del plan, sin borrar las anteriores.

@@ -75,7 +75,7 @@ Responsable del desarrollo de las tareas asignadas.
 1. **Asignación:** cada tarea se crea como un *issue* y se asigna a un miembro.
 2. **Desarrollo:** se trabaja en una rama propia (`feature/nombre-tarea`), nunca directamente sobre `main`.
 3. **Revisión:** al terminar, se abre un *Pull Request* que debe revisar al menos otro miembro.
-4. **Integración:** una vez aprobado, el Coordinador hace el *merge* a `main`.
+4. **Integración:** una vez aprobado por otra persona, el PR se fusiona en `develop` ("Create a merge commit", sin borrar la rama). A `main` solo llegan las ramas `release/x.y.z` y `hotfix/x.y.z`, nunca `develop` ni una `feature/*` (D-30).
 
 ### ✍️ Convención de commits
 | Prefijo | Uso |

@@ -18,7 +18,9 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 
 | Rama | Uso | Quién escribe |
 |---|---|---|
-| `main` | Versiones entregadas (releases etiquetadas) | Solo mediante PR desde `develop` al cerrar una release |
+| `main` | Versiones entregadas (releases etiquetadas) | Solo mediante PR desde una rama `release/x.y.z` o `hotfix/x.y.z`, aprobado por otra persona; **nunca** desde `develop` ni desde una `feature/*` (D-30) |
+| `release/x.y.z` | Cerrar una versión del producto: sale de `develop`, solo admite correcciones y se fusiona en `main` (etiqueta `vX.Y.Z`) y de vuelta en `develop` | Quien prepara la release, con PR aprobado por otra persona |
+| `hotfix/x.y.z` | Corregir una incidencia de una versión **ya entregada**: sale de `main`, sube el PATCH del producto y vuelve a `main` y a `develop`. No sirve para introducir versiones pendientes | Quien corrige la incidencia, con PR aprobado por otra persona |
 | `develop` | Integración: siempre compila y pasa las pruebas | Solo mediante PR revisado |
 | `feature/CUxx` | Trabajo de un caso de uso (servidor, cliente, pruebas y documentación) | El responsable del CU |
 | `feature/<tarea>` | Tareas que no son un CU (estructura Maven, frontend común, documentación…) | Quien la tiene asignada |

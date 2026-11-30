@@ -34,7 +34,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It12 | CU20 Registro de realización de la prueba | 13/11 | 21/11 | 13/11 | ✅ 23/11 | +10 días | servidor 1.6.0 | R1 | #183 |
 | It13 | CU18 Creación de informes de las pruebas | 13/11 | 23/11 | 16/11 | ✅ 23/11 | +7 días | servidor 1.8.0 | **R1** (cierre) | #185 |
 
-**Release 1:** prevista el 16/11 como `v0.1.0`. Se cerró el 27/11 con los 13 CU de esta tabla, pero llevando `develop` directamente a `main` (rama `hotfix/1.13.0`, PR #202) y con la etiqueta `v1.13.0`, que es la versión del servidor y no la del producto. Por indicación de la profesora se va a rehacer como `release/0.1.0` → `main` con la etiqueta **`v0.1.0`**; la etiqueta `v1.13.0` no se borra y se explica en `decisions.md`. Después, `develop` pasó a `1.14.0-SNAPSHOT` (PR #203).
+**Release 1:** prevista el 16/11 como `v0.1.0`. Se cerró el 27/11 con los 13 CU de esta tabla, pero llevando `develop` directamente a `main` (rama `hotfix/1.13.0`, PR #202) y con la etiqueta `v1.13.0`, que es la versión del servidor y no la del producto. Por indicación de la profesora se rehízo el 30/11/2026 como `release/0.1.0` → `main` (PR #207) con la etiqueta **`v0.1.0`** y su [Release](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.1.0); `develop` volvió a recibir la release y pasó a `0.2.0-SNAPSHOT` (PR #209). La etiqueta `v1.13.0` no se borra y se explica en la D-30. Tras el cierre del 27/11, los módulos de `develop` pasaron a `1.14.0-SNAPSHOT` (PR #203). Fechas nuevas de las iteraciones pendientes: [Plan v3](Planificación#10-plan-v3-replanificación-del-30112026).
 
 ## Construcción: P1 (It. 14 – 33)
 
