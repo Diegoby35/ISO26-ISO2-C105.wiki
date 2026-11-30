@@ -65,7 +65,7 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 
 | Release | Iteración | Fecha prevista | Estado |
 |---|---|---|---|
-| R1 `v0.1.0` | It. 13 | 16/11/2026 | Pendiente de etiquetar *(actualizar)* |
+| R1 `v0.1.0` | It. 13 | 16/11/2026 | Etiquetada el 30/11/2026 desde `release/0.1.0` (PR #207, D-30): [Release v0.1.0](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.1.0). Vuelta a `develop`: PR #209 |
 | R2 `v0.2.0` | It. 33 | 03/12/2026 | — |
 | R3 `v0.3.0` | It. 38 | 07/12/2026 | — |
 | Entrega `v1.0.0` | It. N | 15/12/2026 | — |
