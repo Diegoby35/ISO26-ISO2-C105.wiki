@@ -178,3 +178,70 @@ Creacion de ramas y estructuracion del sistema
 
 **Fecha:** 24/11/2026
 **Objetivo:** Revisar el avance de la programación de los casos de uso, comprobar cómo se resuelven las relaciones entre ellos en el código y resolver dudas o conflictos técnicos.
+
+---
+
+# Acta de reunión nº 06 — Seguimiento de la Release 1 y registro de desviaciones
+
+**Fecha:** 24/11/2026 · **Hora:** *(pendiente de completar)* · **Lugar/medio:** *(pendiente de completar)*
+**Asistentes:** *(pendiente de completar)*
+**Redacta el acta:** Diego Pérez (coordinador). Publicada el 30/11/2026.
+
+> El apartado **Registro de desviaciones** se añadió el 30/11/2026, tras la revisión de la profesora, a partir de las fechas de la página [Iteraciones (PUD)](Iteraciones-(PUD)) y de la historia de `develop`. Los motivos marcados *(a confirmar)* los tiene que validar el responsable de cada CU.
+
+## Orden del día
+
+1. Revisar el avance de la programación de los casos de uso y las relaciones entre ellos (objetivo fijado en el acta nº 05).
+2. Estado de los Pull Requests hacia `develop`.
+3. Registro de las desviaciones de las iteraciones 1 a 13 respecto a la planificación original.
+
+## Desarrollo y decisiones
+
+**Estado a 24/11/2026.** Desde el acta nº 05 se han integrado en `develop`: CU17 (#181, 18/11), CU14 (#182, 21/11), CU20 (#183), CU35 (#184), CU18 (#185) y CU32 (#188) el 23/11, y CU27 (#189) y las correcciones de CU17 y CU20 (#186) el 24/11. Seguían abiertos CU23 y CU15, que se integraron el 25/11 (#192 y #190).
+
+### Registro de desviaciones (iteraciones 1 a 13 de la Release 1)
+
+Las fechas previstas son las de la [Planificación](Planificación) original, que **no se modifica**. Inicio y fin reales, versión y release de cada iteración: [Iteraciones (PUD)](Iteraciones-(PUD)).
+
+**Causas comunes**
+
+| ID | Causa | Iteraciones afectadas |
+| :--- | :--- | :--- |
+| **C1** | **Estructura Maven multimódulo tardía:** el pom padre, los módulos `servidor` y `cliente` y la integración continua no estuvieron en `develop` hasta el 09/11 (PR #159 a #167). Antes no había una base común sobre la que abrir las ramas de los CU, y las iteraciones 1 a 8 estaban previstas entre el 03/11 y el 11/11. | It1 – It13 |
+| **C2** | **Estimación optimista:** el plan daba a cada CU entre 0,375 y 1 día de trabajo de todo el equipo, sin contar el tiempo de revisar y corregir lo que genera la IA ni de resolver los conflictos entre ramas. | It1 – It13 |
+| **C3** | **Estrategia del cliente web decidida el 17/11 (D-17):** hasta entonces no estaba claro cómo hacer las pantallas, y los CU no se podían cerrar con su parte de cliente. | It1, It5, It7, It10, It11 |
+| **C4** | **Dependencias entre CU (D-10, D-15):** algunos CU necesitaban el modelo común o el código de otro CU ya integrado, y se priorizó el flujo clínico del médico. | It2 – It4, It6, It8, It9, It12, It13 |
+
+**Motivo por iteración**
+
+| Iteración | CU | Fin previsto | Fin real | Desviación | Motivo |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| It1 | CU33 | 03/11 | 17/11 | +14 d | C1 y C3: empezó el 14/11, en cuanto hubo estructura Maven, y se integró el 17/11 con la parte del cliente. |
+| It2 | CU32 | 04/11 | 23/11 | +19 d | C4: necesitaba el control de acceso del administrador (CU33, 17/11) y aplica el horario de citación al CU25 (16/11). Se dejó tras el flujo clínico. |
+| It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. *(a confirmar)* |
+| It4 | CU23 | 06/11 | 25/11 | +19 d | C4: el primer PR (#180) se cerró por conflictos con `develop` y hubo que rehacerlo (#191 y #192), con la ficha del paciente auditable. |
+| It5 | CU25 | 09/11 | 16/11 | +7 d | C1: empezó el 14/11, al tener la estructura Maven. |
+| It6 | CU27 | 10/11 | 24/11 | +14 d | C4: la agenda diaria se apoya en las agendas del CU16 y del CU17 (17 y 18/11). *(a confirmar)* |
+| It7 | CU11 | 11/11 | 16/11 | +5 d | C1: empezó el 14/11, al tener la estructura Maven. |
+| It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. *(a confirmar)* |
+| It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). *(a confirmar)* |
+| It10 | CU16 | 12/11 | 17/11 | +5 d | C1 y C3. |
+| It11 | CU17 | 13/11 | 18/11 | +5 d | C1 y C3. |
+| It12 | CU20 | 13/11 | 23/11 | +10 d | C4: registra la realización de pruebas citadas en las agendas (CU17, 18/11). *(a confirmar)* |
+| It13 | CU18 | 16/11 | 23/11 | +7 d | C4: el informe se hace sobre una prueba ya realizada (CU20, integrado el mismo 23/11). |
+
+El **CU34** (auditoría de actividades) no se entregó en la Release 1: se aplaza a la Release 2 porque el CU35 cubre lo imprescindible (D-31).
+
+| ID | Decisión | Justificación |
+| :--- | :--- | :--- |
+| **D01** | Se aceptan los motivos anteriores como registro de desviaciones de la Release 1. | Lo pide la profesora (revisión del 30/11) y la D-31. |
+| **D02** | Las fechas originales del plan no se cambian; las iteraciones pendientes se replanifican en una nueva versión del plan (Plan v3, D-31). | Mantener visible la planificación original. |
+| **D03** | Al empezar cada CU se reservan su versión y su número de decisión. | Evitar versiones repetidas o saltadas (de 1.8.0 a 1.10.0, D-30). |
+
+## Tareas asignadas
+
+| Tarea | Responsable | Fecha límite | Issue |
+| :--- | :--- | :--- | :--- |
+| Confirmar los motivos marcados *(a confirmar)* de sus CU | Responsable de cada CU | 02/12/2026 | — |
+| Completar hora, lugar y asistentes de esta acta | Óscar Puebla (secretario) | 02/12/2026 | — |
+| Publicar el Plan v3 en la wiki manteniendo el plan original visible (D-31) | Por asignar | 02/12/2026 | — |

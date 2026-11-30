@@ -77,7 +77,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 
 | Desviación | Datos | Causa | Acción |
 |---|---|---|---|
-| Las iteraciones empezaron tarde | It1 – It13 empezaron entre **3 y 19 días** después de lo previsto y terminaron entre **5 y 19 días** tarde | Sesgo de optimismo (iteraciones de 0,375 – 1 día con todo el equipo) y reestructuración del proyecto Maven hasta el 09/11 | Motivo de cada retraso en el acta; replanificar It14 – It38 en reunión |
+| Las iteraciones empezaron tarde | It1 – It13 empezaron entre **3 y 19 días** después de lo previsto y terminaron entre **5 y 19 días** tarde | Sesgo de optimismo (iteraciones de 0,375 – 1 día con todo el equipo) y reestructuración del proyecto Maven hasta el 09/11 | Motivo de cada retraso: [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones); replanificar It14 – It38 en reunión |
 | Release 1 fuera de fecha y mal etiquetada | Prevista 16/11 `v0.1.0`; cerrada 27/11 como `v1.13.0`, de `develop` a `main` sin rama `release` | Se confundió la versión del módulo con la del producto | Rehacer `release/0.1.0` → `main` con etiqueta `v0.1.0`; explicarlo en `decisions.md` |
 | Versiones repetidas o saltadas | CU11 y CU25 integraron con 1.1.0; CU33 y CU16 con 1.2.0; CU15 no subió versión; **1.9.0 no se usó** (de 1.8.0 a 1.10.0); 1.13.0 fue la del hotfix | Varias ramas abiertas a la vez subiendo la misma versión | Reservar la versión y el número de decisión al empezar cada CU, como se hizo con la D-21/D-22/D-23 |
 | CU que dependen de otros | CU20 y CU35, CU25 y CU26 tocan los mismos ficheros | Modelos compartidos y arranque común | Regla D-15: orden de integración y actualizar con `develop` antes del PR |
