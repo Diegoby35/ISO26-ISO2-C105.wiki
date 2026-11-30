@@ -301,4 +301,22 @@ Todos los CU afectan al `servidor` y al `cliente-web`. Solo los CU del paciente 
 
 La versión del módulo tras cada CU es 0.*k*.0, donde *k* es el número de CU integrados en ese módulo. El título del issue de cada CU indica la versión esperada ("CU25 – Creación y reprogramación de citas (servidor v0.5.0)"), de modo que la planificación, el issue, la rama y el `pom.xml` cuentan la misma historia.
 
-> **Seguimiento (23/11/2026):** los módulos empezaron en `1.0.0` en lugar de `0.0.0` y suben un MINOR por CU integrado (`servidor` y `cliente-web` en `1.8.0-SNAPSHOT`). Ver [Gestión de la Configuración](Gestión-de-la-Configuración), apartado 5.
+### Numeración real de los módulos (actualización del 30/11/2026)
+
+Los módulos empezaron en `1.0.0` en lugar de `0.0.0`, así que la numeración real es **1.*k*.0** en vez de 0.*k*.0: cada CU que añade funcionalidad sigue subiendo un MINOR y cada corrección un PATCH. La tabla original se mantiene arriba como plan inicial; esta es la que se sigue a partir de ahora:
+
+| Hito | `servidor` | `cliente-web` | `cliente-movil` | Producto |
+|---|---|---|---|---|
+| Inicio (It. 0) | 1.0.0 | 1.0.0 | 1.0.0 | 0.1.0-SNAPSHOT |
+| Fin de la Elaboración (It. 5) | 1.5.0 | 1.5.0 | 1.0.0 | 0.1.0-SNAPSHOT |
+| Release 1 (It. 13) | 1.13.0 | 1.13.0 | 1.0.0 | **v0.1.0** |
+| Release 2 (It. 33) | 1.33.0 | 1.33.0 | 1.8.0 | **v0.2.0** |
+| Release 3 (It. 38) | 1.38.0 | 1.38.0 | 1.10.0 | **v0.3.0** |
+| Entrega (It. N) | 2.0.0 | 2.0.0 | 2.0.0 | **v1.0.0** |
+
+- La versión del **producto** (pom padre) sigue el plan original: `v0.1.0`, `v0.2.0`, `v0.3.0` y `v1.0.0`. Las etiquetas de `main` llevan siempre la versión del producto, nunca la de un módulo.
+- **No se saltan versiones:** cada CU usa la siguiente versión libre de `develop` y la reserva al empezar, para que dos ramas abiertas no suban a la misma.
+- En la entrega final, los módulos pasan a `2.0.0` (cambio de MAJOR: primera API pública estable).
+- El seguimiento real de cada iteración (versión con la que se integró cada CU, fechas y desviaciones) está en [Iteraciones (PUD)](Iteraciones-(PUD)).
+
+> **Pendiente de confirmar en reunión:** las versiones de los hitos futuros de esta tabla y el paso a `2.0.0` en la entrega.
