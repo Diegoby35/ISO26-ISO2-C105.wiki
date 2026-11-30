@@ -211,7 +211,7 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | :--- | :--- | :--- |
 | **C1** | **Estructura Maven multimódulo tardía:** el pom padre, los módulos `servidor` y `cliente` y la integración continua no estuvieron en `develop` hasta el 09/11 (PR #159 a #167). Antes no había una base común sobre la que abrir las ramas de los CU, y las iteraciones 1 a 8 estaban previstas entre el 03/11 y el 11/11. | It1 – It13 |
 | **C3** | **Estrategia del cliente web decidida el 17/11 (D-17):** hasta entonces no estaba claro cómo hacer las pantallas, y los CU no se podían cerrar con su parte de cliente. | It1, It5, It7, It10, It11 |
-| **C4** | **Dependencias entre CU (D-10, D-15):** algunos CU necesitaban el modelo común o el código de otro CU ya integrado, y se priorizó el flujo clínico del médico. | It2 – It4, It8, It9, It12, It13 |
+| **C4** | **Dependencias entre CU (D-10, D-15):** algunos CU necesitaban el modelo común o el código de otro CU ya integrado, y se priorizó el flujo clínico del médico. | It2 – It4, It8, It9, It11 – It13 |
 
 **Motivo por iteración**
 
@@ -227,9 +227,9 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. *(pendiente de confirmar por su responsable)* |
 | It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). *(pendiente de confirmar por su responsable)* |
 | It10 | CU16 | 12/11 | 17/11 | +5 d | C1 y C3. *(pendiente de confirmar por su responsable)* |
-| It11 | CU17 | 13/11 | 18/11 | +5 d | C1 y C3. *(pendiente de confirmar por su responsable)* |
-| It12 | CU20 | 13/11 | 23/11 | +10 d | C4: registra la realización de pruebas citadas en las agendas (CU17, 18/11). *(pendiente de confirmar por su responsable)* |
-| It13 | CU18 | 16/11 | 23/11 | +7 d | C4: el informe se hace sobre una prueba ya realizada (CU20, integrado el mismo 23/11). *(pendiente de confirmar por su responsable)* |
+| It11 | CU17 | 13/11 | 18/11 | +5 d | C1, C3 y C4: empezó el 17/11, el día en que se cerró la estrategia del cliente web (D-17) y se integró el CU16 (#174), cuyas agendas consulta el CU17. *Confirmado por Carla el 30/11.* |
+| It12 | CU20 | 13/11 | 23/11 | +10 d | C4: dependía de los cambios acordados en el CU25 y en el modelo común `Cita`. Además, CU17, CU20 y CU18 los hizo la misma responsable, uno detrás de otro: el CU20 empezó el 21/11, después de terminar el CU17. *Confirmado por Carla el 30/11.* |
+| It13 | CU18 | 16/11 | 23/11 | +7 d | C4: el informe se hace sobre una prueba ya realizada (CU20, integrado el mismo 23/11). *Confirmado por Carla el 30/11.* |
 
 | ID | Decisión | Justificación |
 | :--- | :--- | :--- |
