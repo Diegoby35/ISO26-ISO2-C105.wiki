@@ -14,9 +14,9 @@ El enunciado pide que **todos los miembros del grupo** incorporen aquí una auto
 
 ### Problemas del equipo y cómo los resolvimos
 | Problema | Cómo lo resolvimos | Qué haríamos distinto |
-|---|---|---|
-| *(p. ej. dos PR que tocaban los mismos ficheros)* | *(p. ej. regla D-15 y orden de integración)* | |
-
+| --- | --- | --- |
+| Surgió un desfase con las versiones: teníamos dos *pull requests*, cada una con un versionado diferente, que cuando fueron aprobadas descolocaron las versiones provocando saltos en ellas. | Se modificó la versión "al vuelo" directamente en cada rama problemática, pero tardamos demasiado en llegar a un consenso para la modificación de las versiones. Todo esto está reflejado en `decisions.md`. | Vamos a tener una visión más clara del versionado e intentaremos que haya un consenso previo para poder solventar estos problemas sin tener que debatir nada. |
+| Otro problema estaba relacionado con los conflictos que lanza una *pull request*, ya que teníamos varias abiertas. Si se hubieran mergeado en orden de llegada no habrían surgido conflictos entre ellas, pero al mergear primero las más nuevas comenzaron a salir conflictos por todos lados. | Se resolvió yendo a cada *pull request* no mergeada, bajando los cambios de `develop` a local, fusionando y resolviendo todos los conflictos. | Desde entonces intentamos que las *pull requests* se vayan mergeando a `develop` en el mismo orden en el que se van abriendo. |
 ### Uso de la IA en el proyecto
 *(Para qué la usamos, cómo revisamos lo que generaba, qué decisiones no le dejamos tomar y qué aprendimos de trabajar con agentes.)*
 
