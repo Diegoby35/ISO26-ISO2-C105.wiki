@@ -86,6 +86,13 @@ Responsable del desarrollo de las tareas asignadas.
 | `style:` | Formato, sin cambios de lógica |
 | `refactor:` | Reestructuración del código |
 
+### 📧 Cuentas de los commits
+Los commits se hacen con la cuenta de la universidad (`@alu.uclm.es`, D-30). Algunos commits antiguos se hicieron con otra cuenta; el historial no se reescribe y la correspondencia queda aquí, en la [D-33](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md) y en el fichero `.mailmap` del repositorio.
+
+| Correo usado en el commit | Nombre de autor | Corresponde a | Hasta |
+|---|---|---|---|
+| `dieguitopeca@gmail.com` | `Diegoby35`, `Diegoby_35` | **Diego Pérez Camacho**, `Diego.Perez22@alu.uclm.es` (GitHub @Diegoby35) | 30/11/2026 (después: cuenta de la universidad) |
+
 ---
 
 ## 💬 Comunicación
