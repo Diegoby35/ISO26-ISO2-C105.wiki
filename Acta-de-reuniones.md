@@ -201,6 +201,8 @@ Creacion de ramas y estructuracion del sistema
 
 ### Registro de desviaciones (iteraciones 1 a 13 de la Release 1)
 
+> **Hemos tenido retrasos con respecto a lo que teníamos planificado.** Las 13 iteraciones de la Release 1 empezaron entre 3 y 19 días más tarde de lo previsto y terminaron entre 5 y 19 días tarde. La Release 1, planificada para el 16/11/2026 como `v0.1.0`, se cerró el 27/11/2026 y no se etiquetó correctamente como `v0.1.0` hasta el 30/11/2026 (D-30). Además, el CU34 no se entregó en la Release 1.
+
 Las fechas previstas son las de la [Planificación](Planificación) original, que **no se modifica**. Inicio y fin reales, versión y release de cada iteración: [Iteraciones (PUD)](Iteraciones-(PUD)).
 
 **Causas comunes**
@@ -234,7 +236,7 @@ El **CU34** (auditoría de actividades) no se entregó en la Release 1: se aplaz
 
 | ID | Decisión | Justificación |
 | :--- | :--- | :--- |
-| **D01** | Se aceptan los motivos anteriores como registro de desviaciones de la Release 1. | Lo pide la profesora (revisión del 30/11) y la D-31. |
+| **D01** | El equipo reconoce los retrasos respecto a la planificación y acepta los motivos anteriores como registro de desviaciones de la Release 1. | Lo pide la profesora (revisión del 30/11) y la D-31. |
 | **D02** | Las fechas originales del plan no se cambian; las iteraciones pendientes se replanifican en una nueva versión del plan (Plan v3, D-31). | Mantener visible la planificación original. |
 | **D03** | Al empezar cada CU se reservan su versión y su número de decisión. | Evitar versiones repetidas o saltadas (de 1.8.0 a 1.10.0, D-30). |
 
