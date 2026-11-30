@@ -93,7 +93,7 @@ Los commits se hacen con la cuenta de la universidad (`@alu.uclm.es`, D-30). Alg
 |---|---|---|---|
 | `dieguitopeca@gmail.com` | `Diegoby35`, `Diegoby_35` | **Diego Pérez Camacho**, `Diego.Perez22@alu.uclm.es` (GitHub @Diegoby35) | 30/11/2026 (después: cuenta de la universidad) |
 | `207023007+carlarr19@users.noreply.github.com` | Carla Rodríguez Romero | **Carla Rodríguez Romero**, `carla.rodriguez8@alu.uclm.es` (GitHub @carlarr19) | 27/11/2026 |
-| `pmenchen521@gmail.com` | `pabMs-005` | **Pablo Menchén Sánchez**, `Pablo.Menchen1@alu.uclm.es` (GitHub @pabMs-005, distinta de @pabloMenchen06; pendiente de que lo confirme) | 17/11/2026 |
+| `pmenchen521@gmail.com` | `pabMs-005` | **Pablo Menchén Sánchez**, `Pablo.Menchen1@alu.uclm.es` (segunda cuenta de GitHub @pabMs-005; su cuenta buena es @pabloMenchen06) | 17/11/2026 |
 
 ---
 
