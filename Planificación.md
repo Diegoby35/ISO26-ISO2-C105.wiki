@@ -337,8 +337,8 @@ Los módulos empezaron en `1.0.0` en lugar de `0.0.0`, así que la numeración r
 
 | Release | Versión | Plan original | Plan v3 | Cambio |
 |---|---|---|---|---|
-| Release 1 | `v0.1.0` | 16/11/2026 (14 CU) | Cerrada el 27/11/2026 con 13 CU y rehecha el 30/11/2026 (D-30) | El CU34 pasa a la Release 2 |
-| Release 2 | `v0.2.0` | 03/12/2026 | **viernes 11/12/2026** | Se añade el CU34. Último CU: CU24 |
+| Release 1 | `v0.1.0` | 16/11/2026 (13 CU) | Cerrada el 27/11/2026 con sus 13 CU y rehecha el 30/11/2026 (D-30) | Entregada tarde, con el mismo contenido |
+| Release 2 | `v0.2.0` | 03/12/2026 | **viernes 11/12/2026** | Mismo contenido que en el plan original (el CU34 ya estaba en la R2, iteración 32); solo cambia la fecha. Último CU: CU24 |
 | Release 3 | `v0.3.0` | 07/12/2026 | **lunes 14/12/2026** | Los mismos 5 CU: CU08, CU09, CU22, CU37 y CU38 |
 | Entrega final | `v1.0.0` | 15/12/2026 | 15/12/2026 | Sin cambios |
 

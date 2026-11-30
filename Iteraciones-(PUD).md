@@ -38,40 +38,40 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 
 ## Construcción: P1 (It. 14 – 33)
 
-| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin real | Desviación | Versión del módulo | Release | PR |
-|---|---|---|---|---|---|---|---|---|---|
-| It14 | CU01 Consulta de citas programadas | 16/11 | — | 16/11 | ⏳ | — | — | R2 | — |
-| It15 | CU02 Confirmación de citas | 16/11 | — | 17/11 | ⏳ | — | — | R2 | — |
-| It16 | CU03 Solicitud de cambio de citas | 17/11 | — | 17/11 | ⏳ | — | — | R2 | — |
-| It17 | CU04 Solicitud de cancelación de citas | 17/11 | — | 18/11 | ⏳ | — | — | R2 | — |
-| It18 | CU05 Notificaciones y recordatorios | 18/11 | — | 19/11 | ⏳ | — | — | R2 | — |
-| It19 | CU06 Notificación de disponibilidad de informes | 19/11 | — | 19/11 | ⏳ | — | — | R2 | — |
-| It20 | CU07 Consulta del historial de pruebas | 19/11 | — | 20/11 | ⏳ | — | — | R2 | — |
-| It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | — | 20/11 | ⏳ | — | — | R2 | — |
-| It22 | CU12 Prescripción de pruebas de seguimiento | 20/11 | 27/11 | 23/11 | ✅ 28/11 | +5 días | servidor 1.14.0 | R2 | #200 |
-| It23 | CU13 Citas de seguimiento automáticas | 23/11 | — | 24/11 | ⏳ | — | — | R2 | — |
-| It24 | CU19 Consulta de informes e imágenes | 24/11 | — | 25/11 | ⏳ | — | — | R2 | — |
-| It25 | CU21 Registro de incidencias de la prueba | 25/11 | — | 25/11 | ⏳ | — | — | R2 | — |
-| It26 | CU24 Baja de un paciente | 25/11 | — | 26/11 | ⏳ | — | — | R2 | — |
-| It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | 🔍 PR abierto | — | servidor 1.16.0 (en revisión) | R2 | #208 |
-| It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
-| It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | ⏳ | — | — | R2 | — |
-| It30 | CU30 Huecos en la agenda | 30/11 | — | 30/11 | ⏳ | — | — | R2 | — |
-| It31 | CU31 Informes operativos | 30/11 | — | 01/12 | ⏳ | — | — | R2 | — |
-| It32 | CU34 Auditoría de actividades del sistema | 01/12 | — | 02/12 | ⏳ | — | — | R2 | — |
-| It33 | CU36 Integración con sistemas hospitalarios | 02/12 | — | 03/12 | ⏳ | — | — | **R2** (cierre) | — |
+| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
+|---|---|---|---|---|---|---|---|---|---|---|
+| It14 | CU01 Consulta de citas programadas | 16/11 | — | 16/11 | mar 01/12 | ⏳ | — | — | R2 | — |
+| It15 | CU02 Confirmación de citas | 16/11 | — | 17/11 | jue 03/12 | ⏳ | — | — | R2 | — |
+| It16 | CU03 Solicitud de cambio de citas | 17/11 | — | 17/11 | mié 09/12 | ⏳ | — | — | R2 | — |
+| It17 | CU04 Solicitud de cancelación de citas | 17/11 | — | 18/11 | mié 02/12 | ⏳ | — | — | R2 | — |
+| It18 | CU05 Notificaciones y recordatorios | 18/11 | — | 19/11 | lun 30/11 | ⏳ | — | — | R2 | — |
+| It19 | CU06 Notificación de disponibilidad de informes | 19/11 | — | 19/11 | jue 10/12 | ⏳ | — | — | R2 | — |
+| It20 | CU07 Consulta del historial de pruebas | 19/11 | — | 20/11 | vie 04/12 | ⏳ | — | — | R2 | — |
+| It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | — | 20/11 | mié 09/12 | ⏳ | — | — | R2 | — |
+| It22 | CU12 Prescripción de pruebas de seguimiento | 20/11 | 27/11 | 23/11 | lun 30/11 | ✅ 28/11 | +5 días | servidor 1.14.0 | R2 | #200 |
+| It23 | CU13 Citas de seguimiento automáticas | 23/11 | — | 24/11 | vie 04/12 | ⏳ | — | — | R2 | — |
+| It24 | CU19 Consulta de informes e imágenes | 24/11 | — | 25/11 | vie 04/12 | ⏳ | — | — | R2 | — |
+| It25 | CU21 Registro de incidencias de la prueba | 25/11 | — | 25/11 | lun 30/11 | ⏳ | — | — | R2 | — |
+| It26 | CU24 Baja de un paciente | 25/11 | — | 26/11 | vie 11/12 | ⏳ | — | — | R2 | — |
+| It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | 🔍 PR abierto | — | servidor 1.16.0 (en revisión) | R2 | #208 |
+| It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
+| It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | jue 03/12 | ⏳ | — | — | R2 | — |
+| It30 | CU30 Huecos en la agenda | 30/11 | — | 30/11 | mié 09/12 | ⏳ | — | — | R2 | — |
+| It31 | CU31 Informes operativos | 30/11 | — | 01/12 | mié 09/12 | ⏳ | — | — | R2 | — |
+| It32 | CU34 Auditoría de actividades del sistema | 01/12 | — | 02/12 | mié 02/12 | ⏳ | — | — | R2 | — |
+| It33 | CU36 Integración con sistemas hospitalarios | 02/12 | — | 03/12 | mié 09/12 | ⏳ | — | — | **R2** (cierre) | — |
 
 ## Construcción: P2 (It. 34 – 38)
 
-| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin real | Desviación | Versión del módulo | Release | PR |
-|---|---|---|---|---|---|---|---|---|---|
-| It34 | CU08 Comunicar incidencias | 03/12 | — | 03/12 | ⏳ | — | — | R3 | — |
-| It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | ⏳ | — | — | R3 | — |
-| It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | — | 04/12 | ⏳ | — | — | R3 | — |
-| It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | ⏳ | — | — | R3 | — |
-| It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | ⏳ | — | — | **R3** (cierre) | — |
+| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
+|---|---|---|---|---|---|---|---|---|---|---|
+| It34 | CU08 Comunicar incidencias | 03/12 | — | 03/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
+| It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
+| It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
+| It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
+| It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | **R3** (cierre) | — |
 
-> Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `decisions.md` y se publican en una **nueva versión del plan**, sin borrar la original. Esta tabla añadirá entonces una columna "Fin replanificado".
+> Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `decisions.md` y se publican en una **nueva versión del plan**, sin borrar la original. Desde el 30/11/2026 la columna **Fin replanificado (Plan v3)** recoge las fechas nuevas ([Plan v3](Planificación#10-plan-v3-replanificación-del-30112026), D-31); el fin previsto original no se toca.
 
 ## Desviaciones observadas
 
@@ -90,5 +90,5 @@ Los módulos empezaron en `1.0.0` en vez de `0.0.0` (ver [Gestión de la Configu
 | Hito | Plan `servidor` / `cliente-web` | Real `servidor` / `cliente-web` | Producto (pom padre) |
 |---|---|---|---|
 | Inicio (It. 0) | 0.0.0 | 1.0.0 | 0.1.0-SNAPSHOT |
-| Release 1 (It. 13) | 0.13.0 | 1.13.0 (en `main`, 27/11) | `v0.1.0` (pendiente de rehacer) |
+| Release 1 (It. 13) | 0.13.0 | 1.13.0 (en `main`, 27/11) | `v0.1.0` (rehecha el 30/11 desde `release/0.1.0`, PR #207) |
 | Tras CU12 y CU28 | — | 1.15.0 (30/11) | 0.2.0-SNAPSHOT tras rehacer la R1 |
