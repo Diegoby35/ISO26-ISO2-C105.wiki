@@ -18,6 +18,7 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 | 🔁 [Iteraciones (PUD)](Iteraciones-(PUD)) | Estado real de cada CU: responsable, issue, rama, PR y fecha de integración |
 | 📋 [Requisitos y Casos de uso](Requisitos-y-Casos-de-uso) | Catálogo de los 38 requisitos funcionales y su correspondencia con los CU |
 | 🧭 [Decisiones](Decisiones) | Resumen de las decisiones de diseño y de proceso (D-01, D-02…) con enlace a `decisions.md` |
+| ✅ [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Características de calidad seleccionadas (D-08), cómo se aseguran y métricas |
 | 🌿 [Gestión de la Configuración](Gestión-de-la-Configuración) | Git Flow, ramas, Pull Requests, integración continua y versionado semántico |
 | 📝 [Actas de reuniones](Acta-de-reuniones) | Actas semanales: orden del día, decisiones y tareas con su issue |
 | 👥 [Equipo y Roles](Equipo-y-Roles) | Miembros, roles y forma de comunicarnos |
