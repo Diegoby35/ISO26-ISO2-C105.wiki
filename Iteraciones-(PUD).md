@@ -1,50 +1,94 @@
 # 🔁 Iteraciones (PUD)
 
-Seguimiento real de cada iteración frente a la [Planificación](Planificación): un CU por iteración, con su responsable, la issue, la rama y el PR con el que se integró en `develop`. Sirve para el control de la planificación (apartado 8 del plan) y para medir las desviaciones.
+Seguimiento real de cada iteración frente a la [Planificación](Planificación) original, que **no se modifica**: un CU por iteración, con su inicio y fin previstos, su inicio y fin reales, la versión del módulo con la que se integró en `develop` y la release que lo entrega. Es el **registro de desviaciones** del apartado 8 del plan; el motivo de cada retraso se explica en el acta correspondiente.
 
-> **Estado a 23/11/2026.** Actualizar esta tabla cada vez que se integra un PR. Leyenda: ✅ integrado en `develop` · 🔍 en revisión (PR abierto) · 🛠️ en desarrollo · ⏳ pendiente.
+> **Estado a 30/11/2026.** Cómo se obtiene cada dato:
+> - **Inicio y fin previstos:** tablas del apartado 5 de la [Planificación](Planificación).
+> - **Inicio real:** fecha del primer commit de la rama del CU.
+> - **Fin real:** fecha en que se fusionó su PR en `develop` (el fin de iteración que define el plan).
+> - **Versión del módulo:** versión de `servidor` y `cliente-web` (siempre iguales) en ese merge.
+> - **Desviación:** días naturales entre el fin previsto y el fin real.
+>
+> Leyenda: ✅ integrado · 🔍 PR abierto · ⏳ pendiente. Actualizar al integrar cada PR.
 
-## Elaboración — P0 arquitectura (It. 1–5)
+## Elaboración: P0 arquitectura (It. 1 – 5)
 
-| It. | CU | Caso de uso | Responsable | Fin previsto | Estado | Issue / PR |
-|---|---|---|---|---|---|---|
-| 1 | CU33 | Gestionar roles y permisos | Ángel | 03/11 | ✅ | #29 · PR #177 |
-| 2 | CU32 | Configurar parámetros del sistema | Diego | 04/11 | 🛠️ | #28 |
-| 3 | CU35 | Auditoría de accesos a datos clínicos | Pablo S. | 05/11 | ✅ 23/11 | #46 · PR #184 |
-| 4 | CU23 | Dar de alta y modificar datos de pacientes | Diego | 06/11 | 🛠️ PR #180 cerrado sin integrar | #8 |
-| 5 | CU25 | Creación y reprogramación de citas | Pablo M. | 09/11 | ✅ servidor (PR #170) y pantalla (PR #179) · issue abierta | #9 |
+| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin real | Desviación | Versión del módulo | Release | PR |
+|---|---|---|---|---|---|---|---|---|---|
+| It1 | CU33 Gestionar roles y permisos | 03/11 | 14/11 | 03/11 | ✅ 17/11 | +14 días | servidor 1.2.0 | R1 | #177 |
+| It2 | CU32 Configurar parámetros del sistema | 04/11 | 23/11 | 04/11 | ✅ 23/11 | +19 días | servidor 1.10.0 | R1 | #188 |
+| It3 | CU35 Auditoría de accesos a datos clínicos | 05/11 | 23/11 | 05/11 | ✅ 23/11 | +18 días | servidor 1.7.0 | R1 | #184 |
+| It4 | CU23 Alta y modificación de pacientes | 06/11 | 25/11 | 06/11 | ✅ 25/11 | +19 días | servidor 1.12.0 | R1 | #192 (el #180 se cerró sin integrar) |
+| It5 | CU25 Creación y reprogramación de citas | 06/11 | 14/11 | 09/11 | ✅ 16/11 | +7 días | servidor 1.1.0 (pantalla: 1.3.0) | R1 | #170, #179 · correcciones #193, #195 (1.12.1) |
 
-## Construcción — P0 ciclo clínico (It. 6–13)
+## Construcción: P0 ciclo clínico (It. 6 – 13)
 
-| It. | CU | Caso de uso | Responsable | Fin previsto | Estado | Issue / PR |
-|---|---|---|---|---|---|---|
-| 6 | CU27 | Gestión de la agenda diaria de los médicos | Pablo M. | 10/11 | ⏳ | #17 |
-| 7 | CU11 | Solicitud de pruebas diagnósticas | Óscar | 11/11 | ✅ | #48 · PR #168, #171 |
-| 8 | CU14 | Gestión de solicitudes de pruebas | Óscar | 11/11 | ✅ | #51 · PR #182 |
-| 9 | CU15 | Consulta del estado de las solicitudes | Ángel | 12/11 | ⚠️ issue cerrada, rama `feature/CU-15` sin integrar *(revisar)* | #52 |
-| 10 | CU16 | Gestión de agendas de realización | Pablo S. | 12/11 | ✅ | #53 · PR #174 |
-| 11 | CU17 | Consulta de agendas de realización | Carla | 13/11 | ✅ | #54 · PR #181 |
-| 12 | CU20 | Registro de realización de la prueba | Carla | 13/11 | ✅ 23/11 | #32 · PR #183 |
-| 13 | CU18 | Creación de informes de las pruebas | Carla | 16/11 | ✅ 23/11 · issue abierta | #35 · PR #185 |
+| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin real | Desviación | Versión del módulo | Release | PR |
+|---|---|---|---|---|---|---|---|---|---|
+| It6 | CU27 Agenda diaria de los médicos | 09/11 | 23/11 | 10/11 | ✅ 24/11 | +14 días | servidor 1.11.0 | R1 | #189 · corrección #196 (1.12.2) |
+| It7 | CU11 Solicitud de pruebas diagnósticas | 10/11 | 14/11 | 11/11 | ✅ 16/11 | +5 días | servidor 1.1.0 | R1 | #168 · refactorización #173 |
+| It8 | CU14 Gestión de solicitudes de pruebas | 11/11 | 21/11 | 11/11 | ✅ 21/11 | +10 días | servidor 1.5.0 | R1 | #182 |
+| It9 | CU15 Consulta del estado de las solicitudes | 11/11 | 14/11 | 12/11 | ✅ 25/11 | +13 días | servidor 1.11.0 (no subió) | R1 | #190 · corrección #198 |
+| It10 | CU16 Gestión de agendas de realización | 12/11 | 16/11 | 12/11 | ✅ 17/11 | +5 días | servidor 1.2.0 | R1 | #174 |
+| It11 | CU17 Consulta de agendas de realización | 12/11 | 17/11 | 13/11 | ✅ 18/11 | +5 días | servidor 1.4.0 | R1 | #181 · correcciones #186 (1.10.1) |
+| It12 | CU20 Registro de realización de la prueba | 13/11 | 21/11 | 13/11 | ✅ 23/11 | +10 días | servidor 1.6.0 | R1 | #183 |
+| It13 | CU18 Creación de informes de las pruebas | 13/11 | 23/11 | 16/11 | ✅ 23/11 | +7 días | servidor 1.8.0 | **R1** (cierre) | #185 |
 
-## Construcción — P1 (It. 14–33) y P2 (It. 34–38)
+**Release 1:** prevista el 16/11 como `v0.1.0`. Se cerró el 27/11 con los 13 CU de esta tabla, pero llevando `develop` directamente a `main` (rama `hotfix/1.13.0`, PR #202) y con la etiqueta `v1.13.0`, que es la versión del servidor y no la del producto. Por indicación de la profesora se va a rehacer como `release/0.1.0` → `main` con la etiqueta **`v0.1.0`**; la etiqueta `v1.13.0` no se borra y se explica en `decisions.md`. Después, `develop` pasó a `1.14.0-SNAPSHOT` (PR #203).
 
-Todavía sin empezar (⏳). Responsables y fechas previstas en la [Planificación](Planificación), apartado 5.
+## Construcción: P1 (It. 14 – 33)
 
-| Bloque | CU | Responsables |
-|---|---|---|
-| Portal del paciente | CU01–CU07, CU10 | Diego |
-| Seguimiento | CU12, CU13 | Óscar |
-| Informes, imágenes e incidencias | CU19, CU21 | Carla |
-| Admisión avanzada | CU24, CU26, CU28, CU29, CU30 | Pablo M. |
-| Informes operativos y auditoría del sistema | CU31, CU34 | Pablo S. |
-| Integración hospitalaria | CU36 | Ángel |
-| P2: feedback, estadísticas y reportes | CU08, CU09, CU22, CU37, CU38 | Diego, Pablo S. y ver plan |
+| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin real | Desviación | Versión del módulo | Release | PR |
+|---|---|---|---|---|---|---|---|---|---|
+| It14 | CU01 Consulta de citas programadas | 16/11 | — | 16/11 | ⏳ | — | — | R2 | — |
+| It15 | CU02 Confirmación de citas | 16/11 | — | 17/11 | ⏳ | — | — | R2 | — |
+| It16 | CU03 Solicitud de cambio de citas | 17/11 | — | 17/11 | ⏳ | — | — | R2 | — |
+| It17 | CU04 Solicitud de cancelación de citas | 17/11 | — | 18/11 | ⏳ | — | — | R2 | — |
+| It18 | CU05 Notificaciones y recordatorios | 18/11 | — | 19/11 | ⏳ | — | — | R2 | — |
+| It19 | CU06 Notificación de disponibilidad de informes | 19/11 | — | 19/11 | ⏳ | — | — | R2 | — |
+| It20 | CU07 Consulta del historial de pruebas | 19/11 | — | 20/11 | ⏳ | — | — | R2 | — |
+| It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | — | 20/11 | ⏳ | — | — | R2 | — |
+| It22 | CU12 Prescripción de pruebas de seguimiento | 20/11 | 27/11 | 23/11 | ✅ 28/11 | +5 días | servidor 1.14.0 | R2 | #200 |
+| It23 | CU13 Citas de seguimiento automáticas | 23/11 | — | 24/11 | ⏳ | — | — | R2 | — |
+| It24 | CU19 Consulta de informes e imágenes | 24/11 | — | 25/11 | ⏳ | — | — | R2 | — |
+| It25 | CU21 Registro de incidencias de la prueba | 25/11 | — | 25/11 | ⏳ | — | — | R2 | — |
+| It26 | CU24 Baja de un paciente | 25/11 | — | 26/11 | ⏳ | — | — | R2 | — |
+| It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | 🔍 PR abierto | — | servidor 1.16.0 (en revisión) | R2 | #208 |
+| It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
+| It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | ⏳ | — | — | R2 | — |
+| It30 | CU30 Huecos en la agenda | 30/11 | — | 30/11 | ⏳ | — | — | R2 | — |
+| It31 | CU31 Informes operativos | 30/11 | — | 01/12 | ⏳ | — | — | R2 | — |
+| It32 | CU34 Auditoría de actividades del sistema | 01/12 | — | 02/12 | ⏳ | — | — | R2 | — |
+| It33 | CU36 Integración con sistemas hospitalarios | 02/12 | — | 03/12 | ⏳ | — | — | **R2** (cierre) | — |
 
-## Desviaciones y acciones
+## Construcción: P2 (It. 34 – 38)
 
-| Desviación | Causa | Acción |
-|---|---|---|
-| La Release 1 (It. 13, prevista el 16/11) no está cerrada: faltan CU32, CU23, CU27 y CU15 (el CU20, el CU35 y el CU18 se integraron el 23/11, una semana tarde) | Sesgo de optimismo en la estimación (iteraciones de 0,375–1 día con todo el equipo) y CU que dependen de otros (D-15) | Usar la reserva de contingencia (09–11/12), priorizar los P0 pendientes y revisar el alcance de P1/P2 en el Acta 06 |
-| Dependencias entre CU que tocan los mismos ficheros (p. ej. CU20 y CU35) | Varios CU modifican el arranque común y modelos compartidos | Acordar el orden de integración (D-15), actualizar con `develop` antes del PR y reservar números de decisión (D-21/D-22/D-23) |
-| Cambio de tecnología del cliente (de Spring Boot a HTML generado en Java) | Decisión D-17 | Actualizado en la Planificación |
+| Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin real | Desviación | Versión del módulo | Release | PR |
+|---|---|---|---|---|---|---|---|---|---|
+| It34 | CU08 Comunicar incidencias | 03/12 | — | 03/12 | ⏳ | — | — | R3 | — |
+| It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | ⏳ | — | — | R3 | — |
+| It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | — | 04/12 | ⏳ | — | — | R3 | — |
+| It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | ⏳ | — | — | R3 | — |
+| It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | ⏳ | — | — | **R3** (cierre) | — |
+
+> Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `decisions.md` y se publican en una **nueva versión del plan**, sin borrar la original. Esta tabla añadirá entonces una columna "Fin replanificado".
+
+## Desviaciones observadas
+
+| Desviación | Datos | Causa | Acción |
+|---|---|---|---|
+| Las iteraciones empezaron tarde | It1 – It13 empezaron entre **3 y 19 días** después de lo previsto y terminaron entre **5 y 19 días** tarde | Sesgo de optimismo (iteraciones de 0,375 – 1 día con todo el equipo) y reestructuración del proyecto Maven hasta el 09/11 | Motivo de cada retraso en el acta; replanificar It14 – It38 en reunión |
+| Release 1 fuera de fecha y mal etiquetada | Prevista 16/11 `v0.1.0`; cerrada 27/11 como `v1.13.0`, de `develop` a `main` sin rama `release` | Se confundió la versión del módulo con la del producto | Rehacer `release/0.1.0` → `main` con etiqueta `v0.1.0`; explicarlo en `decisions.md` |
+| Versiones repetidas o saltadas | CU11 y CU25 integraron con 1.1.0; CU33 y CU16 con 1.2.0; CU15 no subió versión; **1.9.0 no se usó** (de 1.8.0 a 1.10.0); 1.13.0 fue la del hotfix | Varias ramas abiertas a la vez subiendo la misma versión | Reservar la versión y el número de decisión al empezar cada CU, como se hizo con la D-21/D-22/D-23 |
+| CU que dependen de otros | CU20 y CU35, CU25 y CU26 tocan los mismos ficheros | Modelos compartidos y arranque común | Regla D-15: orden de integración y actualizar con `develop` antes del PR |
+| Cambio de tecnología del cliente | De Spring Boot a HTML generado en Java | Decisión D-17 | Actualizado en la Planificación |
+
+## Numeración de versiones real
+
+Los módulos empezaron en `1.0.0` en vez de `0.0.0` (ver [Gestión de la Configuración](Gestión-de-la-Configuración), apartado 5). Correspondencia entre lo planificado y lo real tras cada hito:
+
+| Hito | Plan `servidor` / `cliente-web` | Real `servidor` / `cliente-web` | Producto (pom padre) |
+|---|---|---|---|
+| Inicio (It. 0) | 0.0.0 | 1.0.0 | 0.1.0-SNAPSHOT |
+| Release 1 (It. 13) | 0.13.0 | 1.13.0 (en `main`, 27/11) | `v0.1.0` (pendiente de rehacer) |
+| Tras CU12 y CU28 | — | 1.15.0 (30/11) | 0.2.0-SNAPSHOT tras rehacer la R1 |
