@@ -183,9 +183,8 @@ Creacion de ramas y estructuracion del sistema
 
 # Acta de reunión nº 06 — Seguimiento de la Release 1 y registro de desviaciones
 
-**Fecha:** 24/11/2026 · **Hora:** *(pendiente de completar)* · **Lugar/medio:** *(pendiente de completar)*
-**Asistentes:** *(pendiente de completar)*
-**Redacta el acta:** Diego Pérez (coordinador). Publicada el 30/11/2026.
+**Fecha de referencia:** 24/11/2026 (fecha de seguimiento prevista en el acta nº 05) · **Tipo:** registro de seguimiento, **sin reunión presencial**: ese día el equipo no se reunió, por lo que no hay hora, lugar ni asistentes.
+**Redacta el acta:** Diego Pérez (coordinador), a partir de las fechas de la wiki y del historial del repositorio. Publicada el 30/11/2026.
 
 > El apartado **Registro de desviaciones** se añadió el 30/11/2026, tras la revisión de la profesora, a partir de las fechas de la página [Iteraciones (PUD)](Iteraciones-(PUD)) y de la historia de `develop` y de `DECISIONS.md`. Es una **propuesta**: cada motivo lo tiene que confirmar el responsable de su CU, y los que aún no lo están se marcan como *pendiente de confirmar por su responsable*.
 
@@ -242,5 +241,4 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | Tarea | Responsable | Fecha límite | Issue |
 | :--- | :--- | :--- | :--- |
 | Confirmar o corregir el motivo del retraso de sus CU en esta acta | Responsable de cada CU | 02/12/2026 | — |
-| Completar hora, lugar y asistentes de esta acta | Óscar Puebla (secretario) | 02/12/2026 | — |
 | Publicar el Plan v3 en la wiki manteniendo el plan original visible (D-31) | Por asignar | 02/12/2026 | — |
