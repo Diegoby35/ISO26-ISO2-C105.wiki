@@ -222,7 +222,7 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. *(pendiente de confirmar por su responsable)* |
 | It4 | CU23 | 06/11 | 25/11 | +19 d | C4: el primer PR (#180) se cerró por conflictos con `develop` y hubo que rehacerlo (#191 y #192), con la ficha del paciente auditable. |
 | It5 | CU25 | 09/11 | 16/11 | +7 d | C1: empezó el 14/11, al tener la estructura Maven. *(pendiente de confirmar por su responsable)* |
-| It6 | CU27 | 10/11 | 24/11 | +14 d | *Motivo pendiente de que lo indique su responsable.* (La agenda diaria es un modelo propio, distinto de las agendas del CU16 y del CU17, según la D-24.) |
+| It6 | CU27 | 10/11 | 24/11 | +14 d | La agenda diaria es un modelo propio, distinto de las agendas del CU16 y del CU17, según la D-24. Hubo que plantear un nuevo sistema de agendas, además después de ser terminado esta agenda no estaba  correctamente vinculada al resto del sistema y hubo que realizar modificaciones en ese aspecto asi como rehacer los test con nuevos casos y valores de prueba |
 | It7 | CU11 | 11/11 | 16/11 | +5 d | C1: empezó el 14/11, al tener la estructura Maven. *(pendiente de confirmar por su responsable)* |
 | It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. *(pendiente de confirmar por su responsable)* |
 | It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). *(pendiente de confirmar por su responsable)* |
