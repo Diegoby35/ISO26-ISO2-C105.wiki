@@ -221,7 +221,7 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | It2 | CU32 | 04/11 | 23/11 | +19 d | C4: reutiliza el control de acceso del administrador del CU35 (`IControlAccesoAdministrador`, D-25), integrado el 23/11, y aplica el horario de citación al CU25 (16/11). |
 | It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. *(pendiente de confirmar por su responsable)* |
 | It4 | CU23 | 06/11 | 25/11 | +19 d | C4: el primer PR (#180) se cerró por conflictos con `develop` y hubo que rehacerlo (#191 y #192), con la ficha del paciente auditable. |
-| It5 | CU25 | 09/11 | 16/11 | +7 d | C1: empezó el 14/11, al tener la estructura Maven. *(pendiente de confirmar por su responsable)* |
+| It5 | CU25 | 09/11 | 16/11 | +7 d | C1: empezó el 14/11, al tener la estructura Maven. El retraso en el mergeo de este CU se debió a que aún quedaba por decidir como iba a estar diseñado el frontend (cliente) ni como iba a ser la comunicación cliente-servidor |
 | It6 | CU27 | 10/11 | 24/11 | +14 d | La agenda diaria es un modelo propio, distinto de las agendas del CU16 y del CU17, según la D-24. Hubo que plantear un nuevo sistema de agendas, además después de ser terminado esta agenda no estaba  correctamente vinculada al resto del sistema y hubo que realizar modificaciones en ese aspecto asi como rehacer los test con nuevos casos y valores de prueba |
 | It7 | CU11 | 11/11 | 16/11 | +5 d | C1: empezó el 14/11, al tener la estructura Maven. *(pendiente de confirmar por su responsable)* |
 | It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. *(pendiente de confirmar por su responsable)* |
