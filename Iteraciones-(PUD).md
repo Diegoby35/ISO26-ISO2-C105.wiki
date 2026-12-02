@@ -51,7 +51,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It22 | CU12 Prescripción de pruebas de seguimiento | 20/11 | 27/11 | 23/11 | lun 30/11 | ✅ 28/11 | +5 días | servidor 1.14.0 | R2 | #200 |
 | It23 | CU13 Citas de seguimiento automáticas | 23/11 | — | 24/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It24 | CU19 Consulta de informes e imágenes | 24/11 | — | 25/11 | vie 04/12 | ⏳ | — | — | R2 | — |
-| It25 | CU21 Registro de incidencias de la prueba | 25/11 | — | 25/11 | lun 30/11 | ⏳ | — | — | R2 | — |
+| It25 | CU21 Registro de incidencias de la prueba | 25/11 | 30/11 | 25/11 | lun 30/11 | 🔍 PR abierto (01/12) | +6 días como mínimo (+1 sobre el Plan v3) | servidor 1.18.0 (en revisión) | R2 | #215 |
 | It26 | CU24 Baja de un paciente | 25/11 | — | 26/11 | vie 11/12 | ⏳ | — | — | R2 | — |
 | It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | 🔍 PR abierto | — | servidor 1.16.0 (en revisión) | R2 | #208 |
 | It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
@@ -82,6 +82,14 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | Versiones repetidas o saltadas | CU11 y CU25 integraron con 1.1.0; CU33 y CU16 con 1.2.0; CU15 no subió versión; **1.9.0 no se usó** (de 1.8.0 a 1.10.0); 1.13.0 fue la del hotfix | Varias ramas abiertas a la vez subiendo la misma versión | Reservar la versión y el número de decisión al empezar cada CU, como se hizo con la D-21/D-22/D-23 |
 | CU que dependen de otros | CU20 y CU35, CU25 y CU26 tocan los mismos ficheros | Modelos compartidos y arranque común | Regla D-15: orden de integración y actualizar con `develop` antes del PR |
 | Cambio de tecnología del cliente | De Spring Boot a HTML generado en Java | Decisión D-17 | Actualizado en la Planificación |
+
+### Motivo por iteración (Release 2)
+
+Igual que el registro de la Release 1 del [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones): cada responsable añade la fila de su CU al abrir o integrar su PR, y se recoge en la siguiente acta.
+
+| Iteración | CU | Fin previsto | Fin Plan v3 | Fin real | Desviación | Motivo |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| It25 | CU21 | 25/11 | 30/11 | PR #215 abierto el 30/11, pendiente de integrar | +6 días como mínimo sobre el plan original; +1 sobre el Plan v3 | C4 y orden de trabajo: la misma responsable hizo antes CU17, CU20 y CU18; entre el 28/11 y el 30/11 llevó el hotfix de la Release 1 a `develop` (PR #203) y revisó la memoria del trabajo de teoría. El CU21 empezó el 30/11 (primer commit), el mismo día que el Plan v3 fijó como fin. Del 30/11 al 01/12 el PR pasó varias rondas de revisión (bloqueo compartido con el CU20, coherencia entre cita y solicitud, citas realizadas de días futuros, identificador de envío contra el doble clic) y se cerraron con el equipo las decisiones de la D-35 (gravedad en 4 niveles, 1.000 caracteres, admisión en el CU31). Además hubo que actualizar la rama con `develop` tras integrar el CU13 y pasar de la versión 1.17.0 y la D-34, que ya había usado el CU13, a la 1.18.0 y la D-35. *Confirmado por Carla el 01/12.* |
 
 ## Numeración de versiones real
 
