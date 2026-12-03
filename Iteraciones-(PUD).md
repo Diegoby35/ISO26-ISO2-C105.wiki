@@ -55,7 +55,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It26 | CU24 Baja de un paciente | 25/11 | — | 26/11 | vie 11/12 | ⏳ | — | — | R2 | — |
 | It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | 🔍 PR abierto | — | servidor 1.16.0 (en revisión) | R2 | #208 |
 | It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
-| It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | jue 03/12 | ✅ 3/12 | Sin retraso | servidor 1.18.0 | R2 | — |
+| It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | jue 03/12 | ✅ 3/12 | Sin retraso | servidor 1.19.0 | R2 | #207 |
 | It30 | CU30 Huecos en la agenda | 30/11 | — | 30/11 | mié 09/12 | ⏳ | — | — | R2 | — |
 | It31 | CU31 Informes operativos | 30/11 | — | 01/12 | mié 09/12 | ⏳ | — | — | R2 | — |
 | It32 | CU34 Auditoría de actividades del sistema | 01/12 | — | 02/12 | mié 02/12 | ⏳ | — | — | R2 | — |
