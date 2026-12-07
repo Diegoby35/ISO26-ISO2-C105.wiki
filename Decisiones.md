@@ -35,7 +35,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 
 | ID | Para | Motivo |
 |---|---|---|
-| D-21 | CU23 - Alta y modificación de pacientes (Diego) | Reparto acordado el 23/11 para que las ramas abiertas no coincidan de número (D-21 CU23, D-22 CU35, D-23 CU18) |
+| D-37 y versión `1.21.0` | CU24 - Baja de un paciente (Diego), PR #220 y #221 | Reservadas el 07/12/2026: la D-36 ya es del CU29 (integrado con la `1.19.0`) y la rama abierta del CU34 usa la `1.20.0` (y también la D-36, así que tendrá que renumerarla). Si el CU24 se integra antes que el CU34, se renumera al siguiente número libre |
 
 ## Cómo se registra una decisión
 
