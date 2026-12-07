@@ -35,7 +35,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 
 | ID | Para | Motivo |
 |---|---|---|
-| D-37 y versión `1.21.0` | CU24 - Baja de un paciente (Diego), PR #220 y #221 | Reservadas el 07/12/2026: la D-36 ya es del CU29 (integrado con la `1.19.0`) y la rama abierta del CU34 usa la `1.20.0` (y también la D-36, así que tendrá que renumerarla). Si el CU24 se integra antes que el CU34, se renumera al siguiente número libre |
+| D-41 y versión `1.25.0` | CU01 - Consulta de citas programadas (Diego), PR #224 | Reservadas el 07/12/2026: `develop` está en la D-40 y la `1.24.0`. La rama abierta del CU05 usa la D-39 y la `1.23.0`, que ya están ocupadas, así que tendrá que renumerarse |
 
 ## Cómo se registra una decisión
 

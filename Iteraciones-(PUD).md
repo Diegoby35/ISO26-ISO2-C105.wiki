@@ -40,7 +40,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 
 | Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
-| It14 | CU01 Consulta de citas programadas | 16/11 | — | 16/11 | mar 01/12 | ⏳ | — | — | R2 | — |
+| It14 | CU01 Consulta de citas programadas | 16/11 | 07/12 | 16/11 | mar 01/12 | 🔍 PR abierto | — | servidor 1.25.0 (reservada) | R2 | #224 |
 | It15 | CU02 Confirmación de citas | 16/11 | — | 17/11 | jue 03/12 | ⏳ | — | — | R2 | — |
 | It16 | CU03 Solicitud de cambio de citas | 17/11 | — | 17/11 | mié 09/12 | ⏳ | — | — | R2 | — |
 | It17 | CU04 Solicitud de cancelación de citas | 17/11 | — | 18/11 | mié 02/12 | ⏳ | — | — | R2 | — |
@@ -52,7 +52,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It23 | CU13 Citas de seguimiento automáticas | 23/11 | — | 24/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It24 | CU19 Consulta de informes e imágenes | 24/11 | — | 25/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It25 | CU21 Registro de incidencias de la prueba | 25/11 | 30/11 | 25/11 | lun 30/11 | 🔍 PR abierto (01/12) | +6 días como mínimo (+1 sobre el Plan v3) | servidor 1.18.0 (en revisión) | R2 | #215 |
-| It26 | CU24 Baja de un paciente | 25/11 | 07/12 | 26/11 | vie 11/12 | 🔍 PR abierto | — | servidor 1.21.0 (reservada) | R2 | #220 (modelo), #221 |
+| It26 | CU24 Baja de un paciente | 25/11 | 07/12 | 26/11 | vie 11/12 | ✅ 07/12 | +11 días | servidor 1.21.0 | R2 | #220 (modelo), #221 |
 | It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | 🔍 PR abierto | — | servidor 1.16.0 (en revisión) | R2 | #208 |
 | It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
 | It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | jue 03/12 | ✅ 3/12 | Sin retraso | servidor 1.19.0 | R2 | #207 |
