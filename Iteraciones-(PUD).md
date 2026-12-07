@@ -44,7 +44,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It15 | CU02 Confirmación de citas | 16/11 | — | 17/11 | jue 03/12 | ⏳ | — | — | R2 | — |
 | It16 | CU03 Solicitud de cambio de citas | 17/11 | — | 17/11 | mié 09/12 | ⏳ | — | — | R2 | — |
 | It17 | CU04 Solicitud de cancelación de citas | 17/11 | — | 18/11 | mié 02/12 | ⏳ | — | — | R2 | — |
-| It18 | CU05 Notificaciones y recordatorios | 18/11 | — | 19/11 | lun 30/11 | ⏳ | — | — | R2 | — |
+| It18 | CU05 Notificaciones y recordatorios | 18/11 | 01/12 | 19/11 | lun 30/11 | ⏳ (PR abierto, pendiente de integrar) | +7 días como mínimo sobre el Plan v3 (a 07/12) | servidor 1.23.0 | R2 | #216 |
 | It19 | CU06 Notificación de disponibilidad de informes | 19/11 | — | 19/11 | jue 10/12 | ⏳ | — | — | R2 | — |
 | It20 | CU07 Consulta del historial de pruebas | 19/11 | — | 20/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | — | 20/11 | mié 09/12 | ⏳ | — | — | R2 | — |
@@ -58,7 +58,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | jue 03/12 | ✅ 3/12 | Sin retraso | servidor 1.19.0 | R2 | #207 |
 | It30 | CU30 Huecos en la agenda | 30/11 | — | 30/11 | mié 09/12 | ⏳ | — | — | R2 | — |
 | It31 | CU31 Informes operativos | 30/11 | — | 01/12 | mié 09/12 | ⏳ | — | — | R2 | — |
-| It32 | CU34 Auditoría de actividades del sistema | 01/12 | — | 02/12 | mié 02/12 | ⏳ | — | — | R2 | — |
+| It32 | CU34 Auditoría de actividades del sistema | 01/12 | 03/12 | 02/12 | mié 02/12 | ⏳ (PR abierto, pendiente de integrar) | +5 días como mínimo sobre el Plan v3 (a 07/12) | servidor 1.22.0 | R2 | #218 |
 | It33 | CU36 Integración con sistemas hospitalarios | 02/12 | — | 03/12 | mié 09/12 | ⏳ | — | — | **R2** (cierre) | — |
 
 ## Construcción: P2 (It. 34 – 38)
