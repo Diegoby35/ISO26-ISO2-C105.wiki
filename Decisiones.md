@@ -35,7 +35,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 
 | ID | Para | Motivo |
 |---|---|---|
-| D-41 y versión `1.25.0` | CU01 - Consulta de citas programadas (Diego), PR #224 | Reservadas el 07/12/2026: `develop` está en la D-40 y la `1.24.0`. La rama abierta del CU05 usa la D-39 y la `1.23.0`, que ya están ocupadas, así que tendrá que renumerarse |
+| D-45 y versión `1.29.0` | CU02 - Confirmación de citas programadas (Diego), PR #232 | Reservadas el 08/12/2026: `develop` está en la D-44 y la `1.28.0` (CU10) |
 
 ## Cómo se registra una decisión
 

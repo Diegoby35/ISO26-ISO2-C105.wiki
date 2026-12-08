@@ -40,8 +40,8 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 
 | Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
-| It14 | CU01 Consulta de citas programadas | 16/11 | 07/12 | 16/11 | mar 01/12 | 🔍 PR abierto | — | servidor 1.25.0 (reservada) | R2 | #224 |
-| It15 | CU02 Confirmación de citas | 16/11 | — | 17/11 | jue 03/12 | ⏳ | — | — | R2 | — |
+| It14 | CU01 Consulta de citas programadas | 16/11 | 07/12 | 16/11 | mar 01/12 | ✅ 08/12 | +22 días | servidor 1.25.0 | R2 (v0.2.0) | #224 |
+| It15 | CU02 Confirmación de citas | 16/11 | 08/12 | 17/11 | jue 03/12 | 🔍 PR abierto | — | servidor 1.29.0 (reservada) | R2 (la v0.2.0 ya se publicó sin él; pendiente de decidir en qué release entra) | #232 |
 | It16 | CU03 Solicitud de cambio de citas | 17/11 | — | 17/11 | mié 09/12 | ⏳ | — | — | R2 | — |
 | It17 | CU04 Solicitud de cancelación de citas | 17/11 | — | 18/11 | mié 02/12 | ⏳ | — | — | R2 | — |
 | It18 | CU05 Notificaciones y recordatorios | 18/11 | 01/12 | 19/11 | lun 30/11 | ⏳ (PR abierto, pendiente de integrar) | +7 días como mínimo sobre el Plan v3 (a 07/12) | servidor 1.23.0 | R2 | #216 |
