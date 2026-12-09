@@ -1,6 +1,6 @@
 # ✅ Calidad del producto (ISO/IEC 25010)
 
-Características de calidad que el equipo seleccionó para el sistema y cómo se aseguran. La selección es la de la decisión **D-08 — Calidad y pruebas** de [`decisions.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/decisions.md): *corrección funcional, seguridad y confidencialidad, mantenibilidad, interoperabilidad, usabilidad y testabilidad*. Aquí se relacionan con el modelo de calidad del producto de la norma ISO/IEC 25010.
+Características de calidad que el equipo seleccionó para el sistema y cómo se aseguran. La selección es la de la decisión **D-08 — Calidad y pruebas** de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md): *corrección funcional, seguridad y confidencialidad, mantenibilidad, interoperabilidad, usabilidad y testabilidad*. Aquí se relacionan con el modelo de calidad del producto de la norma ISO/IEC 25010.
 
 > En la revisión de 2023 de la norma, la **usabilidad** pasa a llamarse *capacidad de interacción* y la **portabilidad**, *flexibilidad*. Usamos los nombres de la versión de 2011.
 

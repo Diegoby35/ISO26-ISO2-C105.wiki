@@ -1030,7 +1030,7 @@ Aplicamos la simplificación del enunciado **1 RF = 1 CU = 1 iteración** (D-01)
 | RF21 | CU21 | P1 | It. 25 | Carla |
 | RF22 | CU22 | P2 | It. 36 | Pablo S. |
 | RF23 | CU23 | P0 | It. 4 | Diego |
-| RF24 | CU24 | P1 | It. 26 | Pablo M. |
+| RF24 | CU24 | P1 | It. 26 | Diego |
 | RF25 | CU25 | P0 | It. 5 | Pablo M. |
 | RF26 | CU26 | P1 | It. 27 | Pablo S. |
 | RF27 | CU27 | P0 | It. 6 | Pablo M. |

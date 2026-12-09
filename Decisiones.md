@@ -1,8 +1,8 @@
 # 🧭 Decisiones
 
-Las decisiones de diseño y de proceso del proyecto se registran en el fichero **[`decisions.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/decisions.md)** del repositorio, junto al código, para que cada decisión viaje con el cambio que la origina (mismo PR). Esta página es el índice; el detalle (motivo, consecuencias y pendientes) está en el fichero.
+Las decisiones de diseño y de proceso del proyecto se registran en el fichero **[`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md)** del repositorio, junto al código, para que cada decisión viaje con el cambio que la origina (mismo PR). Esta página es el índice; el detalle (motivo, consecuencias y pendientes) está en el fichero.
 
-> Las decisiones **D01–D05** de las [actas](Acta-de-reuniones) son acuerdos de organización del equipo. Las **D-01, D-02…** (con guion) son las decisiones del proyecto registradas en `decisions.md`.
+> Las decisiones **D01–D05** de las [actas](Acta-de-reuniones) son acuerdos de organización del equipo. Las **D-01, D-02…** (con guion) son las decisiones del proyecto registradas en `DECISIONS.md`.
 
 ## Decisiones vigentes en `develop`
 
@@ -28,10 +28,17 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-18 | Consulta de agendas de realización por el médico | CU17 |
 | D-19 | Gestión de solicitudes de pruebas por el médico | CU14 |
 | D-20 | Registro de la realización de la prueba por el médico (vínculo cita-solicitud; se retira `marcarCitaRealizada` del CU25) | CU20 |
+| D-21 | Alta y modificación de los datos de los pacientes (modelo compartido de fichas de paciente) | CU23 |
 | D-22 | Auditoría de accesos a datos clínicos: registro de solo añadir y decoradores sobre CU11, CU14, CU20 y CU25 | CU35 |
 | D-23 | Creación de informes de las pruebas por el médico | CU18 |
+| D-25 | Configuración de parámetros del sistema por el administrador (catálogo de pruebas y horario de citación compartidos) | CU32 |
+| D-31 | Registro de desviaciones y replanificación (Plan v3) | Proceso |
+| D-33 | Cuentas de autor de los commits (Diego, Carla y Pablo Menchén) | Proceso |
+| D-37 | Baja de un paciente por el administrativo (baja lógica: la ficha y el historial se conservan) | CU24 |
 | D-39 | Consulta del historial de pruebas realizadas por el paciente (control de acceso del paciente en el modelo compartido) | CU07 |
 | D-40 | Solicitud de cancelación de citas por el paciente (reutiliza el repositorio de cancelaciones del CU26) | CU04 |
+| D-41 | Consulta de citas programadas por el paciente (el lugar es la sala o el médico, porque el sistema no tiene centros) | CU01 |
+| D-45 | Confirmación de citas programadas por el paciente (registro propio de confirmaciones, sin cambiar `EstadoCita`) | CU02 |
 | D-46 | Informes operativos de ocupación, esperas y cancelaciones (periodo obligatorio de hasta 366 días y exportación a CSV) | CU31 |
 
 ## Números reservados
@@ -42,7 +49,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 
 ## Cómo se registra una decisión
 
-1. Se añade en `decisions.md` con el **siguiente número libre** (comprobar `develop` antes de numerar).
+1. Se añade en `DECISIONS.md` con el **siguiente número libre** (comprobar `develop` antes de numerar).
 2. Formato: **Decisión · Motivo · Consecuencias · Pendiente del equipo**.
 3. Va en el **mismo PR** que el código que la aplica, y se enlaza desde el acta de la reunión en que se acordó.
 4. Si dos PR abiertos usan el mismo número, el que se integre en segundo lugar se renumera. Si se sabe de antemano que varias ramas van a crear decisiones a la vez, se **reservan los números** en esta página.

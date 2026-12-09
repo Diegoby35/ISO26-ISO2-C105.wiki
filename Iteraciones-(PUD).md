@@ -52,7 +52,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It23 | CU13 Citas de seguimiento automáticas | 23/11 | — | 24/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It24 | CU19 Consulta de informes e imágenes | 24/11 | — | 25/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It25 | CU21 Registro de incidencias de la prueba | 25/11 | 30/11 | 25/11 | lun 30/11 | 🔍 PR abierto (01/12) | +6 días como mínimo (+1 sobre el Plan v3) | servidor 1.18.0 (en revisión) | R2 | #215 |
-| It26 | CU24 Baja de un paciente | 25/11 | 07/12 | 26/11 | vie 11/12 | ✅ 07/12 | +11 días | servidor 1.21.0 | R2 | #220 (modelo), #221 |
+| It26 | CU24 Baja de un paciente | 25/11 | 07/12 | 26/11 | vie 11/12 | ✅ 07/12 | +11 días | servidor 1.21.0 | R2 (v0.2.0) | #220 (modelo), #221 |
 | It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | ✅ 30/11 | +4 días (sin retraso sobre el Plan v3) | servidor 1.16.0 | R2 (v0.2.0) | #208 |
 | It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
 | It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | jue 03/12 | ✅ 3/12 | Sin retraso | servidor 1.19.0 | R2 | #207 |
@@ -71,14 +71,14 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
 | It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | **R3** (cierre) | — |
 
-> Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `decisions.md` y se publican en una **nueva versión del plan**, sin borrar la original. Desde el 30/11/2026 la columna **Fin replanificado (Plan v3)** recoge las fechas nuevas ([Plan v3](Planificación#10-plan-v3-replanificación-del-30112026), D-31); el fin previsto original no se toca.
+> Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `DECISIONS.md` y se publican en una **nueva versión del plan**, sin borrar la original. Desde el 30/11/2026 la columna **Fin replanificado (Plan v3)** recoge las fechas nuevas ([Plan v3](Planificación#10-plan-v3-replanificación-del-30112026), D-31); el fin previsto original no se toca.
 
 ## Desviaciones observadas
 
 | Desviación | Datos | Causa | Acción |
 |---|---|---|---|
 | Las iteraciones empezaron tarde | It1 – It13 empezaron entre **3 y 19 días** después de lo previsto y terminaron entre **5 y 19 días** tarde | Sesgo de optimismo (iteraciones de 0,375 – 1 día con todo el equipo) y reestructuración del proyecto Maven hasta el 09/11 | Motivo de cada retraso: [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones); replanificar It14 – It38 en reunión |
-| Release 1 fuera de fecha y mal etiquetada | Prevista 16/11 `v0.1.0`; cerrada 27/11 como `v1.13.0`, de `develop` a `main` sin rama `release` | Se confundió la versión del módulo con la del producto | Rehacer `release/0.1.0` → `main` con etiqueta `v0.1.0`; explicarlo en `decisions.md` |
+| Release 1 fuera de fecha y mal etiquetada | Prevista 16/11 `v0.1.0`; cerrada 27/11 como `v1.13.0`, de `develop` a `main` sin rama `release` | Se confundió la versión del módulo con la del producto | Rehacer `release/0.1.0` → `main` con etiqueta `v0.1.0`; explicarlo en `DECISIONS.md` |
 | Versiones repetidas o saltadas | CU11 y CU25 integraron con 1.1.0; CU33 y CU16 con 1.2.0; CU15 no subió versión; **1.9.0 no se usó** (de 1.8.0 a 1.10.0); 1.13.0 fue la del hotfix | Varias ramas abiertas a la vez subiendo la misma versión | Reservar la versión y el número de decisión al empezar cada CU, como se hizo con la D-21/D-22/D-23 |
 | CU que dependen de otros | CU20 y CU35, CU25 y CU26 tocan los mismos ficheros | Modelos compartidos y arranque común | Regla D-15: orden de integración y actualizar con `develop` antes del PR |
 | Cambio de tecnología del cliente | De Spring Boot a HTML generado en Java | Decisión D-17 | Actualizado en la Planificación |

@@ -8,7 +8,7 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 |---|---|
 | Código fuente (proyecto Maven multimódulo) | `pom.xml` padre, `servidor/`, `cliente/cliente-web/`, `cliente/cliente-movil/` |
 | Pruebas | `src/test/java` de cada módulo (JUnit Jupiter) |
-| Decisiones de diseño y de proceso | [`decisions.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/decisions.md) |
+| Decisiones de diseño y de proceso | [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md) |
 | Guía para implementar un CU | [`GUIA_DESARROLLO_CU.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/GUIA_DESARROLLO_CU.md) |
 | Requisitos, CU y tareas | Issues de GitHub (plantilla "Caso de uso", con sub-issues de Cliente y Servidor) y [tablero del proyecto](https://github.com/users/Diegoby35/projects/1) |
 | Planificación, actas y documentación | Esta wiki |
@@ -41,7 +41,7 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 
 ### Casos de uso que dependen de otros (D-15)
 - El modelo compartido (`solicitud`, `cita`, `agenda`, `auditoria`…) lo crea el primer CU que lo necesita; los demás lo reutilizan.
-- Si dos PR abiertos tocan los mismos ficheros (por ejemplo `AplicacionClienteWeb` o `decisions.md`), se acuerda el orden y **el segundo se actualiza con `develop`** y resuelve los conflictos antes de integrarse.
+- Si dos PR abiertos tocan los mismos ficheros (por ejemplo `AplicacionClienteWeb` o `DECISIONS.md`), se acuerda el orden y **el segundo se actualiza con `develop`** y resuelve los conflictos antes de integrarse.
 
 ## 4. Integración continua y calidad
 

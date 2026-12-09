@@ -17,7 +17,7 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 | 🗺️ [Planificación](Planificación) | Fases e iteraciones del PUD, estimaciones, presupuesto, releases y plan de versiones |
 | 🔁 [Iteraciones (PUD)](Iteraciones-(PUD)) | Estado real de cada CU: responsable, issue, rama, PR y fecha de integración |
 | 📋 [Requisitos y Casos de uso](Requisitos-y-Casos-de-uso) | Catálogo de los 38 requisitos funcionales y su correspondencia con los CU |
-| 🧭 [Decisiones](Decisiones) | Resumen de las decisiones de diseño y de proceso (D-01, D-02…) con enlace a `decisions.md` |
+| 🧭 [Decisiones](Decisiones) | Resumen de las decisiones de diseño y de proceso (D-01, D-02…) con enlace a `DECISIONS.md` |
 | ✅ [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Características de calidad seleccionadas (D-08), cómo se aseguran y métricas |
 | 🌿 [Gestión de la Configuración](Gestión-de-la-Configuración) | Git Flow, ramas, Pull Requests, integración continua y versionado semántico |
 | 📝 [Actas de reuniones](Acta-de-reuniones) | Actas semanales: orden del día, decisiones y tareas con su issue |
@@ -64,7 +64,7 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 
 | Documento | Para qué sirve |
 |---|---|
-| [`decisions.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/decisions.md) | Registro completo de decisiones y supuestos (D-01…) |
+| [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md) | Registro completo de decisiones y supuestos (D-01…) |
 | [`GUIA_DESARROLLO_CU.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/GUIA_DESARROLLO_CU.md) | Cómo se implementa un CU: paquetes, excepciones, tests, frontend e instrucciones para la IA |
 | [`README.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/README.md) | Descripción del repositorio |
 | [`cliente/cliente-web/README.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/cliente/cliente-web/README.md) | Cómo arrancar el cliente web y probar cada CU con los datos de ejemplo |
