@@ -338,7 +338,7 @@ Los módulos empezaron en `1.0.0` en lugar de `0.0.0`, así que la numeración r
 | Release | Versión | Plan original | Plan v3 | Cambio |
 |---|---|---|---|---|
 | Release 1 | `v0.1.0` | 16/11/2026 (13 CU) | Cerrada el 27/11/2026 con sus 13 CU y rehecha el 30/11/2026 (D-30) | Entregada tarde, con el mismo contenido |
-| Release 2 | `v0.2.0` | 03/12/2026 | **viernes 11/12/2026** | Mismo contenido que en el plan original (el CU34 ya estaba en la R2, iteración 32); solo cambia la fecha. Último CU: CU24 |
+| Release 2 | `v0.2.0` | 03/12/2026 | **viernes 11/12/2026** · cerrada el **08/12/2026** con 13 CU ([Release v0.2.0](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.2.0), PR #228) | **Alcance previsto** (plan original y Plan v3, que solo cambia la fecha): los 20 CU de las iteraciones 14 a 33, hasta el CU36 (el CU34 ya estaba en la R2, iteración 32). **Alcance publicado** en la `v0.2.0`: 13 CU; el último que entró fue el CU19. Quedaron fuera CU02, CU03, CU06, CU10, CU30, CU31 y CU36 ([Iteraciones (PUD)](Iteraciones-(PUD))) |
 | Release 3 | `v0.3.0` | 07/12/2026 | **lunes 14/12/2026** | Los mismos 5 CU: CU08, CU09, CU22, CU37 y CU38 |
 | Entrega final | `v1.0.0` | 15/12/2026 | 15/12/2026 | Sin cambios |
 

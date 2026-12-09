@@ -55,11 +55,11 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 - **Producto** (pom padre): `-SNAPSHOT` durante el desarrollo; cada release se etiqueta en `main` (R1 `v0.1.0`, R2 `v0.2.0`, R3 `v0.3.0`) y la entrega final es la **`v1.0.0`**.
 - **Módulos** (`servidor`, `cliente-web`, `cliente-movil`): **MINOR** sube al integrar un CU que añade funcionalidad; **PATCH** con correcciones y refactorizaciones sin cambio funcional.
 
-| Módulo | Versión en `develop` (23/11/2026) |
+| Módulo | Versión en `develop` (10/12/2026) |
 |---|---|
-| `servidor` | 1.8.0-SNAPSHOT |
-| `cliente-web` | 1.8.0-SNAPSHOT |
-| `cliente-movil` | sin cambios (los CU del paciente aún no están integrados) |
+| `servidor` | 1.30.0-SNAPSHOT (tras el CU02, 1.29.0, y el CU31, 1.30.0) |
+| `cliente-web` | 1.30.0-SNAPSHOT |
+| `cliente-movil` | 1.0.0-SNAPSHOT, sin cambios: sigue siendo un esqueleto. Los CU del paciente integrados (CU01, CU02, CU04, CU05, CU07, CU10, CU19) se han hecho en el `cliente-web` (D-17 y D-41); si la parte móvil entra en la `v1.0.0` está pendiente de decidir en reunión |
 
 > **Desviación respecto al plan:** la planificación preveía versiones `0.k.0` (k = nº de CU integrados, MAJOR en 0 hasta la entrega). En la práctica los módulos empezaron en `1.0.0` y suben un MINOR por CU (`1.8.0` el 23/11, tras el CU20, el CU35 y el CU18). **Pendiente del equipo:** mantener la numeración actual y actualizar el plan, o volver a la `0.k.0` en la próxima release.
 
@@ -68,6 +68,6 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 | Release | Iteración | Fecha prevista | Estado |
 |---|---|---|---|
 | R1 `v0.1.0` | It. 13 | 16/11/2026 | Etiquetada el 30/11/2026 desde `release/0.1.0` (PR #207, D-30): [Release v0.1.0](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.1.0). Vuelta a `develop`: PR #209 |
-| R2 `v0.2.0` | It. 33 | 03/12/2026 | — |
-| R3 `v0.3.0` | It. 38 | 07/12/2026 | — |
+| R2 `v0.2.0` | It. 33 | 03/12/2026 (Plan v3: 11/12/2026) | Etiquetada el 08/12/2026 desde `release/0.2.0` (PR #228): [Release v0.2.0](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.2.0), 13 CU, `servidor` y `cliente-web` 1.27.0. Vuelta a `develop`: PR #230 (`0.3.0-SNAPSHOT`) |
+| R3 `v0.3.0` | It. 38 | 07/12/2026 (Plan v3: 14/12/2026) | — |
 | Entrega `v1.0.0` | It. N | 15/12/2026 | — |
