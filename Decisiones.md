@@ -30,6 +30,9 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-20 | Registro de la realización de la prueba por el médico (vínculo cita-solicitud; se retira `marcarCitaRealizada` del CU25) | CU20 |
 | D-22 | Auditoría de accesos a datos clínicos: registro de solo añadir y decoradores sobre CU11, CU14, CU20 y CU25 | CU35 |
 | D-23 | Creación de informes de las pruebas por el médico | CU18 |
+| D-39 | Consulta del historial de pruebas realizadas por el paciente (control de acceso del paciente en el modelo compartido) | CU07 |
+| D-40 | Solicitud de cancelación de citas por el paciente (reutiliza el repositorio de cancelaciones del CU26) | CU04 |
+| D-46 | Informes operativos de ocupación, esperas y cancelaciones (periodo obligatorio de hasta 366 días y exportación a CSV) | CU31 |
 
 ## Números reservados
 

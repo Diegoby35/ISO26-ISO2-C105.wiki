@@ -43,21 +43,21 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It14 | CU01 Consulta de citas programadas | 16/11 | 07/12 | 16/11 | mar 01/12 | ✅ 08/12 | +22 días | servidor 1.25.0 | R2 (v0.2.0) | #224 |
 | It15 | CU02 Confirmación de citas | 16/11 | 08/12 | 17/11 | jue 03/12 | 🔍 PR abierto | — | servidor 1.29.0 (reservada) | R2 (la v0.2.0 ya se publicó sin él; pendiente de decidir en qué release entra) | #232 |
 | It16 | CU03 Solicitud de cambio de citas | 17/11 | — | 17/11 | mié 09/12 | ⏳ | — | — | R2 | — |
-| It17 | CU04 Solicitud de cancelación de citas | 17/11 | — | 18/11 | mié 02/12 | ⏳ | — | — | R2 | — |
+| It17 | CU04 Solicitud de cancelación de citas | 17/11 | 07/12 | 18/11 | mié 02/12 | ✅ 07/12 | +19 días (+5 sobre el Plan v3) | servidor 1.24.0 | R2 (v0.2.0) | #223 |
 | It18 | CU05 Notificaciones y recordatorios | 18/11 | 01/12 | 19/11 | lun 30/11 | ⏳ (PR abierto, pendiente de integrar) | +7 días como mínimo sobre el Plan v3 (a 07/12) | servidor 1.23.0 | R2 | #216 |
 | It19 | CU06 Notificación de disponibilidad de informes | 19/11 | — | 19/11 | jue 10/12 | ⏳ | — | — | R2 | — |
-| It20 | CU07 Consulta del historial de pruebas | 19/11 | — | 20/11 | vie 04/12 | ⏳ | — | — | R2 | — |
+| It20 | CU07 Consulta del historial de pruebas | 19/11 | 07/12 | 20/11 | vie 04/12 | ✅ 07/12 | +17 días (+3 sobre el Plan v3) | servidor 1.23.0 | R2 (v0.2.0) | #222 |
 | It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | — | 20/11 | mié 09/12 | ⏳ | — | — | R2 | — |
 | It22 | CU12 Prescripción de pruebas de seguimiento | 20/11 | 27/11 | 23/11 | lun 30/11 | ✅ 28/11 | +5 días | servidor 1.14.0 | R2 | #200 |
 | It23 | CU13 Citas de seguimiento automáticas | 23/11 | — | 24/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It24 | CU19 Consulta de informes e imágenes | 24/11 | — | 25/11 | vie 04/12 | ⏳ | — | — | R2 | — |
 | It25 | CU21 Registro de incidencias de la prueba | 25/11 | 30/11 | 25/11 | lun 30/11 | 🔍 PR abierto (01/12) | +6 días como mínimo (+1 sobre el Plan v3) | servidor 1.18.0 (en revisión) | R2 | #215 |
 | It26 | CU24 Baja de un paciente | 25/11 | 07/12 | 26/11 | vie 11/12 | ✅ 07/12 | +11 días | servidor 1.21.0 | R2 | #220 (modelo), #221 |
-| It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | 🔍 PR abierto | — | servidor 1.16.0 (en revisión) | R2 | #208 |
+| It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | ✅ 30/11 | +4 días (sin retraso sobre el Plan v3) | servidor 1.16.0 | R2 (v0.2.0) | #208 |
 | It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
 | It29 | CU29 Prioridades de las citas | 27/11 | — | 30/11 | jue 03/12 | ✅ 3/12 | Sin retraso | servidor 1.19.0 | R2 | #207 |
 | It30 | CU30 Huecos en la agenda | 30/11 | — | 30/11 | mié 09/12 | ⏳ | — | — | R2 | — |
-| It31 | CU31 Informes operativos | 30/11 | — | 01/12 | mié 09/12 | ⏳ | — | — | R2 | — |
+| It31 | CU31 Informes operativos | 30/11 | 09/12 | 01/12 | mié 09/12 | ✅ 09/12 | +8 días (sin retraso sobre el Plan v3) | servidor 1.30.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entra en la siguiente release (`develop` ya está en 0.3.0-SNAPSHOT) | #233 |
 | It32 | CU34 Auditoría de actividades del sistema | 01/12 | 03/12 | 02/12 | mié 02/12 | ⏳ (PR abierto, pendiente de integrar) | +5 días como mínimo sobre el Plan v3 (a 07/12) | servidor 1.22.0 | R2 | #218 |
 | It33 | CU36 Integración con sistemas hospitalarios | 02/12 | — | 03/12 | mié 09/12 | ⏳ | — | — | **R2** (cierre) | — |
 
@@ -90,6 +90,10 @@ Igual que el registro de la Release 1 del [Acta nº 06](Acta-de-reuniones#acta-d
 | Iteración | CU | Fin previsto | Fin Plan v3 | Fin real | Desviación | Motivo |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | It25 | CU21 | 25/11 | 30/11 | PR #215 abierto el 30/11, pendiente de integrar | +6 días como mínimo sobre el plan original; +1 sobre el Plan v3 | C4 y orden de trabajo: la misma responsable hizo antes CU17, CU20 y CU18; entre el 28/11 y el 30/11 llevó el hotfix de la Release 1 a `develop` (PR #203) y revisó la memoria del trabajo de teoría. El CU21 empezó el 30/11 (primer commit), el mismo día que el Plan v3 fijó como fin. Del 30/11 al 01/12 el PR pasó varias rondas de revisión (bloqueo compartido con el CU20, coherencia entre cita y solicitud, citas realizadas de días futuros, identificador de envío contra el doble clic) y se cerraron con el equipo las decisiones de la D-35 (gravedad en 4 niveles, 1.000 caracteres, admisión en el CU31). Además hubo que actualizar la rama con `develop` tras integrar el CU13 y pasar de la versión 1.17.0 y la D-34, que ya había usado el CU13, a la 1.18.0 y la D-35. *Confirmado por Carla el 01/12.* |
+| It27 | CU26 | 26/11 | 30/11 | ✅ 30/11 | +4 días sobre el plan original; sin retraso sobre el Plan v3 | Arrastre de la Release 1: las iteraciones P0 terminaron entre 5 y 19 días tarde y el CU26 empezó con el Plan v3 ya en marcha. Usa el modelo de citas del CU25 (D-15). Se cerró el día que fijaba el Plan v3. |
+| It20 | CU07 | 20/11 | 04/12 | ✅ 07/12 | +17 días sobre el plan original; +3 sobre el Plan v3 | Orden de trabajo del responsable (primero el CU26) y la entrega del trabajo de teoría 2 (Testing). Al abrir el PR coincidió con el CU34 en el número de decisión y en la versión, y hubo que actualizar la rama con `develop` y renumerar a la D-39 y la 1.23.0. |
+| It17 | CU04 | 18/11 | 02/12 | ✅ 07/12 | +19 días sobre el plan original; +5 sobre el Plan v3 | Mismos motivos que el CU07, con el que comparte el control de acceso del paciente (los dos empezaron el 07/12). Reutiliza el repositorio de cancelaciones del CU26. Se renumeró a la D-40 y la 1.24.0 tras integrar el CU07. |
+| It31 | CU31 | 01/12 | 09/12 | ✅ 09/12 | +8 días sobre el plan original; sin retraso sobre el Plan v3 | Último CU del responsable en el Plan v3. El PR #233 entró en conflicto con el CU02 (#232), integrado justo antes: se actualizó la rama con `develop` (D-45 del CU02 antes que la D-46, versión 1.30.0) y se integró el mismo día. |
 
 ## Numeración de versiones real
 

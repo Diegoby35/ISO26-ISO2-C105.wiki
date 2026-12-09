@@ -1010,10 +1010,10 @@ Aplicamos la simplificación del enunciado **1 RF = 1 CU = 1 iteración** (D-01)
 | RF01 | CU01 | P1 | It. 14 | Diego |
 | RF02 | CU02 | P1 | It. 15 | Diego |
 | RF03 | CU03 | P1 | It. 16 | Diego |
-| RF04 | CU04 | P1 | It. 17 | Diego |
+| RF04 | CU04 | P1 | It. 17 | Pablo S. |
 | RF05 | CU05 | P1 | It. 18 | Diego |
 | RF06 | CU06 | P1 | It. 19 | Diego |
-| RF07 | CU07 | P1 | It. 20 | Diego |
+| RF07 | CU07 | P1 | It. 20 | Pablo S. |
 | RF08 | CU08 | P2 | It. 34 | Diego |
 | RF09 | CU09 | P2 | It. 35 | Diego |
 | RF10 | CU10 | P1 | It. 21 | Diego |
@@ -1032,7 +1032,7 @@ Aplicamos la simplificación del enunciado **1 RF = 1 CU = 1 iteración** (D-01)
 | RF23 | CU23 | P0 | It. 4 | Diego |
 | RF24 | CU24 | P1 | It. 26 | Pablo M. |
 | RF25 | CU25 | P0 | It. 5 | Pablo M. |
-| RF26 | CU26 | P1 | It. 27 | Pablo M. |
+| RF26 | CU26 | P1 | It. 27 | Pablo S. |
 | RF27 | CU27 | P0 | It. 6 | Pablo M. |
 | RF28 | CU28 | P1 | It. 28 | Pablo M. |
 | RF29 | CU29 | P1 | It. 29 | Pablo M. |
@@ -1040,7 +1040,7 @@ Aplicamos la simplificación del enunciado **1 RF = 1 CU = 1 iteración** (D-01)
 | RF31 | CU31 | P1 | It. 31 | Pablo S. |
 | RF32 | CU32 | P0 | It. 2 | Diego |
 | RF33 | CU33 | P0 | It. 1 | Ángel |
-| RF34 | CU34 | P1 | It. 32 | Pablo S. |
+| RF34 | CU34 | P1 | It. 32 | Ángel |
 | RF35 | CU35 | P0 | It. 3 | Pablo S. |
 | RF36 | CU36 | P1 | It. 33 | Ángel |
 | RF37 | CU37 | P2 | It. 37 | *(ver plan)* |
