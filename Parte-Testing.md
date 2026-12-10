@@ -10,10 +10,28 @@ Segunda parte de las prácticas y segundo ejercicio teórico (enunciado [T2_ESP_
 | 2 · Tipo de beca (ET.02.03) | [ISO2-2026-GrupoC05-Testing-P2](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2) | [Wiki P2](https://github.com/pablosky40/ISO2-2026-GrupoC05-Testing-P2/wiki) |
 | 3 · Riego en invernaderos (ET.02.04) | [ISO2-2026-GrupoC05-Testing-P3](https://github.com/Angel35-2006/ISO2-2026-GrupoC05-Testing-P3) | [Wiki P3](https://github.com/Angel35-2006/ISO2-2026-GrupoC05-Testing-P3/wiki) |
 
-## Reparto por parejas
+## Parejas
+
+| Pareja | Componentes |
+|---|---|
+| Pareja 1 | Óscar y Carla |
+| Pareja 2 | Pablo Menchén y Pablo Santillana |
+| Pareja 3 | Diego y Ángel |
+
+## Reparto por parejas (Tabla 1 del enunciado)
 
 | Problema | Paso 1 · Implementación | Paso 2 · Casos de prueba (teoría) | Paso 3 · JUnit + Surefire + JaCoCo |
 |---|---|---|---|
-| 1 | Óscar y Carla | Pablo Santillana y Pablo Menchén | Diego y Ángel |
-| 2 | Pablo Menchén y Pablo Santillana | Diego y Ángel | Óscar y Carla |
-| 3 | Diego y Ángel | Óscar y Carla | Pablo Menchén y Pablo Santillana |
+| 1 | Pareja 1 — Óscar y Carla | Pareja 2 — Pablo Santillana y Pablo Menchén | Pareja 3 — Diego y Ángel |
+| 2 | Pareja 2 — Pablo Menchén y Pablo Santillana | Pareja 3 — Diego y Ángel | Pareja 1 — Óscar y Carla |
+| 3 | Pareja 3 — Diego y Ángel | Pareja 1 — Óscar y Carla | Pareja 2 — Pablo Menchén y Pablo Santillana |
+
+## Estado de cada problema
+
+| Problema | Paso 1 · Implementación | Paso 2 · PDF de casos de prueba | Paso 3 · Informe de pruebas |
+|---|---|---|---|
+| 1 | ✅ `main` | ✅ [ISO2-2026-GrupoC05-Testing-P1.pdf](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/blob/develop/docs/ISO2-2026-GrupoC05-Testing-P1.pdf) | ✅ [Informes de pruebas P1](https://github.com/oscarpl06/ISO2-2026-GrupoC05-Testing-P1/wiki/Informes-de-pruebas) (128 pruebas, 100 % de cobertura) |
+| 2 | ✅ `main` (v1.0.0) | ⏳ Pendiente | ⏳ Pendiente |
+| 3 | ✅ `main` ([v1.0.0](https://github.com/Angel35-2006/ISO2-2026-GrupoC05-Testing-P3/releases/tag/v1.0.0)) | ✅ [ISO2-2026-GrupoC05-Testing-P3.pdf](https://github.com/Angel35-2006/ISO2-2026-GrupoC05-Testing-P3/wiki/ISO2-2026-GrupoC05-Testing-P3.pdf) | ✅ [Informes de pruebas P3](https://github.com/Angel35-2006/ISO2-2026-GrupoC05-Testing-P3/wiki/Informes-de-pruebas) (240 pruebas, 95,28 % de líneas) |
+
+En cada repositorio el código está en `develop`, las versiones publicadas en `main` y las pruebas del paso 3 en una rama `hotfix/…` que se integra en `main` y en `develop` mediante pull request.
