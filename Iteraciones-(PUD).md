@@ -69,7 +69,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 |---|---|---|---|---|---|---|---|---|---|---|
 | It34 | CU08 Comunicar incidencias | 03/12 | — | 03/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
 | It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
-| It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
+| It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | 10/12 | 04/12 | lun 14/12 (R3) | 🔍 PR abierto | — | servidor y cliente-web 1.35.0 (reservada) | R3 | #240 |
 | It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
 | It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | **R3** (cierre) | — |
 

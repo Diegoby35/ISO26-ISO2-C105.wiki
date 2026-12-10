@@ -48,6 +48,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-48 y versión `1.32.0` | CU03 - Solicitud de cambio de citas programadas (Diego), PR #235 | Reservadas el 09/12/2026: `develop` está en la D-46 y la `1.30.0` (CU31), y la D-47 y la `1.31.0` las usa el CU30 (PR #234) |
 | D-49 y versión `1.33.0` | CU06 - Notificación de disponibilidad de informes (Carla), rama `feature/CU06` | Ya las usa en su rama el 10/12/2026 |
 | D-50 y versión `1.34.0` | CU36 - Gestionar la integración con sistemas hospitalarios (Ángel) | Reservadas el 10/12/2026: la D-48 y la `1.32.0` son del CU03 (PR #235) y la D-49 y la `1.33.0` del CU06 |
+| D-51 y versión `1.35.0` | CU22 - Estadísticas de solicitudes del médico (Óscar), PR #240 | Usadas el 10/12/2026: la D-48/`1.32.0` es del CU03 (#235), la D-49/`1.33.0` del CU06 (#237) y la D-50/`1.34.0` del CU36 (#238) |
 
 ## Cómo se registra una decisión
 

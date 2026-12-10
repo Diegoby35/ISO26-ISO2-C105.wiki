@@ -40,7 +40,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU19 | Carla | Pendiente |
 | CU20 | Carla | Pendiente |
 | CU21 | Carla | Pendiente |
-| CU22 | Óscar | Pendiente |
+| CU22 | Óscar | ✅ [Ver tablas](#cu22--estadísticas-de-solicitudes-del-médico) |
 | CU23 | Diego | Pendiente |
 | CU24 | Diego | Pendiente |
 | CU25 | Pablo M. | Pendiente |
@@ -590,6 +590,69 @@ En el test: reloj fijo el 16/11/2026, y la agenda `AG-1` va de 9:00 a 10:00 en h
 | C11 | V1 | V3 | V4, V5 | V6 | **NV12/NV13** | V9 | `IllegalStateException` | `DisponibilidadYPlanificacion#transicionesInvalidasDelHueco` |
 | C12 | V1 | V3 | V4, V5 | V6 | **NV14** | V9 | `IllegalStateException` | `DisponibilidadYPlanificacion#noSeBloqueaHuecoOcupado` |
 | C13 | V1 | V3 | V4, V5 | V6 | V7 | **NV15** | `IllegalArgumentException` | `DisponibilidadYPlanificacion#datosIncorrectos` |
+
+---
+
+## CU22 · Estadísticas de solicitudes del médico
+
+`medico/estadisticas/EstadisticasSolicitudesServiceTest` · operación `consultarEstadisticas(idMedico, DatosFiltroEstadisticas(desde, hasta, codigoTipoPrueba, prioridad))` · hoy de los tests: 09/12/2026
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico autorizado (también con espacios alrededor) | NV1: `null` · NV2: vacío o solo espacios · NV3: no médico (`ADMVO-1`) · NV4: otra escritura (`med-1`) |
+| `filtro` | V2: objeto con datos | NV5: `null` |
+| `desde`, `hasta` | V3: los dos, desde ≤ hasta, hasta 366 días | NV6: falta alguno · NV7: desde > hasta · NV8: más de 366 días |
+| `codigoTipoPrueba` | V4: código del catálogo · V5: vacío o `null` (todos) | NV9: fuera del catálogo |
+| `prioridad` | V6: urgente, preferente u ordinaria · V7: `null` (todas) | NV10 (solo en el cliente): texto que no es una prioridad |
+| Solicitudes del periodo | V8: del propio médico, en cualquier estado · V9: ninguna | — (las de otros médicos no cuentan) |
+| Prescripciones de seguimiento | V10: activas del propio médico | — (otro médico, finalizadas o de otro tipo filtrado no cuentan) |
+
+### Valores límite
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Periodo de 1 día, de 366 días y de 367 días | Los dos primeros se aceptan; 367 da `IllegalArgumentException` | `#limitesDelPeriodo` |
+| Solicitudes del primer y último día del periodo, y del día anterior y posterior | Cuentan las dos primeras, no las de fuera | `#bordesDelPeriodo` |
+| Cita con fecha anterior a la solicitud | Cuenta como 0 días de espera | `#citaAnteriorCuentaCero` |
+| Prueba el mismo día previsto de la revisión y el día de la siguiente | Cada una cumple su revisión (la ventana incluye el inicio y excluye el de la siguiente) | `#ventanaDeLaRevision` |
+| Revisiones antes del periodo, dentro, después de hoy | Solo cuentan las vencidas dentro del periodo y no posteriores a hoy | `#revisionesFueraDelPeriodo` |
+| Ninguna revisión vencida | Adherencia 0 %, sin dividir entre 0 | `#sinRevisionesVencidas` |
+| Médico sin solicitudes en el periodo | Todo a 0, las tres prioridades presentes y sin uso de recursos | `#sinSolicitudes` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** sin filtro | `SecurityException` antes que la validación | `#permisosAntesQueFiltros` |
+| Cita cancelada de la solicitud | No cuenta; vale la que siga activa | `#citaCanceladaNoCuenta` |
+| Prueba realizada sin registro del CU20 | Se usa la fecha de la cita realizada | `#realizacionSinRegistro` |
+| Pendientes frente a canceladas sin cita | Solo las pendientes cuentan como espera sin citar | `#pendientesSinCitar` |
+| Tipo retirado del catálogo | Sale con su código y sin modalidad | `#tipoRetiradoDelCatalogo` |
+| Prueba anterior a la revisión, de otro tipo, no realizada, sin solicitud o con una solicitud que no existe | No cumple la revisión | `#pruebasQueNoCumplen` |
+| Última revisión de un seguimiento | No tiene siguiente: la cumple cualquier prueba posterior | `#ultimaRevision` |
+| Prescripciones de otro médico, finalizadas o de otro tipo filtrado | No cuentan | `#prescripcionesExcluidas` |
+| Solicitud nueva o cambio de estado | Aparece en la siguiente consulta (datos en tiempo real, CA4) | `#datosEnTiempoReal` |
+| Campos del resultado | Ninguno guarda pacientes, solicitudes ni texto clínico (CA5) | `#sinDatosDePacientes` |
+| Listas del resultado | No se pueden modificar | `#listasInmutables` |
+
+### Combinación
+
+| Caso | Médico | Filtro | Periodo | Tipo | Prioridad | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V2 | V3 | V5 | V7 | Solicitudes por estado, solo las suyas | `#cuentaPorEstado` |
+| C2 | V1 | V2 | V3 | V4 | V6 | Solo las de ese tipo y prioridad | `#filtrosDeTipoYPrioridad` |
+| C3 | V1 | V2 | V3 | V5 | V7 | Esperas medias hasta la cita y la realización por prioridad | `#hastaCitaYRealizacion`, `#ordenDePrioridades` |
+| C4 | V1 | V2 | V3 | V5 | V7 | Uso por tipo y modalidad, de más a menos solicitado | `#usoPorTipo` |
+| C5 | V1 | V2 | V3 | V5 | V7 | Adherencia: vencidas, cumplidas y porcentaje | `#vencidasYCumplidas` |
+| C6 | **NV1–NV4** | V2 | V3 | V5 | V7 | `SecurityException` | `#usuarioNoAutorizado` |
+| C7 | V1 | **NV5** | — | — | — | `IllegalArgumentException` | `#periodoObligatorio` |
+| C8 | V1 | V2 | **NV6** | V5 | V7 | `IllegalArgumentException` | `#periodoObligatorio` |
+| C9 | V1 | V2 | **NV7** | V5 | V7 | `IllegalArgumentException` | `#periodoAlReves` |
+| C10 | V1 | V2 | **NV8** | V5 | V7 | `IllegalArgumentException` | `#limitesDelPeriodo` |
+| C11 | V1 | V2 | V3 | **NV9** | V7 | `IllegalArgumentException` | `#tipoInexistente` |
+| C12 | V1 | V2 | V3 | V5 | **NV10** | El cliente responde «Revise los datos» sin llamar al servidor | `EstadisticasSolicitudesControladorTest#prioridadInvalida` |
 
 ---
 
