@@ -22,10 +22,10 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU01 | Diego | Pendiente |
 | CU02 | Diego | Pendiente |
 | CU03 | Diego | Pendiente |
-| CU04 | Pablo S. | Pendiente |
+| CU04 | Pablo S. | ✅ [Ver tablas](#cu04--solicitud-de-cancelación-de-citas-programadas) |
 | CU05 | Ángel | Pendiente |
 | CU06 | Carla | Pendiente |
-| CU07 | Pablo S. | Pendiente |
+| CU07 | Pablo S. | ✅ [Ver tablas](#cu07--consulta-del-historial-de-pruebas-realizadas) |
 | CU08 | Carla | Pendiente |
 | CU09 | Ángel | Pendiente |
 | CU10 | Óscar | ✅ [Ver tablas](#cu10--acceso-a-información-sobre-pruebas-de-seguimiento-y-revisiones-periódicas) |
@@ -34,7 +34,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU13 | Óscar | ✅ [Ver tablas](#cu13--generación-automática-de-citas-de-seguimiento) |
 | CU14 | Óscar | ✅ [Ver tablas](#cu14--gestión-de-solicitudes-de-pruebas) |
 | CU15 | Ángel | Pendiente |
-| CU16 | Pablo S. | Pendiente |
+| CU16 | Pablo S. | ✅ [Ver tablas](#cu16--gestión-de-agendas-de-realización-disponibles) |
 | CU17 | Carla | Pendiente |
 | CU18 | Carla | Pendiente |
 | CU19 | Carla | Pendiente |
@@ -44,19 +44,128 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU23 | Diego | Pendiente |
 | CU24 | Diego | Pendiente |
 | CU25 | Pablo M. | Pendiente |
-| CU26 | Pablo S. | Pendiente |
+| CU26 | Pablo S. | ✅ [Ver tablas](#cu26--cancelación-de-una-cita) |
 | CU27 | Pablo M. | Pendiente |
 | CU28 | Pablo M. | Pendiente |
 | CU29 | Pablo M. | Pendiente |
 | CU30 | Pablo M. | Pendiente |
-| CU31 | Pablo S. | Pendiente |
+| CU31 | Pablo S. | ✅ [Ver tablas](#cu31--informes-operativos-de-ocupación-esperas-y-cancelaciones) |
 | CU32 | Diego | Pendiente |
 | CU33 | Ángel | Pendiente |
 | CU34 | Ángel | Pendiente |
-| CU35 | Pablo S. | Pendiente |
+| CU35 | Pablo S. | ✅ [Ver tablas](#cu35--auditoría-de-accesos-a-datos-clínicos) |
 | CU36 | Ángel | Pendiente |
 | CU37 | Pablo M. | Pendiente |
 | CU38 | Pablo S. | Pendiente |
+
+---
+
+## CU04 · Solicitud de cancelación de citas programadas
+
+`paciente/cancelaciones/CancelacionCitasPacienteServiceTest` · operaciones `solicitarCancelacion(idPaciente, DatosSolicitudCancelacion(idCita, motivo))` y `consultarAgenda(idPaciente)`
+
+Reloj fijo en el test: `AHORA` = 07/12/2026 10:00.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idPaciente` | V1: paciente identificado (`PAC-1`) | NV1: vacío · NV2: usuario que no es paciente (`ADMVO-1`) o paciente sin ficha (`PAC-99`) |
+| `datos` | V2: objeto con datos | NV3: `null` |
+| `idCita` | V3: cita del propio paciente | NV4: vacío · NV5: cita de otro paciente (`PAC-2`) · NV6: cita inexistente |
+| Estado de la cita | V4: `PROGRAMADA` · V5: `REPROGRAMADA` | NV7: `CANCELADA` · NV8: `REALIZADA` |
+| Fecha de la cita | V6: posterior a `AHORA` | NV9: igual a `AHORA` o anterior |
+| Tipo de cita | V7: consulta médica · V8: prueba diagnóstica | — |
+| `motivo` | V9: texto de 1 a 500 caracteres | NV10: vacío · NV11: más de 500 caracteres |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `motivo` | 500 caracteres | Se acepta y se guarda entero | `Solicitud#longitudMotivo` |
+| `motivo` | 501 caracteres | `IllegalArgumentException`, la cita sigue `PROGRAMADA` | `Solicitud#longitudMotivo` |
+| Fecha de la cita | `AHORA` + 1 minuto | Se cancela | `Solicitud#citaInminente` |
+| Fecha de la cita | Justo `AHORA` y el día anterior | `IllegalStateException` | `Registro#citaPasada` |
+| Agenda | Paciente sin citas | Listas de pendientes y canceladas vacías, sin error | `Agenda#agendaVacia` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos `null` | `SecurityException`: el permiso se comprueba antes que los datos | `Titularidad#permisoAntesQueDatos` |
+| Cita de otro paciente frente a cita inexistente | El mismo error, sin el identificador de la cita y sin cambiar nada (D-39) | `Titularidad#citaAjenaOInexistente` |
+| Cancelar dos veces la misma cita | La segunda falla y queda una sola cancelación | `Registro#dobleCancelacion` |
+| 8 solicitudes a la vez sobre la misma cita | Solo una la cancela | `Registro#solicitudesSimultaneas` |
+| La cita cancelada se borra | No se borra: pasa a `CANCELADA` y la cancelación queda con origen `PACIENTE` | `Registro#registraCancelacion` |
+| Citas canceladas por el administrativo | Salen en la agenda del paciente sin el motivo interno | `Agenda#canceladasPorAdministrativo` |
+| Servicio construido con dependencias `null` | `NullPointerException` al construirlo | `#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idPaciente` | `idCita` | Estado | Fecha | `motivo` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | V6 | V9 | Cita `CANCELADA`, solicitud finalizada con el motivo, hueco libre y fuera de las pendientes | `Solicitud#cancelaCitaProgramada`, `Registro#registraCancelacion`, `Registro#liberaHueco`, `Agenda#canceladaSaleDePendientes` |
+| C2 | V1 | V3 | V5 (consulta V7 y prueba V8) | V6 | V9 | Se cancelan las dos | `Solicitud#reprogramadaYPrueba` |
+| C3 | **NV1/NV2** | V3 | V4 | V6 | V9 | `SecurityException` al consultar y al cancelar; la cita sigue `PROGRAMADA` | `Titularidad#noPaciente` |
+| C4 | V1 | `datos = null` (**NV3**) | | | | `IllegalArgumentException` | `Registro#datosObligatorios` |
+| C5 | V1 | **NV4** | | | V9 | `IllegalArgumentException` | `Registro#datosObligatorios` |
+| C6 | V1 | **NV5** | V4 | V6 | V9 | `SecurityException` | `Titularidad#citaAjenaOInexistente` |
+| C7 | V1 | **NV6** | | | V9 | `SecurityException` (mismo mensaje que C6) | `Titularidad#citaAjenaOInexistente` |
+| C8 | V1 | V3 | **NV7/NV8** | V6 | V9 | `IllegalStateException` | `Registro#estadoNoCancelable` |
+| C9 | V1 | V3 | V4 | **NV9** | V9 | `IllegalStateException` | `Registro#citaPasada` |
+| C10 | V1 | V3 | V4 | V6 | **NV10** | `IllegalArgumentException` | `Registro#datosObligatorios` |
+| C11 | V1 | V3 | V4 | V6 | **NV11** | `IllegalArgumentException` | `Solicitud#longitudMotivo` |
+
+---
+
+## CU07 · Consulta del historial de pruebas realizadas
+
+`paciente/historial/HistorialPruebasServiceTest` · operaciones `consultarHistorial(idPaciente)` y `consultarPrueba(idPaciente, idCita)` · control de acceso en `paciente/ControlAccesoPacienteRegistradoTest`
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idPaciente` | V1: paciente con ficha (`PAC-1`) | NV1: vacío · NV2: desconocido (`PAC-99`) · NV3: otro rol (`MED-1`) · NV4: con otras mayúsculas (`pac-1`) |
+| `idCita` | V2: prueba del propio paciente | NV5: vacío · NV6: prueba de otro paciente · NV7: cita inexistente |
+| Tipo de cita | V3: prueba diagnóstica | NV8: consulta médica |
+| Estado de la prueba | V4: `REALIZADA` | NV9: `PROGRAMADA` · NV10: `REPROGRAMADA` · NV11: `CANCELADA` |
+| Informe | V5: con versión firmada · V6: sin informe firmado (solo borrador) | — |
+| Tipo de prueba | V7: del catálogo | V8: sin solicitud o fuera del catálogo (sale con un nombre genérico) |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Historial | Paciente sin pruebas realizadas (`PAC-3`) | Historial vacío, sin error | `Historial#sinPruebas` |
+| Orden | Dos pruebas con la misma fecha | Se ordenan por identificador, siempre igual | `Orden#mismaFecha` |
+| Fecha de la prueba | Sin registro de realización | Se usa la fecha de la cita | `Orden#fechaDeRealizacion` |
+| `idCita` | `null`, `""` y `"   "` | `IllegalArgumentException` | `Detalle#sinCita` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario no paciente **y** cita vacía | `SecurityException`: el permiso se comprueba antes que los datos | `Acceso#permisoAntesQueDatos` |
+| Prueba de otro paciente frente a prueba inexistente | El mismo error, sin identificadores | `Acceso#pruebaAjenaOInexistente` |
+| Informe corregido (varias versiones) | Se ve la última versión firmada, no la primera | `Detalle#informeVigente` |
+| Corrección del informe todavía en borrador | Sigue viéndose la versión firmada, nunca el borrador nuevo | `Detalle#correccionEnBorrador` |
+| Solo hay un borrador | No se ve contenido del informe | `Detalle#soloBorrador`, `Historial#informeDisponible` |
+| Prueba sin solicitud o con tipo fuera del catálogo | Sale con el nombre genérico "Prueba diagnóstica" | `Detalle#tipoDesconocido` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias`, `ControlAccesoPacienteRegistradoTest#sinRegistro` |
+
+### Combinación
+
+| Caso | `idPaciente` | `idCita` | Tipo | Estado | Resultado esperado | Test |
+|---|---|---|---|---|---|---|
+| C1 | V1 | — | — | V4 | Historial con solo sus pruebas realizadas, de la más reciente a la más antigua, indicando cuáles tienen informe | `Historial#soloRealizadasDelPaciente`, `Orden#masRecientePrimero`, `Historial#informeDisponible` |
+| C2 | V1 | V2 | V3 | V4 (con V5) | Detalle con el resultado de la última versión firmada | `Detalle#informeVigente` |
+| C3 | **NV1–NV4** | V2 | V3 | V4 | `SecurityException` en el historial y en el detalle | `Acceso#noPaciente`, `ControlAccesoPacienteRegistradoTest#noPaciente` |
+| C4 | V1 | **NV5** | | | `IllegalArgumentException` | `Detalle#sinCita` |
+| C5 | V1 | **NV6** | V3 | V4 | `SecurityException` | `Acceso#pruebaAjenaOInexistente` |
+| C6 | V1 | **NV7** | | | `SecurityException` (mismo mensaje que C5) | `Acceso#pruebaAjenaOInexistente` |
+| C7 | V1 | V2 | **NV8** | V4 | `IllegalArgumentException` | `Detalle#noEsPrueba` |
+| C8 | V1 | V2 | V3 | **NV9/NV10/NV11** | `IllegalStateException` | `Detalle#noRealizada` |
 
 ---
 
@@ -324,3 +433,228 @@ Aquí la entrada no la escribe un usuario: son las prescripciones guardadas y la
 | C10 | modificar | V1 | V2 | V3 | tipo **NV10** / **NV11** | `IllegalArgumentException` | `#tipoObligatorio`, `#tipoFueraDeCatalogo` |
 | C11 | modificar | V1 | V2 | V3 | indicación o justificación **NV12** | `IllegalArgumentException` | `#indicacionObligatoria`, `#justificacionObligatoria` |
 | C12 | modificar | V1 | V2 | V3 | prioridad **NV13** | `IllegalArgumentException` | `#prioridadObligatoria` |
+
+---
+
+## CU16 · Gestión de agendas de realización disponibles
+
+`medico/agendas/GestionAgendasServiceTest` · operaciones `bloquearHueco(idMedico, DatosHueco(idAgenda, inicioHueco, motivo))`, `desbloquearHueco(idMedico, DatosHueco)` y `consultarAgenda(idMedico, idAgenda)` · modelo en `agenda/AgendaRealizacionTest`
+
+En el test: reloj fijo el 16/11/2026, y la agenda `AG-1` va de 9:00 a 10:00 en huecos de 15 minutos (9:00, 9:15, 9:30 y 9:45).
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico autorizado y responsable de la agenda (`MED-1`) | NV1: vacío · NV2: usuario que no es médico (`ADM-1`) · NV3: médico que no es el responsable (`MED-2`) |
+| `datos` | V2: objeto con datos | NV4: `null` |
+| `idAgenda` | V3: agenda existente | NV5: vacío · NV6: agenda inexistente (`AG-99`) |
+| Estado de la agenda | V4: `DISPONIBLE` | NV7: `REALIZADA` |
+| Fecha de la agenda | V5: hoy o posterior | NV8: anterior a hoy |
+| `inicioHueco` | V6: inicio de un hueco de la jornada | NV9: `null` · NV10: fuera de la jornada · NV11: dentro de la jornada pero no es inicio de hueco |
+| Estado del hueco | V7: libre (para bloquear) · V8: bloqueado (para desbloquear) | NV12: ya bloqueado (al bloquear) · NV13: libre (al desbloquear) · NV14: con una cita activa (al bloquear) |
+| `motivo` (al bloquear) | V9: texto no vacío | NV15: vacío |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `inicioHueco` | 9:45, el último hueco de la jornada | Se gestiona | `GestionPorElResponsable#ultimoHuecoDeLaJornada` |
+| `inicioHueco` | 8:45 (antes de empezar), 9:10 (no es inicio de hueco) y 10:00 (fin de la jornada) | `IllegalArgumentException` | `DisponibilidadYPlanificacion#horasLimite` |
+| Fecha de la agenda | Hoy | Se gestiona | `GestionPorElResponsable#agendaDeHoy` |
+| Fecha de la agenda | Ayer | No es gestionable y no se modifica (`IllegalArgumentException`) | `AgendasNoRealizadas#agendaDeAyer` |
+| Duración del hueco | 0 y −15 minutos / 60 minutos (la jornada entera) | `IllegalArgumentException` al crear la agenda / un solo hueco | `AgendaRealizacionTest$Construccion#duracionLimite` |
+| Jornada | Justa para un hueco / con un hueco incompleto al final | Un hueco / el incompleto no se ofrece | `AgendaRealizacionTest$Huecos#unSoloHueco`, `#huecoIncompleto` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos con una agenda que no existe | `SecurityException`: no se revela si la agenda existe | `Permisos#permisosAntesQueDatos` |
+| Bloquear un hueco que ya tiene una cita programada | `IllegalStateException` (conflicto de planificación) | `DisponibilidadYPlanificacion#noSeBloqueaHuecoOcupado` |
+| Huecos con citas canceladas | No cuentan como ocupados | `DisponibilidadYPlanificacion#huecosOcupadosPorCitas` |
+| Bloquear dos veces o desbloquear un hueco libre | `IllegalStateException` y solo un guardado | `DisponibilidadYPlanificacion#transicionesInvalidasDelHueco` |
+| Modificar la lista de bloqueos o el resultado desde fuera | No se puede; el resultado no lleva datos de pacientes | `AgendaRealizacionTest$Bloqueos#bloqueosInmutables`, `ConstruccionYResultado#resultadoInmutable` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `ConstruccionYResultado#constructorExigeDependencias` |
+
+### Combinación
+
+| Caso | `idMedico` | `idAgenda` | Agenda | `inicioHueco` | Hueco | `motivo` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4, V5 | V6 | V7 | V9 | Hueco bloqueado con su motivo y guardado | `GestionPorElResponsable#bloqueaHuecoLibre` |
+| C2 | V1 | V3 | V4, V5 | V6 | V8 | — | Hueco libre de nuevo | `GestionPorElResponsable#desbloqueaHuecoBloqueado` |
+| C3 | **NV1/NV2** | V3 | V4, V5 | V6 | V7 | V9 | `SecurityException` al consultar, bloquear y desbloquear; no se guarda | `Permisos#usuarioSinPermisosDeMedico` |
+| C4 | **NV3** | V3 | V4, V5 | V6 | V7 | V9 | Puede consultar la agenda, pero modificarla da `SecurityException` | `Permisos#medicoNoModificaAgendaAjena` |
+| C5 | V1 | `datos = null` (**NV4**) | | | | | `IllegalArgumentException` | `DisponibilidadYPlanificacion#datosIncorrectos` |
+| C6 | V1 | **NV5/NV6** | | V6 | | V9 | `IllegalArgumentException` | `DisponibilidadYPlanificacion#datosIncorrectos` |
+| C7 | V1 | V3 | **NV7** | V6 | V7 | V9 | No se consulta como disponible ni se modifica (`IllegalStateException`) | `AgendasNoRealizadas#agendaRealizada` |
+| C8 | V1 | V3 | V4, **NV8** | V6 | V7 | V9 | `IllegalArgumentException` | `AgendasNoRealizadas#agendaDeAyer` |
+| C9 | V1 | V3 | V4, V5 | **NV9** | | V9 | `IllegalArgumentException` | `DisponibilidadYPlanificacion#datosIncorrectos` |
+| C10 | V1 | V3 | V4, V5 | **NV10/NV11** | | V9 | `IllegalArgumentException` | `DisponibilidadYPlanificacion#horasLimite` |
+| C11 | V1 | V3 | V4, V5 | V6 | **NV12/NV13** | V9 | `IllegalStateException` | `DisponibilidadYPlanificacion#transicionesInvalidasDelHueco` |
+| C12 | V1 | V3 | V4, V5 | V6 | **NV14** | V9 | `IllegalStateException` | `DisponibilidadYPlanificacion#noSeBloqueaHuecoOcupado` |
+| C13 | V1 | V3 | V4, V5 | V6 | V7 | **NV15** | `IllegalArgumentException` | `DisponibilidadYPlanificacion#datosIncorrectos` |
+
+---
+
+## CU26 · Cancelación de una cita
+
+`administracion/cancelaciones/CancelacionCitasServiceTest` · operaciones `cancelarCita(idAdministrativo, DatosCancelacion(idCita, motivo))` y `consultarCitasPaciente(idAdministrativo, idPaciente)`
+
+Reloj fijo en el test: `AHORA` = 30/11/2026 10:00.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrativo` | V1: administrativo (`ADMVO-1`), también con espacios alrededor | NV1: vacío · NV2: usuario que no es administrativo (`MED-1`, `PAC-2`) |
+| `datos` | V2: objeto con datos | NV3: `null` |
+| `idCita` | V3: cita existente | NV4: vacío · NV5: cita inexistente |
+| Estado de la cita | V4: `PROGRAMADA` · V5: `REPROGRAMADA` | NV6: `CANCELADA` · NV7: `REALIZADA` |
+| Fecha de la cita | V6: posterior a `AHORA` | NV8: anterior a `AHORA` |
+| `motivo` | V7: texto de 1 a 500 caracteres | NV9: vacío · NV10: más de 500 caracteres |
+| `idPaciente` (consulta) | V8: paciente con o sin citas | NV11: vacío |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `motivo` | 500 caracteres | Se acepta | `Cancelacion#motivoMaximo` |
+| `motivo` | 501 caracteres | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
+| `idAdministrativo` | `" ADMVO-1 "` | Se acepta y se guarda sin espacios | `Permisos#administrativoConEspacios` |
+| Fecha de la cita | Un día antes de `AHORA` | `IllegalStateException` y la cita sigue `PROGRAMADA` | `Cancelacion#estadosNoCancelables` |
+| Consulta | Paciente sin citas | Las dos listas vacías | `Consulta#pacienteSinCitas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos `null` | `SecurityException`: los permisos van antes que los datos | `Permisos#usuariosSinPermiso` |
+| La cita cancelada se borra | No se borra (D-12): pasa a `CANCELADA` y queda el registro con motivo, usuario y fechas | `Cancelacion#cancelaCita` |
+| El hueco de la cita cancelada | Queda libre para el médico y para el paciente | `Cancelacion#liberaHueco` |
+| Cancelar dos veces la misma cita | La segunda da `IllegalStateException` | `Cancelacion#dobleCancelacion` |
+| Una cita cancelada sigue saliendo como cancelable | No: pasa al historial de cancelaciones con su motivo | `Consulta#historialDeCancelaciones` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idAdministrativo` | `idCita` | Estado | Fecha | `motivo` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | V6 | V7 | Cita `CANCELADA`, registro de la cancelación y hueco libre | `Cancelacion#cancelaCita`, `Cancelacion#liberaHueco` |
+| C2 | V1 | — | V4/V5 | V6 | — | La consulta devuelve solo las citas programadas o reprogramadas futuras, de la más próxima a la más lejana | `Consulta#citasCancelables` |
+| C3 | **NV1/NV2** | V3 | V4 | V6 | V7 | `SecurityException` al consultar y al cancelar; la cita sigue `PROGRAMADA` | `Permisos#usuariosSinPermiso` |
+| C4 | V1 | `datos = null` (**NV3**) | | | | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
+| C5 | V1 | **NV4** | | | V7 | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
+| C6 | V1 | **NV5** | | | V7 | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
+| C7 | V1 | V3 | **NV6/NV7** | V6 | V7 | `IllegalStateException` | `Cancelacion#estadosNoCancelables` |
+| C8 | V1 | V3 | V4 | **NV8** | V7 | `IllegalStateException` | `Cancelacion#estadosNoCancelables` |
+| C9 | V1 | V3 | V4 | V6 | **NV9** | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
+| C10 | V1 | V3 | V4 | V6 | **NV10** | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
+| C11 | V1 | — | | | | Consulta sin paciente (**NV11**): `IllegalArgumentException` | `Consulta#pacienteObligatorio` |
+
+---
+
+## CU31 · Informes operativos de ocupación, esperas y cancelaciones
+
+`administracion/informes/InformesOperativosServiceTest` · operación `generarInforme(idAdministrativo, DatosInformeOperativo(desde, hasta, idMedico, codigoTipoPrueba))` · exportación en `cliente/web/administracion/informes/ExportadorCsvInformeOperativoTest`
+
+Reloj fijo en el test: `HOY` = 09/12/2026, `AHORA` = 10:00.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrativo` | V1: administrativo (`ADMVO-1`) | NV1: vacío · NV2: otro rol (`MED-1`, `PAC-1`) · NV3: desconocido (`ADMIN-1`) |
+| `datos` | V2: objeto con datos | NV4: `null` |
+| `desde`, `hasta` | V3: las dos fechas, con `desde` ≤ `hasta` y como mucho 366 días | NV5: falta `desde` · NV6: falta `hasta` · NV7: `desde` posterior a `hasta` · NV8: más de 366 días |
+| `idMedico` | V4: vacío (todos los médicos) · V5: un médico | — |
+| `codigoTipoPrueba` | V6: vacío (todos los tipos) · V7: código del catálogo | NV9: código fuera del catálogo |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Periodo | Citas a las 0:00 del primer día y a las 23:59 del último | Se incluyen; las de las 23:59 del día anterior y las 0:00 del siguiente, no | `Filtros#periodoInclusivo` |
+| Periodo | Un solo día (`desde` = `hasta`) | Se admite | `Filtros#filtrosVacios` |
+| Periodo | 366 días justos | Se admite | `Filtros#periodoMaximo` |
+| Periodo | 367 días | `IllegalArgumentException` | `Filtros#periodoInvalido` |
+| `idMedico`, `codigoTipoPrueba` | `"  "` y `""` | Cuentan como "todos" | `Filtros#filtrosVacios` |
+| Porcentajes | Sin citas atendidas ni canceladas / agenda con todos los huecos bloqueados / sin esperas | 0, sin dividir entre cero | `Citas#sinCitas`, `Carga#todoBloqueado`, `EsperasEIncidencias#sinEsperas` |
+| Carga | Médico filtrado sin citas | Sale con todo a cero | `Carga#medicoSinCitas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos `null` | `SecurityException`: el permiso va antes que los filtros | `Acceso#permisoAntesQueFiltros` |
+| El informe expone datos clínicos | No lleva pacientes, citas, solicitudes ni la descripción de las incidencias | `Acceso#sinDatosClinicos` |
+| Citas antiguas canceladas sin registro de cancelación | Se cuentan aparte, sin perderse | `Citas#cancelacionesPorOrigen` |
+| Huecos ocupados por citas canceladas | No cuentan como ocupados | `Carga#ocupacionAgenda` |
+| Texto con el separador o que empieza como una fórmula al exportar | Se entrecomilla y se neutraliza la fórmula (inyección CSV) | `ExportadorCsvInformeOperativoTest#celdas` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idAdministrativo` | Periodo | `idMedico` | `codigoTipoPrueba` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | V6 | Informe completo: resumen de citas, carga por médico, ocupación, cancelaciones, esperas e incidencias | `Citas#resumen`, `Carga#cargaPorMedico`, `Carga#ocupacionAgenda`, `EsperasEIncidencias#esperas`, `EsperasEIncidencias#incidencias` |
+| C2 | V1 | V3 | V5 | V6 | Solo las consultas del médico y las pruebas que realizó | `Filtros#filtroMedico` |
+| C3 | V1 | V3 | V4 | V7 | Solo las pruebas de ese tipo, sin consultas | `Filtros#filtroTipo`, `Carga#filtrosAgendas` |
+| C4 | **NV1/NV2/NV3** | V3 | V4 | V6 | `SecurityException` | `Acceso#noAdministrativo` |
+| C5 | V1 | `datos = null` (**NV4**) | | | `IllegalArgumentException` | `Filtros#periodoInvalido` |
+| C6 | V1 | **NV5/NV6** | V4 | V6 | `IllegalArgumentException` | `Filtros#periodoInvalido` |
+| C7 | V1 | **NV7** | V4 | V6 | `IllegalArgumentException` | `Filtros#periodoInvalido` |
+| C8 | V1 | **NV8** | V4 | V6 | `IllegalArgumentException` | `Filtros#periodoInvalido` |
+| C9 | V1 | V3 | V4 | **NV9** | `IllegalArgumentException` | `Filtros#tipoInexistente` |
+
+---
+
+## CU35 · Auditoría de accesos a datos clínicos
+
+`administrador/auditoria/AuditoriaAccesosServiceTest` · operación `consultarAccesos(idAdministrador, DatosConsultaAuditoria(idPaciente, desde, hasta))` · registro de las trazas en `auditoria/RegistroAccesosClinicosTest` (`registrar(casoDeUso, idUsuario, idPaciente, recurso, idRecurso, operacion, resultado)`)
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrador` | V1: administrador del sistema (`ADMIN-1`) | NV1: vacío · NV2: otro rol (`MED-1`) |
+| `datos` | V2: objeto con datos | NV3: `null` |
+| `idPaciente` | V3: paciente con accesos · V4: paciente sin accesos | NV4: vacío |
+| `desde`, `hasta` | V5: sin fechas · V6: solo una de las dos · V7: las dos, con `desde` ≤ `hasta` | NV5: `desde` posterior a `hasta` |
+| Traza (`registrar`) | V8: caso de uso, recurso, operación y resultado informados | NV6: falta alguno de los cuatro |
+| `idUsuario` de la traza | V9: usuario informado · V10: vacío (se guarda como "(desconocido)") | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Periodo | `desde` = `hasta` = ayer | Solo las trazas de ayer, el día entero | `HistorialDeUnPaciente#rangoDeFechasInclusivo` |
+| Periodo | Solo `desde` o solo `hasta` | Desde ese día en adelante / hasta ese día | `HistorialDeUnPaciente#rangoDeFechasInclusivo` |
+| Consulta | Paciente sin accesos o rango sin trazas | Lista vacía, sin error | `HistorialDeUnPaciente#sinAccesos` |
+| Traza | Usuario, paciente y recurso vacíos o con espacios | Usuario "(desconocido)"; paciente y recurso a `null` | `RegistroAccesosClinicosTest$Registro#datosVaciosDeLaTraza` |
+| Búsqueda en el registro | Paciente con espacios en los extremos | Se encuentran sus trazas | `RegistroAccesosClinicosTest$ConsultaPorPaciente#buscarPorPaciente` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos no válidos | `SecurityException`: los permisos van antes que los datos | `Permisos#permisosAntesQueDatos` |
+| Accesos denegados | También aparecen, porque sirven para resolver reclamaciones de privacidad | `HistorialDeUnPaciente#incluyeDenegados` |
+| Modificar la lista del resultado o las listas del registro | No se puede, y la consulta no cambia el registro | `SoloLectura#resultadoInmutable`, `RegistroAccesosClinicosTest$Inmutabilidad#listasNoModificables` |
+| Borrar o modificar trazas | El contrato del registro no tiene ninguna operación para hacerlo | `RegistroAccesosClinicosTest$Inmutabilidad#contratoSoloDeAnadir` |
+| Añadir una traza `null` | Se rechaza | `RegistroAccesosClinicosTest$Inmutabilidad#trazaNula` |
+| Buscar con paciente `null`, vacío o sin trazas | No devuelve nada | `RegistroAccesosClinicosTest$ConsultaPorPaciente#pacientesSinTrazas` |
+
+### Combinación
+
+| Caso | `idAdministrador` | `idPaciente` | Periodo | Resultado esperado | Test |
+|---|---|---|---|---|---|
+| C1 | V1 | V3 | V5 | Solo los accesos del paciente, del más reciente al más antiguo, con los denegados | `HistorialDeUnPaciente#accesosDelPaciente`, `HistorialDeUnPaciente#incluyeDenegados` |
+| C2 | V1 | V3 | V6/V7 | Solo los accesos del rango, con los días extremos enteros | `HistorialDeUnPaciente#rangoDeFechasInclusivo` |
+| C3 | V1 | V4 | V5 | Lista vacía | `HistorialDeUnPaciente#sinAccesos` |
+| C4 | **NV1/NV2** | V3 | V5 | `SecurityException` | `Permisos#sinPermisos` |
+| C5 | V1 | `datos = null` (**NV3**) | | `IllegalArgumentException` | `HistorialDeUnPaciente#datosIncorrectos` |
+| C6 | V1 | **NV4** | V5 | `IllegalArgumentException` | `HistorialDeUnPaciente#datosIncorrectos` |
+| C7 | V1 | V3 | **NV5** | `IllegalArgumentException` | `HistorialDeUnPaciente#datosIncorrectos` |
+| C8 | Registro de una traza con V8 y V9 | | | La traza queda con la hora del reloj y se añade al registro | `RegistroAccesosClinicosTest$Registro#registrarAnadeLaTraza` |
+| C9 | Registro de una traza con **NV6** | | | `NullPointerException` y no se guarda nada | `RegistroAccesosClinicosTest$Registro#camposObligatorios` |
