@@ -19,9 +19,9 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 
 | CU | Responsable | Tablas |
 |---|---|---|
-| CU01 | Diego | Pendiente |
-| CU02 | Diego | Pendiente |
-| CU03 | Diego | Pendiente |
+| CU01 | Diego | ✅ [Ver tablas](#cu01--consulta-de-citas-programadas) |
+| CU02 | Diego | ✅ [Ver tablas](#cu02--confirmación-de-citas-programadas) |
+| CU03 | Diego | ✅ [Ver tablas](#cu03--solicitud-de-cambio-de-citas-programadas) (PR #235) |
 | CU04 | Pablo S. | ✅ [Ver tablas](#cu04--solicitud-de-cancelación-de-citas-programadas) |
 | CU05 | Ángel | ✅ [Ver tablas](#cu05--recepción-de-notificaciones-y-recordatorios-de-citas) |
 | CU06 | Carla | Pendiente |
@@ -41,8 +41,8 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU20 | Carla | Pendiente |
 | CU21 | Carla | Pendiente |
 | CU22 | Óscar | ✅ [Ver tablas](#cu22--estadísticas-de-solicitudes-del-médico) |
-| CU23 | Diego | Pendiente |
-| CU24 | Diego | Pendiente |
+| CU23 | Diego | ✅ [Ver tablas](#cu23--dar-de-alta-y-modificar-datos-de-los-pacientes) |
+| CU24 | Diego | ✅ [Ver tablas](#cu24--baja-de-un-paciente) |
 | CU25 | Pablo M. | Pendiente |
 | CU26 | Pablo S. | ✅ [Ver tablas](#cu26--cancelación-de-una-cita) |
 | CU27 | Pablo M. | Pendiente |
@@ -50,13 +50,182 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU29 | Pablo M. | Pendiente |
 | CU30 | Pablo M. | Pendiente |
 | CU31 | Pablo S. | ✅ [Ver tablas](#cu31--informes-operativos-de-ocupación-esperas-y-cancelaciones) |
-| CU32 | Diego | Pendiente |
+| CU32 | Diego | ✅ [Ver tablas](#cu32--configurar-parámetros-del-sistema) |
 | CU33 | Ángel | ✅ [Ver tablas](#cu33--gestionar-roles-y-permisos) |
 | CU34 | Ángel | ✅ [Ver tablas](#cu34--auditoría-de-actividades-del-sistema) |
 | CU35 | Pablo S. | ✅ [Ver tablas](#cu35--auditoría-de-accesos-a-datos-clínicos) |
 | CU36 | Ángel | ✅ [Ver tablas](#cu36--gestionar-la-integración-con-sistemas-hospitalarios) |
 | CU37 | Pablo M. | Pendiente |
 | CU38 | Pablo S. | Pendiente |
+
+---
+
+## CU01 · Consulta de citas programadas
+
+`paciente/citas/ConsultaCitasPacienteServiceTest` · operación `consultarCitas(idPaciente, FiltroCitas(desde, hasta, tipo, estado))`
+
+Reloj fijo en el test: `AHORA` = 07/12/2026 10:00.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idPaciente` | V1: paciente identificado con citas (`PAC-1`) · V2: paciente identificado sin citas (`PAC-3`) | NV1: vacío o usuario que no es paciente |
+| `filtro` | V3: `null` o sin criterios (todas las citas) · V4: con fechas, tipo y estado | NV2: `desde` posterior a `hasta` |
+| Estado y fecha de la cita | V5: programada o reprogramada desde `AHORA` (bloque *próximas*) · V6: realizada (bloque *realizadas*) · V7: cancelada, o programada ya pasada (bloque *otras*) | — |
+| Tipo de cita | V8: prueba con solicitud y tipo del catálogo · V9: consulta médica | — |
+| Datos incompletos de la cita | V10: prueba sin solicitud o con un tipo fuera del catálogo (sale como *Prueba diagnóstica*) · V11: prueba sin sala (lugar *Por asignar*) | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Fecha de la cita | Justo `AHORA` | Es *próxima* | `Bloques#limiteDeAhora` |
+| Fecha de la cita | `AHORA` − 1 minuto | Ya es pasada y va a *otras* | `Bloques#limiteDeAhora` |
+| `desde` / `hasta` | Citas del mismo día que `desde` y que `hasta` | Se incluyen (los extremos cuentan) | `Filtros#porFechas` |
+| `desde` / `hasta` | `desde` un día después de `hasta` | `IllegalArgumentException` | `Filtros#rangoInvertido` |
+| Listado | Paciente sin citas | Tres bloques vacíos, sin error | `Listado#sinCitas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** filtro no válido | `SecurityException`: el permiso se comprueba antes que el filtro | `Listado#permisosAntesQueFiltro` |
+| Citas de otro paciente | No aparecen nunca | `Listado#listadoCompleto` |
+| Modificar las listas del resultado | `UnsupportedOperationException`: son inmutables | `Listado#listasInmutables` |
+| Cita cancelada futura / cita realizada | La cancelada no es *próxima*; la realizada nunca va a *otras* | `Bloques#canceladaYRealizada` |
+| Prueba sin solicitud o con un tipo que no está en el catálogo | Sale como *Prueba diagnóstica*, sin fallar | `Datos#pruebaSinTipoConocido` |
+| Prueba que todavía no tiene sala | Lugar *Por asignar* | `Datos#sinLugar` |
+| Servicio con dependencias `null` o resultado incompleto | `NullPointerException` | `Fabrica#nulos` |
+
+### Combinación
+
+| Caso | `idPaciente` | `filtro` | Citas | Resultado esperado | Test |
+|---|---|---|---|---|---|
+| C1 | V1 | V3 | V5, V6 y V7, de V8 y V9 | Cada cita en su bloque, con fecha, hora, lugar, tipo y estado; próximas de la más cercana a la más lejana y las demás de la más reciente a la más antigua | `Listado#listadoCompleto`, `Datos#datosDeCadaCita`, `Bloques#orden` |
+| C2 | V1 | V4 | Las de C1 | Solo las que cumplen todos los criterios | `Filtros#porTipoYEstado`, `Filtros#porFechas` |
+| C3 | V1 | V3 | V10 y V11 | Tipo genérico y lugar *Por asignar* | `Datos#pruebaSinTipoConocido`, `Datos#sinLugar` |
+| C4 | V2 | V3 | — | Bloques vacíos | `Listado#sinCitas` |
+| C5 | **NV1** | V3 | — | `SecurityException` | `Listado#soloPacientes` |
+| C6 | V1 | **NV2** | — | `IllegalArgumentException` | `Filtros#rangoInvertido` |
+
+---
+
+## CU02 · Confirmación de citas programadas
+
+`paciente/confirmaciones/ConfirmacionCitasServiceTest` · operaciones `confirmar(idPaciente, idsCitas)` y `consultarAgenda(idPaciente)`
+
+Reloj fijo en el test: `AHORA` = 08/12/2026 10:00.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idPaciente` | V1: paciente identificado (`PAC-1`) | NV1: vacío o usuario que no es paciente (`MED-1`) |
+| `idsCitas` | V2: una cita · V3: varias citas (se ignoran las repetidas y las vacías) | NV2: `null`, lista vacía o solo valores vacíos |
+| Cada cita elegida | V4: cita del propio paciente | NV3: cita de otro paciente (`PAC-2`) · NV4: cita inexistente |
+| Estado de la cita | V5: `PROGRAMADA` · V6: `REPROGRAMADA` | NV5: `CANCELADA` · NV6: `REALIZADA` |
+| Fecha de la cita | V7: posterior a `AHORA` | NV7: igual a `AHORA` o anterior |
+| Confirmación previa | V8: sin confirmar, o confirmada antes de reprogramarla (ya no vale) | NV8: con una confirmación vigente |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Fecha de la cita | Justo `AHORA` | `IllegalStateException` (ya ha pasado) | `Errores#limiteDeHora` |
+| Fecha de la cita | `AHORA` + 1 minuto | Se confirma | `Errores#limiteDeHora` |
+| `idsCitas` | Lista vacía y lista solo con huecos | `IllegalArgumentException` | `Errores#sinSeleccion` |
+| `idsCitas` | Una cita repetida y huecos junto a dos citas válidas | Se confirman las dos, una vez cada una | `ConfirmarDesdeLaAgenda#confirmaVarias` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Una de las citas elegidas no se puede confirmar | No se confirma ninguna (todas o ninguna) | `Registro#todasONinguna` |
+| Cita de otro paciente frente a cita inexistente | El mismo error, sin el identificador, y no se confirma nada (D-39) | `Permisos#citaAjenaOInexistente` |
+| Confirmar dos veces la misma cita | La segunda falla: ya estaba confirmada | `Errores#yaConfirmada` |
+| La cita se reprograma después de confirmarla | La confirmación deja de valer y se puede confirmar otra vez | `Registro#reprogramadaSeVuelveAConfirmar` |
+| La cita se cancela o cambia de hora | La confirmación deja de valer | `EstadoActualizado#confirmacionVigente` |
+| Confirmar cambia el estado de la cita compartida | No: sigue `PROGRAMADA`; la confirmación va en su propio registro (D-45) | `Registro#guardaLaConfirmacion` |
+| La consulta de citas del CU01 | Muestra la cita como confirmada | `EstadoActualizado#consultaDelCu01` |
+| Servicio o resultados con datos obligatorios `null` | `NullPointerException` | `FabricaYModelo#obligatorios` |
+
+### Combinación
+
+| Caso | `idPaciente` | `idsCitas` | Cita | Estado | Fecha | Confirmación previa | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|---|
+| C1 | V1 | V2 | V4 | V5 | V7 | V8 | Confirmada, con aviso y la agenda actualizada; el registro guarda la hora confirmada y el momento | `ConfirmarDesdeLaAgenda#confirmaUna`, `Registro#guardaLaConfirmacion`, `EstadoActualizado#agendaDelCu02` |
+| C2 | V1 | V3 | V4 | V5 y V6 | V7 | V8 | Se confirman todas, en orden de fecha | `ConfirmarDesdeLaAgenda#confirmaVarias` |
+| C3 | **NV1** | V2 | V4 | V5 | V7 | V8 | `SecurityException` y no se confirma nada | `Permisos#noPaciente` |
+| C4 | V1 | **NV2** | | | | | `IllegalArgumentException` | `Errores#sinSeleccion` |
+| C5 | V1 | V3 | **NV3** junto a una V4 | V5 | V7 | V8 | `SecurityException` y no se confirma ninguna | `Permisos#citaAjenaOInexistente` |
+| C6 | V1 | V2 | **NV4** | | | | `SecurityException` (mismo mensaje que C5) | `Permisos#citaAjenaOInexistente` |
+| C7 | V1 | V2 | V4 | **NV5/NV6** | V7 | V8 | `IllegalStateException` | `Errores#estadoNoConfirmable` |
+| C8 | V1 | V2 | V4 | V5 | **NV7** | V8 | `IllegalStateException` | `Errores#limiteDeHora` |
+| C9 | V1 | V2 | V4 | V5 | V7 | **NV8** | `IllegalStateException` | `Errores#yaConfirmada` |
+
+---
+
+## CU03 · Solicitud de cambio de citas programadas
+
+`paciente/cambios/SolicitudCambioCitasServiceTest` · operaciones `solicitarCambio(idPaciente, DatosSolicitudCambio(idCita, motivo, preferencias))` y `consultarAgenda(idPaciente)`
+
+Reloj fijo en el test: `AHORA` = 09/12/2026 10:00 (`HOY` = 09/12/2026). Cada preferencia es un día y una franja (`MANANA`, `TARDE` o `INDIFERENTE`). Solo está hecha la parte del paciente; la gestión por Admisión sigue pendiente (D-48, #60).
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idPaciente` | V1: paciente identificado (`PAC-1`) | NV1: vacío o usuario que no es paciente (`MED-1`) |
+| `datos` | V2: objeto con datos | NV2: `null` |
+| `idCita` | V3: cita del propio paciente | NV3: vacío · NV4: cita de otro paciente (`PAC-2`) · NV5: cita inexistente |
+| Estado de la cita | V4: `PROGRAMADA` · V5: `REPROGRAMADA` | NV6: `CANCELADA` · NV7: `REALIZADA` |
+| Fecha de la cita | V6: posterior a `AHORA` | NV8: igual a `AHORA` o anterior |
+| Solicitudes previas de la cita | V7: ninguna, o una ya atendida o rechazada | NV9: una pendiente |
+| `motivo` | V8: texto de 1 a 500 caracteres | NV10: vacío · NV11: más de 500 caracteres |
+| `preferencias` | V9: de 1 a 3, cada una con día y franja, desde mañana y sin repetir | NV12: `null` o lista vacía · NV13: más de 3 · NV14: una incompleta (sin día, sin franja o `null`) · NV15: día de hoy o anterior · NV16: una repetida |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `motivo` | 500 caracteres | Se acepta | `Errores#limiteDelMotivo` |
+| `motivo` | 501 caracteres | `IllegalArgumentException` | `Errores#limiteDelMotivo` |
+| Día preferido | `HOY` | `IllegalArgumentException` | `Preferencias#limiteDeFecha` |
+| Día preferido | `HOY` + 1 (mañana) | Se acepta | `Preferencias#limiteDeFecha` |
+| Número de preferencias | 3 | Se guardan las tres, en orden | `Preferencias#tresOpciones` |
+| Número de preferencias | 4 | `IllegalArgumentException` | `Preferencias#opcionesNoValidas` |
+| Fecha de la cita | Justo `AHORA` | `IllegalStateException` (ya ha pasado) | `Errores#limiteDeHora` |
+| Fecha de la cita | `AHORA` + 1 minuto | Se registra la solicitud | `Errores#limiteDeHora` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Pedir el cambio cambia la cita | No: la cita sigue con su estado y su hora; la petición va a su propio registro | `Solicitar#solicita` |
+| Pedir otro cambio de una cita con una solicitud pendiente | `IllegalStateException`; si la anterior se rechazó o atendió, sí se puede | `Registro#unaPendientePorCita` |
+| Cita de otro paciente frente a cita inexistente | El mismo error, sin el identificador, y no se registra nada (D-39) | `Permisos#citaAjenaOInexistente` |
+| Preferencias no válidas | No se registra ninguna solicitud | `Preferencias#opcionesNoValidas` |
+| Admisión consulta las pendientes | Ve las de todos los pacientes, de la más antigua a la más reciente, sin las ya atendidas | `Registro#pendientesParaAdmision` |
+| Identificadores vacíos en el registro o solicitud `null` | Listas vacías y `NullPointerException` | `Registro#registroDatosVacios` |
+| Servicio o resultados con datos obligatorios `null` | `NullPointerException` | `FabricaYModelo#obligatorios` |
+
+### Combinación
+
+| Caso | `idPaciente` | `idCita` | Estado | Fecha | Previas | `motivo` | `preferencias` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | V6 | V7 | V8 | V9 | Solicitud `PENDIENTE` con aviso; la cita no cambia y la agenda la marca | `Solicitar#solicita`, `Solicitar#agendaConSolicitud` |
+| C2 | V1 | V3 | V5 | V6 | V7 | V8 | V9 | Se registra igual | `Solicitar#reprogramada` |
+| C3 | **NV1** | V3 | V4 | V6 | V7 | V8 | V9 | `SecurityException` | `Permisos#noPaciente` |
+| C4 | V1 | `datos = null` (**NV2**) | | | | | | `IllegalArgumentException` | `Errores#faltanDatos` |
+| C5 | V1 | **NV3** | | | | V8 | V9 | `IllegalArgumentException` | `Errores#faltanDatos` |
+| C6 | V1 | **NV4/NV5** | V4 | V6 | V7 | V8 | V9 | `SecurityException` (el mismo mensaje en los dos) | `Permisos#citaAjenaOInexistente` |
+| C7 | V1 | V3 | **NV6/NV7** | V6 | V7 | V8 | V9 | `IllegalStateException` | `Errores#estadoNoCambiable` |
+| C8 | V1 | V3 | V4 | **NV8** | V7 | V8 | V9 | `IllegalStateException` | `Errores#limiteDeHora` |
+| C9 | V1 | V3 | V4 | V6 | **NV9** | V8 | V9 | `IllegalStateException` | `Registro#unaPendientePorCita` |
+| C10 | V1 | V3 | | | | **NV10** | V9 | `IllegalArgumentException` | `Errores#faltanDatos` |
+| C11 | V1 | V3 | V4 | V6 | V7 | **NV11** | V9 | `IllegalArgumentException` | `Errores#limiteDelMotivo` |
+| C12 | V1 | V3 | V4 | V6 | V7 | V8 | **NV12–NV16** | `IllegalArgumentException` (un caso por clase) | `Preferencias#opcionesNoValidas`, `Preferencias#limiteDeFecha` |
 
 ---
 
@@ -656,6 +825,126 @@ En el test: reloj fijo el 16/11/2026, y la agenda `AG-1` va de 9:00 a 10:00 en h
 
 ---
 
+## CU23 · Dar de alta y modificar datos de los pacientes
+
+`administracion/pacientes/GestionPacientesServiceTest` · operaciones `darDeAlta(idAdministrativo, DatosPaciente)`, `modificar(idAdministrativo, idPaciente, DatosPaciente)`, `consultarPacientes(idAdministrativo, filtro)` y `consultarPaciente(idAdministrativo, idPaciente)`
+
+`DatosPaciente(documento, nombre, apellidos, fechaNacimiento, telefono, correo)`. Reloj fijo en el test: `HOY` = 25/11/2026.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrativo` | V1: administrativo (`ADMVO-1`), también con espacios alrededor | NV1: vacío o usuario que no es administrativo |
+| `datos` | V2: objeto con datos | NV2: `null` |
+| `documento` | V3: DNI o NIE con letra de control correcta, libre (o el mismo del paciente al modificarlo) | NV3: vacío · NV4: formato o letra no válidos · NV5: ya lo tiene otro paciente (aunque esté escrito de otra forma) |
+| `nombre` | V4: de 1 a 60 caracteres | NV6: vacío · NV7: más de 60 |
+| `apellidos` | V5: de 1 a 100 caracteres | NV8: vacío · NV9: más de 100 |
+| `fechaNacimiento` | V6: hoy o anterior | NV10: `null` · NV11: futura |
+| `telefono` (opcional) | V7: vacío · V8: de 9 a 15 cifras, con `+` opcional | NV12: menos de 9 o más de 15 cifras · NV13: con caracteres no válidos |
+| `correo` (opcional) | V9: vacío · V10: formato válido de hasta 254 caracteres | NV14: formato no válido · NV15: más de 254 |
+| `idPaciente` (modificar y consultar) | V11: paciente existente y activo | NV16: vacío · NV17: inexistente · NV18: dado de baja (CU24) |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `nombre` / `apellidos` | 60 / 100 caracteres | Se acepta | `Alta#longitudDelNombre` |
+| `nombre` / `apellidos` | 61 / 101 caracteres | `IllegalArgumentException` | `Alta#longitudDelNombre` |
+| `fechaNacimiento` | `HOY` | Se acepta | `Alta#fechaDeNacimiento` |
+| `fechaNacimiento` | `HOY` + 1 día | `IllegalArgumentException` | `Alta#fechaDeNacimiento` |
+| `telefono` | 9 y 15 cifras | Se acepta | `Alta#telefonoEnLosLimites` |
+| `telefono` | 8 y 16 cifras | `IllegalArgumentException` | `Alta#telefonoNoValido` |
+| `correo` | 254 caracteres | Se acepta | `Alta#longitudDelCorreo` |
+| `correo` | 255 caracteres | `IllegalArgumentException` | `Alta#longitudDelCorreo` |
+| Listado | Filtro sin coincidencias | Lista vacía, sin error | `Consulta#sinResultados` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos no válidos | `SecurityException`: el permiso se comprueba antes que los datos, y no cambia nada | `Permisos#rechazaANoAdministrativos` |
+| Mismo DNI/NIE escrito de otra forma (minúsculas, espacios) | Se detecta como repetido | `Alta#documentoRepetido` |
+| Cambiar el DNI/NIE de un paciente | El antiguo queda libre para otro | `Modificacion#documentoLiberado` |
+| Modificar con datos no válidos o el DNI/NIE de otro | Se rechaza y la ficha no cambia | `Modificacion#datosNoValidos`, `Modificacion#documentoDeOtro` |
+| Dos altas seguidas | Identificadores distintos | `Alta#identificadoresDistintos` |
+| Otro CU (CU11) usa las fichas | Ve el paciente modificado; un paciente nuevo existe pero sin médico a cargo (D-11) | `Modificacion#elCu11UsaLasMismasFichas`, `Modificacion#pacienteNuevoSinMedico` |
+| Paciente dado de baja (CU24) | No sale en el listado ni buscándolo, y su ficha no se modifica | `Consulta#sinPacientesDeBaja`, `Consulta#noModificaUnPacienteDeBaja` |
+| Servicio sin repositorio, control de acceso o reloj | `NullPointerException` | `Fabrica#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | Operación | Clases | Resultado esperado | Test |
+|---|---|---|---|---|
+| C1 | Alta | V1, V2, V3, V4, V5, V6, V8, V10 | Ficha guardada con identificador generado y datos normalizados | `Alta#altaCompleta` |
+| C2 | Alta | V1, V2, V3, V4, V5, V6, V7, V9 | Se da de alta sin teléfono ni correo | `Alta#altaSinContacto` |
+| C3 | Modificar | V1, V11 y datos válidos | La ficha conserva su identificador y el cambio se ve en la consulta y el listado | `Modificacion#modificaLaFicha` |
+| C4 | Consultar | V1 sin filtro / con filtro | Todos por apellidos / coincidencias por identificador, nombre o documento | `Consulta#sinFiltro`, `Consulta#conFiltro` |
+| C5 | Todas | **NV1** | `SecurityException` | `Permisos#rechazaANoAdministrativos` |
+| C6 | Alta | **NV2**, **NV3**, **NV4** | `IllegalArgumentException` | `Alta#documentoNoValido` |
+| C7 | Alta | **NV5** | `IllegalArgumentException` | `Alta#documentoRepetido` |
+| C8 | Alta | **NV6**, **NV8** | `IllegalArgumentException` | `Alta#nombreObligatorio` |
+| C9 | Alta | **NV7**, **NV9** | `IllegalArgumentException` | `Alta#longitudDelNombre` |
+| C10 | Alta | **NV10**, **NV11** | `IllegalArgumentException` | `Alta#fechaDeNacimiento` |
+| C11 | Alta | **NV12**, **NV13** | `IllegalArgumentException` | `Alta#telefonoNoValido` |
+| C12 | Alta | **NV14**, **NV15** | `IllegalArgumentException` | `Alta#correoNoValido`, `Alta#longitudDelCorreo` |
+| C13 | Modificar y consultar | **NV16**, **NV17** | `IllegalArgumentException` | `Modificacion#pacienteInexistente` |
+| C14 | Modificar | **NV18** | Se rechaza y la ficha no cambia | `Consulta#noModificaUnPacienteDeBaja` |
+
+---
+
+## CU24 · Baja de un paciente
+
+`administracion/bajas/BajaPacientesServiceTest` · operaciones `darDeBaja(idAdministrativo, DatosBaja(idPaciente, motivo))`, `consultarPacientesActivos(idAdministrativo, filtro)` y `consultarPaciente(idAdministrativo, idPaciente)`
+
+Reloj fijo en el test: `HOY` = 07/12/2026. La baja es lógica: la ficha y el historial se conservan (D-37).
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrativo` | V1: administrativo (`ADMVO-1`), también con espacios alrededor | NV1: vacío o usuario que no es administrativo |
+| `datos` | V2: objeto con datos | NV2: `null` |
+| `idPaciente` | V3: paciente existente y activo | NV3: vacío · NV4: inexistente · NV5: ya dado de baja |
+| `motivo` | V4: texto de 1 a 500 caracteres | NV6: vacío o en blanco · NV7: más de 500 caracteres |
+| `filtro` (consulta) | V5: vacío (todos los activos) · V6: identificador, nombre o documento | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `motivo` | 500 caracteres | Se acepta | `Datos#motivoMaximo` |
+| `motivo` | Vacío y 501 caracteres | `IllegalArgumentException` y el paciente sigue activo | `Datos#motivoFueraDeLimites` |
+| Listado | Filtro sin coincidencias | Lista vacía, sin error | `Consulta#sinResultados` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos no válidos | `SecurityException`: el permiso se comprueba antes que los datos, y no cambia nada | `Permisos#permisosAntesQueDatos`, `Permisos#rechaza` |
+| Dar de baja dos veces al mismo paciente | La segunda falla y se conserva la primera baja | `Baja#bajaRepetida` |
+| 8 bajas a la vez del mismo paciente | Solo se registra una | `Baja#bajasSimultaneas` |
+| El paciente de baja en los listados | No sale en el del CU24 ni en el del CU23, ni buscándolo | `Baja#desapareceDeLosListados` |
+| La baja borra la ficha | No: la ficha y su relación asistencial se conservan (D-12, D-21) | `Baja#conservaLaFicha` |
+| Confirmación antes de la baja | Muestra al paciente sin fecha, motivo ni aviso; rechaza uno ausente o inexistente | `Consulta#confirmacion`, `Consulta#confirmacionNoValida` |
+| Modificar el listado devuelto | `UnsupportedOperationException` | `Consulta#listadoInmutable` |
+| Servicio con dependencias `null` | `NullPointerException` | `Fabrica#dependenciasNulas` |
+
+### Combinación
+
+| Caso | `idAdministrativo` | `idPaciente` | `motivo` | Resultado esperado | Test |
+|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | Baja guardada con la fecha de hoy y el motivo limpio, con aviso; el paciente desaparece de los listados | `Baja#baja`, `Baja#desapareceDeLosListados` |
+| C2 | V1 (consulta, V5/V6) | — | — | Pacientes activos que coinciden por identificador, nombre o documento | `Consulta#buscar` |
+| C3 | **NV1** | V3 | V4 | `SecurityException` en todas las operaciones | `Permisos#rechaza` |
+| C4 | V1 | `datos = null` (**NV2**) | | `IllegalArgumentException` | `Datos#sinDatos` |
+| C5 | V1 | **NV3/NV4** | V4 | `IllegalArgumentException` | `Datos#datosNoValidos` |
+| C6 | V1 | **NV5** | V4 | Se rechaza y se conserva la primera baja | `Baja#bajaRepetida` |
+| C7 | V1 | V3 | **NV6** | `IllegalArgumentException` | `Datos#datosNoValidos`, `Datos#motivoFueraDeLimites` |
+| C8 | V1 | V3 | **NV7** | `IllegalArgumentException` | `Datos#motivoFueraDeLimites` |
+
+---
+
 ## CU26 · Cancelación de una cita
 
 `administracion/cancelaciones/CancelacionCitasServiceTest` · operaciones `cancelarCita(idAdministrativo, DatosCancelacion(idCita, motivo))` y `consultarCitasPaciente(idAdministrativo, idPaciente)`
@@ -765,6 +1054,65 @@ Reloj fijo en el test: `HOY` = 09/12/2026, `AHORA` = 10:00.
 | C7 | V1 | **NV7** | V4 | V6 | `IllegalArgumentException` | `Filtros#periodoInvalido` |
 | C8 | V1 | **NV8** | V4 | V6 | `IllegalArgumentException` | `Filtros#periodoInvalido` |
 | C9 | V1 | V3 | V4 | **NV9** | `IllegalArgumentException` | `Filtros#tipoInexistente` |
+
+---
+
+## CU32 · Configurar parámetros del sistema
+
+`administrador/configuracion/ConfiguracionSistemaServiceTest` · operaciones `guardarTipoPrueba(idAdministrador, DatosTipoPrueba)`, `guardarHorarioCitacion(idAdministrador, DatosHorarioCitacion)` y `consultarConfiguracion(idAdministrador)`
+
+`DatosTipoPrueba(codigo, nombre, modalidad, preparacionPrevia, requiereContraste, requiereConsentimiento, requisitosSeguridad)` · `DatosHorarioCitacion(diasLaborables, apertura, cierre)`. Un código nuevo da de alta el tipo de prueba y uno que ya existe lo modifica (D-25).
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrador` | V1: administrador (`ADMIN-1`), también con espacios alrededor | NV1: vacío o usuario que no es administrador |
+| `datos` | V2: objeto con datos | NV2: `null` |
+| `codigo` | V3: letras y números en mayúsculas con guiones entre ellos, hasta 20 caracteres (se normaliza: `mamo` → `MAMO`) · V4: código nuevo (alta) · V5: código existente (modificación) | NV3: vacío · NV4: espacios, guion al principio o al final, guiones dobles, `_` o `Ñ` · NV5: más de 20 caracteres |
+| `nombre` | V6: de 1 a 100 caracteres | NV6: vacío · NV7: más de 100 |
+| `modalidad` | V7: una de la enumeración | NV8: `null` |
+| `preparacionPrevia`, `requisitosSeguridad` | V8: hasta 500 caracteres (o vacíos) | NV9: más de 500 |
+| `diasLaborables` | V9: al menos un día | NV10: ninguno |
+| `apertura` / `cierre` | V10: apertura anterior al cierre | NV11: alguna `null` · NV12: apertura igual o posterior al cierre |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `codigo` | 20 caracteres | Se acepta | `Validacion#limiteDelCodigo` |
+| `codigo` | 21 caracteres | `IllegalArgumentException` | `Validacion#limiteDelCodigo` |
+| `nombre` | 100 caracteres / 101 / vacío | Se acepta / `IllegalArgumentException` / `IllegalArgumentException` | `Validacion#limiteDelNombre` |
+| `preparacionPrevia` y `requisitosSeguridad` | 500 caracteres / 501 | Se acepta / `IllegalArgumentException` | `Validacion#limiteDeLosTextos` |
+| `apertura` / `cierre` | Un minuto entre las dos | Se acepta | `Validacion#horarioDeUnMinuto` |
+| `apertura` / `cierre` | Iguales | `IllegalArgumentException` | `Validacion#rechazaHorariosNoValidos` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos no válidos | `SecurityException`: el permiso se comprueba antes que los datos | `Permisos#permisosAntesQueDatos` |
+| Sin usuario | Se rechaza por permisos | `Permisos#sinUsuario` |
+| El mismo código en minúsculas o con espacios | Modifica el tipo existente, sin duplicarlo ni cambiar su posición | `Configurar#normalizaElCodigo`, `Configurar#modificaUnTipoExistente` |
+| Código no válido | No se guarda nada | `Validacion#rechazaCodigosNoValidos` |
+| Un tipo de prueba recién dado de alta | Se puede solicitar al momento en el CU11 | `AplicacionInmediata#elCu11VeElTipoNuevo` |
+| Cambiar el horario de citación | El CU25 lo aplica a la siguiente cita, sin tocar las ya dadas | `AplicacionInmediata#elCu25AplicaElHorarioNuevo` |
+
+### Combinación
+
+| Caso | Operación | Clases | Resultado esperado | Test |
+|---|---|---|---|---|
+| C1 | Tipo de prueba | V1, V2, V3, V4, V6, V7, V8 | Alta del tipo nuevo al final del catálogo | `Configurar#daDeAltaUnTipoNuevo` |
+| C2 | Tipo de prueba | V1, V2, V3, V5, V6, V7, V8 | Modifica el tipo sin duplicarlo | `Configurar#modificaUnTipoExistente` |
+| C3 | Horario | V1, V2, V9, V10 | Guarda el horario y lo devuelve | `Configurar#guardaElHorario` |
+| C4 | Consulta | V1 | Catálogo y horario vigentes, sin aviso | `Configurar#consultaLaConfiguracion` |
+| C5 | Todas | **NV1** | `SecurityException` y no cambia nada | `Permisos#rechazaANoAdministradores`, `Permisos#sinUsuario` |
+| C6 | Tipo de prueba | **NV2**, **NV8** | `IllegalArgumentException` | `Validacion#modalidadYDatosObligatorios` |
+| C7 | Tipo de prueba | **NV3**, **NV4** | `IllegalArgumentException` | `Validacion#rechazaCodigosNoValidos` |
+| C8 | Tipo de prueba | **NV5** | `IllegalArgumentException` | `Validacion#limiteDelCodigo` |
+| C9 | Tipo de prueba | **NV6**, **NV7** | `IllegalArgumentException` | `Validacion#limiteDelNombre` |
+| C10 | Tipo de prueba | **NV9** | `IllegalArgumentException` | `Validacion#limiteDeLosTextos` |
+| C11 | Horario | **NV10**, **NV11**, **NV12** | `IllegalArgumentException` | `Validacion#rechazaHorariosNoValidos` |
 
 ---
 

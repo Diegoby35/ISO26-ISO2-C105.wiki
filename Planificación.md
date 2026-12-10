@@ -353,6 +353,8 @@ Los módulos empezaron en `1.0.0` en lugar de `0.0.0`, así que la numeración r
 | Óscar | CU12 lun 30/11 · CU13 vie 04/12 · CU10 mié 09/12 |
 | Carla | CU21 lun 30/11 · CU19 vie 04/12 · CU06 jue 10/12 |
 
+> **Aviso (10/12/2026): el CU03 se ha entregado un día tarde sobre el Plan v3.** Su fin era el miércoles 09/12. El PR #235 se abrió ese día, pero entró en conflicto con el CU30 (#234 y #236), que se integró antes en `develop`, y los conflictos se resolvieron el jueves 10/12: se actualizó la rama con `develop`, la D-48 del CU03 quedó detrás de la D-47 del CU30 y la versión pasó a la `1.32.0`. El fin real se apuntará en [Iteraciones (PUD)](Iteraciones-(PUD)) cuando se integre.
+
 A 30/11/2026 ya están integrados en `develop` el CU12 (28/11), el CU28 y el CU26 (30/11).
 
 **Cómo se sigue:** al integrar cada CU se apunta su fin real, su versión y su release en [Iteraciones (PUD)](Iteraciones-(PUD)). Si una fecha del Plan v3 deja de ser viable, se decide en reunión, se registra en `DECISIONS.md` y se publica una nueva versión del plan, sin borrar las anteriores.
