@@ -23,7 +23,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU02 | Diego | Pendiente |
 | CU03 | Diego | Pendiente |
 | CU04 | Pablo S. | ✅ [Ver tablas](#cu04--solicitud-de-cancelación-de-citas-programadas) |
-| CU05 | Ángel | Pendiente |
+| CU05 | Ángel | ✅ [Ver tablas](#cu05--recepción-de-notificaciones-y-recordatorios-de-citas) |
 | CU06 | Carla | Pendiente |
 | CU07 | Pablo S. | ✅ [Ver tablas](#cu07--consulta-del-historial-de-pruebas-realizadas) |
 | CU08 | Carla | Pendiente |
@@ -33,7 +33,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU12 | Óscar | ✅ [Ver tablas](#cu12--prescripción-de-pruebas-de-seguimiento) |
 | CU13 | Óscar | ✅ [Ver tablas](#cu13--generación-automática-de-citas-de-seguimiento) |
 | CU14 | Óscar | ✅ [Ver tablas](#cu14--gestión-de-solicitudes-de-pruebas) |
-| CU15 | Ángel | Pendiente |
+| CU15 | Ángel | ✅ [Ver tablas](#cu15--consulta-del-estado-de-las-solicitudes-de-pruebas) |
 | CU16 | Pablo S. | ✅ [Ver tablas](#cu16--gestión-de-agendas-de-realización-disponibles) |
 | CU17 | Carla | Pendiente |
 | CU18 | Carla | Pendiente |
@@ -51,8 +51,8 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU30 | Pablo M. | Pendiente |
 | CU31 | Pablo S. | ✅ [Ver tablas](#cu31--informes-operativos-de-ocupación-esperas-y-cancelaciones) |
 | CU32 | Diego | Pendiente |
-| CU33 | Ángel | Pendiente |
-| CU34 | Ángel | Pendiente |
+| CU33 | Ángel | ✅ [Ver tablas](#cu33--gestionar-roles-y-permisos) |
+| CU34 | Ángel | ✅ [Ver tablas](#cu34--auditoría-de-actividades-del-sistema) |
 | CU35 | Pablo S. | ✅ [Ver tablas](#cu35--auditoría-de-accesos-a-datos-clínicos) |
 | CU36 | Ángel | Pendiente |
 | CU37 | Pablo M. | Pendiente |
@@ -115,6 +115,63 @@ Reloj fijo en el test: `AHORA` = 07/12/2026 10:00.
 | C9 | V1 | V3 | V4 | **NV9** | V9 | `IllegalStateException` | `Registro#citaPasada` |
 | C10 | V1 | V3 | V4 | V6 | **NV10** | `IllegalArgumentException` | `Registro#datosObligatorios` |
 | C11 | V1 | V3 | V4 | V6 | **NV11** | `IllegalArgumentException` | `Solicitud#longitudMotivo` |
+
+---
+
+## CU05 · Recepción de notificaciones y recordatorios de citas
+
+`paciente/notificaciones/NotificacionRecordatoriosServiceTest` · operaciones `programarRecordatorioSegunAntelacion(idCita, antelacionHoras, canal)`, `remitirNotificacionAlCanal(idNotificacion)`, `procesarRecordatoriosPendientes(antelacionHoras, canal)`, `recibirRecordatorios(idSolicitante, idPaciente)`, `marcarComoLeida(idSolicitante, idNotificacion)` y `consultarInstruccionesPreparacion(idSolicitante, idPaciente, idCita)`
+
+### Clases de equivalencia
+
+| Parámetro / elemento | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idCita` | V1: cita existente (`CIT-1`) | NV1: cita inexistente |
+| Estado de la cita al programar | V2: `PROGRAMADA` · V3: `REPROGRAMADA` | NV2: `CANCELADA` · NV3: `REALIZADA` |
+| `antelacionHoras` | V4: 1 hora o más | NV4: 0 o negativa |
+| `canal` | V5: `APP_MOVIL` · V6: `CORREO_ELECTRONICO` · V7: `SMS` | NV5: correo o SMS de un paciente sin ese dato de contacto (`PAC-2`) |
+| La cita al enviar | V8: sigue igual que al programar | NV6: cancelada después de programar · NV7: reprogramada a otra fecha |
+| `idSolicitante` | V9: el propio paciente (`PAC-1`) | NV8: vacío · NV9: otro paciente (`PAC-2`) |
+| `idNotificacion` (marcar como leído) | V10: recordatorio enviado del paciente | NV10: inexistente · NV11: de otro paciente · NV12: programado sin enviar |
+| `idCita` (instrucciones) | V11: cita propia | NV13: cita de otro paciente · NV14: cita inexistente |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `antelacionHoras` | 0, -1 y -24 | `IllegalArgumentException` | `ProgramacionYEnvio#antelacionNoValida` |
+| `antelacionHoras` | 1 | No entra ninguna cita (faltan 23 h y 23,5 h) | `Procesamiento#segunAntelacion` |
+| `antelacionHoras` | 23, justo lo que falta para `CIT-1` | Entra `CIT-1` y no `CIT-2` (23,5 h) | `Procesamiento#segunAntelacion` |
+| `antelacionHoras` | 24 y 72 | Entran las dos citas | `Procesamiento#segunAntelacion` |
+| Buzón | Paciente sin recordatorios enviados | Lista vacía, no error | `Buzon#noMuestraProgramados` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Procesar dos veces seguidas | La segunda pasada no programa ni envía nada | `Procesamiento#sinDuplicar` |
+| Consultar el buzón | Solo lee: no marca nada como leído (D-43) | `Buzon#consultarNoMarcaComoLeida` |
+| Marcar como leído dos veces | La segunda no cambia nada | `Buzon#marcaComoLeida` |
+| Recordatorio inexistente, de otro paciente o sin enviar | El mismo error en los tres casos | `Buzon#marcarNoEncontrada` |
+| Instrucciones de una cita ajena frente a una inexistente | El mismo error | `Instrucciones#mismoErrorAjenaOInexistente` |
+| Un paciente sin el dato del canal en el procesamiento | Esa cita se omite y las demás se envían | `Procesamiento#omiteSinContacto` |
+
+### Combinación
+
+| Caso | `idCita` | Estado | Antelación | Canal | Solicitante / recordatorio | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V2 | V4 | V5/V6/V7 | — | Recordatorio programado con las instrucciones de la prueba y enviado a la dirección de cada canal | `ProgramacionYEnvio#programaYRemite`, `ProgramacionYEnvio#direccionPorCanal` |
+| C2 | V1 | V2 | V4 | V5 | V9 + V10 | Sale en el buzón como `ENVIADA` y pasa a `LEIDA` al marcarlo | `Buzon#marcaComoLeida` |
+| C3 | V11 | — | — | — | V9 | Nombre de la prueba y su preparación | `Instrucciones#propias` |
+| C4 | **NV1** | — | V4 | V5 | — | `IllegalArgumentException` | `ProgramacionYEnvio#citaInexistente` |
+| C5 | V1 | **NV2/NV3** | V4 | V5 | — | `IllegalStateException`; el procesamiento las ignora | `ProgramacionYEnvio#estadoNoProgramable`, `Procesamiento#ignoraEstados` |
+| C6 | V1 | V2 | **NV4** | V5 | — | `IllegalArgumentException` | `ProgramacionYEnvio#antelacionNoValida` |
+| C7 | V1 | V2 | V4 | **NV5** | — | `IllegalArgumentException` con el dato que falta | `ProgramacionYEnvio#canalSinContacto` |
+| C8 | V1 | **NV6** | V4 | V5 | — | No se envía y el recordatorio queda anulado | `ProgramacionYEnvio#citaCanceladaDespuesDeProgramar` |
+| C9 | — | — | — | — | **NV8** | `SecurityException` | `Buzon#marcarSinSolicitante` |
+| C10 | — | — | — | — | **NV9** | `SecurityException` en el buzón y en las instrucciones | `Buzon#buzonAjeno`, `Instrucciones#enNombreDeOtro` |
+| C11 | — | — | — | — | V9 + **NV10/NV11/NV12** | `IllegalArgumentException` (mismo mensaje) | `Buzon#marcarNoEncontrada` |
+| C12 | **NV13/NV14** | — | — | — | V9 | `IllegalArgumentException` (mismo mensaje) | `Instrucciones#mismoErrorAjenaOInexistente` |
 
 ---
 
@@ -436,6 +493,45 @@ Aquí la entrada no la escribe un usuario: son las prescripciones guardadas y la
 
 ---
 
+## CU15 · Consulta del estado de las solicitudes de pruebas
+
+`medico/solicitudes/ConsultaSolicitudesServiceTest` · operación `consultarSolicitudes(idMedico, filtroPaciente, fechaInicio, fechaFin, estado)`
+
+### Clases de equivalencia
+
+| Parámetro / elemento | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico autorizado (`MED-1`) | NV1: vacío · NV2: médico no autorizado (`MED-2`) |
+| `filtroPaciente` | V2: sin filtro · V3: paciente, sin distinguir mayúsculas ni espacios | — |
+| `fechaInicio` / `fechaFin` | V4: sin fechas · V5: el mismo día | — |
+| `estado` | V6: sin filtro · V7: un estado | — |
+| Solicitudes del repositorio | V8: las del médico | — (las de otro médico no salen) |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `fechaInicio` y `fechaFin` | El mismo día (11/11) | Entra la solicitud de ese día: las dos fechas se incluyen | `#aplicaFiltros` |
+| `filtroPaciente` | `" pac-2 "` | Filtra por `PAC-2` | `#aplicaFiltros` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario no autorizado | `SecurityException` antes de leer el repositorio | `#requiereMedicoAutorizadoAntesDeLeer` |
+| Solicitudes de otro médico en el repositorio | No salen: solo se busca por el médico que consulta | `#soloSolicitudesDelMedico` |
+| Modificar la lista devuelta | `UnsupportedOperationException` | `#soloSolicitudesDelMedico` |
+
+### Combinación
+
+| Caso | `idMedico` | Paciente | Fechas | Estado | Resultado esperado | Test |
+|---|---|---|---|---|---|---|
+| C1 | V1 | V2 | V4 | V6 | Sus tres solicitudes, de la más reciente a la más antigua | `#soloSolicitudesDelMedico` |
+| C2 | V1 | V3 | V5 | V7 | Solo `SOL-2` | `#aplicaFiltros` |
+| C3 | **NV1/NV2** | — | — | — | `SecurityException`, sin leer el repositorio | `#requiereMedicoAutorizadoAntesDeLeer` |
+
+---
+
 ## CU16 · Gestión de agendas de realización disponibles
 
 `medico/agendas/GestionAgendasServiceTest` · operaciones `bloquearHueco(idMedico, DatosHueco(idAgenda, inicioHueco, motivo))`, `desbloquearHueco(idMedico, DatosHueco)` y `consultarAgenda(idMedico, idAgenda)` · modelo en `agenda/AgendaRealizacionTest`
@@ -606,6 +702,90 @@ Reloj fijo en el test: `HOY` = 09/12/2026, `AHORA` = 10:00.
 | C7 | V1 | **NV7** | V4 | V6 | `IllegalArgumentException` | `Filtros#periodoInvalido` |
 | C8 | V1 | **NV8** | V4 | V6 | `IllegalArgumentException` | `Filtros#periodoInvalido` |
 | C9 | V1 | V3 | V4 | **NV9** | `IllegalArgumentException` | `Filtros#tipoInexistente` |
+
+---
+
+## CU33 · Gestionar roles y permisos
+
+`GestionRolesServiceTest` · operaciones `asignarOModificarRol(idSolicitante, idUsuarioObjetivo, nuevoRol)`, `asignarPermiso(idSolicitante, idUsuarioObjetivo, permiso)` y `buscarUsuarios(idSolicitante, filtroNombre)`
+
+### Clases de equivalencia
+
+| Parámetro / elemento | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idSolicitante` | V1: administrador activo (`ADM-1`) | NV1: usuario que no es administrador (`MED-1`) |
+| `idUsuarioObjetivo` | V2: usuario existente (`MED-1`) | — |
+| `nuevoRol` | V3: otro rol (`ADMINISTRATIVO`) | — |
+| Administradores activos | V4: el cambio deja al menos uno | NV2: quitarle el rol al único que queda |
+| `permiso` | V5: permiso nuevo (`GESTION_CITAS`) | — |
+
+### Valores límite
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Queda 1 administrador activo y se le cambia el rol | `IllegalStateException`: el sistema no se puede quedar sin administrador | `#noSePuedeDejarElSistemaSinAdministradorActivo` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| El administrador se quita a sí mismo el rol | `IllegalStateException` si es el único | `#noSePuedeDejarElSistemaSinAdministradorActivo` |
+| Un médico intenta cambiar el rol de un paciente | `SecurityException` | `#noAdministradorNoPuedeGestionarRoles` |
+
+### Combinación
+
+| Caso | `idSolicitante` | `idUsuarioObjetivo` | Rol | Administradores | Permiso | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V2 | V3 | V4 | V5 | `MED-1` pasa a administrativo y tiene el permiso nuevo | `#administradorPuedeCambiarRolYPermisos` |
+| C2 | **NV1** | V2 | V3 | V4 | — | `SecurityException` | `#noAdministradorNoPuedeGestionarRoles` |
+| C3 | V1 | V2 (el propio `ADM-1`) | `MEDICO` | **NV2** | — | `IllegalStateException` | `#noSePuedeDejarElSistemaSinAdministradorActivo` |
+
+---
+
+## CU34 · Auditoría de actividades del sistema
+
+`administrador/actividad/AuditoriaSistemaServiceTest` · operación `consultarEventos(idAdministrador, DatosConsultaActividad(idUsuario, desde, hasta, tipo))`
+
+### Clases de equivalencia
+
+| Parámetro / elemento | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrador` | V1: administrador del sistema | NV1: otro rol (`MED-1`) · NV2: vacío o `null` |
+| `idUsuario` | V2: sin filtro (`null` o en blanco) · V3: usuario, sin distinguir mayúsculas ni espacios | — |
+| `desde` / `hasta` | V4: sin fechas o solo una · V5: `desde` anterior o igual a `hasta` | NV3: `desde` posterior a `hasta` |
+| `tipo` | V6: sin filtro · V7: un tipo de evento | — |
+| Resultado | V8: con eventos · V9: sin coincidencias | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `desde` = `hasta` | 01/12 y 01/12 | Entran los eventos de las 08:00 y de las 23:59 | `Consulta#rangoDeFechasIncluyeLimites` |
+| `desde` | 02/12 | Entra el evento de las 00:00 del 02/12 | `Consulta#rangoDeFechasIncluyeLimites` |
+| `hasta` | 01/12 | Entra el de las 23:59 y no el de las 00:00 del día siguiente | `Consulta#rangoDeFechasIncluyeLimites` |
+| `desde` > `hasta` | 02/12 a 01/12 | `IllegalArgumentException` | `Consulta#fechasInvertidas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario no administrador **y** fechas no válidas | `SecurityException`: los permisos se comprueban antes que los filtros | `Permisos#permisosAntesQueDatos` |
+| Intentar cambiar el resultado | `UnsupportedOperationException`; los eventos no cambian (D-38) | `Inmutabilidad#resultadoDeSoloLectura` |
+| La propia consulta a la auditoría | Queda registrada y no sale en su propio resultado | `AuditoriaDeLaAuditoria#consultaCorrectaRegistrada` |
+| Consulta denegada o con fechas no válidas | También queda registrada, como `DENEGADO` o `FALLIDO` | `AuditoriaDeLaAuditoria#rechazosRegistrados` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idAdministrador` | `idUsuario` | Fechas | `tipo` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|
+| C1 | V1 | V2 | V4 | V6 | Todos los eventos, del más reciente al más antiguo | `Consulta#sinFiltros`, `Consulta#usuarioEnBlanco` |
+| C2 | V1 | V3 | V4 | V6 | Solo los de ese usuario | `Consulta#porUsuario` |
+| C3 | V1 | V2 | V4 | V7 | Solo los de ese tipo | `Consulta#porTipo` |
+| C4 | V1 | V3 | V5 | V7 | Solo el cierre de sesión de `MED-1` del 02/12 | `Consulta#filtrosCombinados` |
+| C5 | V1 | V3 (`PAC-9`) | V4 | V6 | Lista vacía (V9) | `Consulta#sinCoincidencias` |
+| C6 | **NV1/NV2** | — | — | — | `SecurityException` | `Permisos#noAdministrador` |
+| C7 | V1 | V2 | **NV3** | V6 | `IllegalArgumentException` | `Consulta#fechasInvertidas` |
 
 ---
 
