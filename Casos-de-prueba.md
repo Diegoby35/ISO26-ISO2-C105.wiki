@@ -54,7 +54,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU33 | Ángel | ✅ [Ver tablas](#cu33--gestionar-roles-y-permisos) |
 | CU34 | Ángel | ✅ [Ver tablas](#cu34--auditoría-de-actividades-del-sistema) |
 | CU35 | Pablo S. | ✅ [Ver tablas](#cu35--auditoría-de-accesos-a-datos-clínicos) |
-| CU36 | Ángel | Pendiente |
+| CU36 | Ángel | ✅ [Ver tablas](#cu36--gestionar-la-integración-con-sistemas-hospitalarios) |
 | CU37 | Pablo M. | Pendiente |
 | CU38 | Pablo S. | Pendiente |
 
@@ -838,3 +838,64 @@ Reloj fijo en el test: `HOY` = 09/12/2026, `AHORA` = 10:00.
 | C7 | V1 | V3 | **NV5** | `IllegalArgumentException` | `HistorialDeUnPaciente#datosIncorrectos` |
 | C8 | Registro de una traza con V8 y V9 | | | La traza queda con la hora del reloj y se añade al registro | `RegistroAccesosClinicosTest$Registro#registrarAnadeLaTraza` |
 | C9 | Registro de una traza con **NV6** | | | `NullPointerException` y no se guarda nada | `RegistroAccesosClinicosTest$Registro#camposObligatorios` |
+
+---
+
+## CU36 · Gestionar la integración con sistemas hospitalarios
+
+`administrador/integraciones/IntegracionesServiceTest` · operaciones `guardarConexion(idAdministrador, DatosConexion(sistema, direccion, estandar, activa, tiempoEsperaSegundos))`, `comprobarConexiones(idAdministrador)` y `consultarIntegraciones(idAdministrador)`. El adaptador del RIS/PACS se prueba en `integracion/pacs/RisPacsIntegradoTest`.
+
+### Clases de equivalencia
+
+| Parámetro / elemento | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrador` | V1: administrador del sistema (`ADMIN-1`, también con espacios alrededor) | NV1: otro rol (`MED-1`) o en minúsculas (`admin-1`) · NV2: vacío o `null` |
+| `sistema` | V2: SSO, HCE, Admisión o RIS/PACS | NV3: sin datos o sin sistema |
+| `direccion` | V3: URL `https` completa, sin usuario ni contraseña (también `HTTPS`) | NV4: vacía · NV5: otro esquema, sin host, con credenciales o con espacios · NV6: más de 200 caracteres |
+| `estandar` | V4: uno de los del sistema (RIS/PACS: DICOM o HL7; HCE y Admisión: HL7 o FHIR; SSO: SAML u OpenID Connect) | NV7: un estándar que no es del sistema |
+| `activa` | V5: activa · V6: desactivada | — |
+| `tiempoEsperaSegundos` | V7: de 1 a 60 | NV8: menor que 1 o mayor que 60 |
+| Estado del sistema al comprobar | V8: responde · V9: no responde | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `tiempoEsperaSegundos` | 1, 2, 59 y 60 | Se guarda | `Validacion#tiempoValido` |
+| `tiempoEsperaSegundos` | 0, -1 y 61 | `IllegalArgumentException` | `Validacion#tiempoNoValido` |
+| `direccion` | 200 caracteres | Se guarda | `Validacion#longitudDireccion` |
+| `direccion` | 201 caracteres | `IllegalArgumentException` («no puede tener más de 200 caracteres») | `Validacion#longitudDireccion` |
+| Conexiones activas | 0 | No se comprueba nada; aviso «No hay ninguna conexión activa que comprobar» | `Comprobacion#sinActivas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario no administrador **y** datos no válidos | `SecurityException`: los permisos se comprueban antes que los datos | `Permisos#permisosAntesQueDatos` |
+| Cambiar una conexión sin permisos | No cambia nada y queda en la auditoría del CU34 como `DENEGADO` | `Permisos#intentoDenegadoRegistrado` |
+| Configuración no válida | No se guarda y queda en la auditoría del CU34 como `FALLIDO` | `Validacion#noValidaRegistrada` |
+| Estándar que no es del sistema | El mensaje dice cuáles admite («solo admite estos estándares: HL7, FHIR») | `Estandares#mensajeConLosAdmitidos` |
+| Guardar otra vez el mismo sistema | Sustituye la conexión y vuelve a «sin comprobar» | `Configuracion#sustituye` |
+| El sistema vuelve a responder | Pasa a «conectada», pero la alerta anterior se conserva | `Comprobacion#vuelveAResponder` |
+| Varios fallos seguidos | Una alerta por fallo, la más reciente primero | `Comprobacion#alertasMasRecientePrimero` |
+| Intentar cambiar el resultado | `UnsupportedOperationException` | `Comprobacion#resultadoDeSoloLectura` |
+| CU19 con la conexión del RIS/PACS sin configurar o desactivada | `PacsNoDisponibleException` sin llamar al PACS y sin registrar un fallo | `RisPacsIntegradoTest$Configuracion#noActiva` |
+| CU19 con el RIS/PACS caído | Alerta, fallo en el CU34 y el informe se sigue viendo con el aviso | `RisPacsIntegradoTest$PerdidaDeConexion#noResponde`, `#integracionConElCu19` |
+| Servicio o adaptador construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias` (en los dos tests) |
+
+### Combinación
+
+| Caso | `idAdministrador` | `sistema` | `direccion` | `estandar` | `activa` | Tiempo | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|---|
+| C1 | V1 | V2 | V3 | V4 | V5 | V7 | Se guarda, queda «sin comprobar» y el cambio se registra en el CU34 | `Configuracion#guardaConexion`, `Estandares#admitidos` |
+| C2 | V1 | V2 | V3 | V4 | V6 | V7 | Se guarda como «desactivada» | `Configuracion#desactivada` |
+| C3 | V1 | V2 | V3 (`HTTPS`) | V4 | V5 | V7 | Se guarda | `Validacion#esquemaEnMayusculas` |
+| C4 | V1 | — | — | — | V5 + V8 | — | Al comprobar, los sistemas quedan «conectados», sin alertas | `Comprobacion#todosResponden` |
+| C5 | V1 | — | — | — | V5 + V9 | — | El sistema queda «sin conexión», con alerta, aviso y `FALLO_INTEGRACION` en el CU34 (CA3) | `Comprobacion#sistemaCaido` |
+| C6 | **NV1/NV2** | V2 | V3 | V4 | V5 | V7 | `SecurityException` en las tres operaciones | `Permisos#noAdministrador` |
+| C7 | V1 | **NV3** | V3 | V4 | V5 | V7 | `IllegalArgumentException` | `Validacion#sinDatosNiSistema` |
+| C8 | V1 | V2 | **NV4** | V4 | V5 | V7 | `IllegalArgumentException` | `Validacion#direccionVacia` |
+| C9 | V1 | V2 | **NV5** | V4 | V5 | V7 | `IllegalArgumentException` | `Validacion#direccionNoValida` |
+| C10 | V1 | V2 | **NV6** | V4 | V5 | V7 | `IllegalArgumentException` | `Validacion#longitudDireccion` |
+| C11 | V1 | V2 | V3 | **NV7** | V5 | V7 | `IllegalArgumentException` y no se guarda nada | `Estandares#noAdmitidos` |
+| C12 | V1 | V2 | V3 | V4 | V5 | **NV8** | `IllegalArgumentException` | `Validacion#tiempoNoValido` |
