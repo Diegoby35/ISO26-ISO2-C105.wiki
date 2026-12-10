@@ -37,23 +37,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU04-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU04-1-clases-analisis.png" alt="CU04 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU04-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU04-1-clases-analisis.png" alt="CU04 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU04-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU04-2-secuencia-analisis.png" alt="CU04 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU04-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU04-2-secuencia-analisis.png" alt="CU04 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU04-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU04-3-clases-diseno.png" alt="CU04 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU04-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU04-3-clases-diseno.png" alt="CU04 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU04-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU04-4-secuencia-diseno.png" alt="CU04 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU04-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU04-4-secuencia-diseno.png" alt="CU04 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU04-5-boceto.png"><img src="diagramas/analisis-diseno/CU04-5-boceto.png" alt="CU04 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU04-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU04-5-boceto.png" alt="CU04 Boceto de pantalla" width="100%"/></a>
 
 ## CU05 · Notificaciones y recordatorios de citas
 
@@ -61,23 +61,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU05-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU05-1-clases-analisis.png" alt="CU05 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU05-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU05-1-clases-analisis.png" alt="CU05 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU05-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU05-2-secuencia-analisis.png" alt="CU05 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU05-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU05-2-secuencia-analisis.png" alt="CU05 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU05-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU05-3-clases-diseno.png" alt="CU05 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU05-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU05-3-clases-diseno.png" alt="CU05 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU05-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU05-4-secuencia-diseno.png" alt="CU05 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU05-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU05-4-secuencia-diseno.png" alt="CU05 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU05-5-boceto.png"><img src="diagramas/analisis-diseno/CU05-5-boceto.png" alt="CU05 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU05-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU05-5-boceto.png" alt="CU05 Boceto de pantalla" width="100%"/></a>
 
 ## CU16 · Gestión de agendas de realización
 
@@ -85,23 +85,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU16-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU16-1-clases-analisis.png" alt="CU16 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU16-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU16-1-clases-analisis.png" alt="CU16 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU16-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU16-2-secuencia-analisis.png" alt="CU16 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU16-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU16-2-secuencia-analisis.png" alt="CU16 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU16-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU16-3-clases-diseno.png" alt="CU16 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU16-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU16-3-clases-diseno.png" alt="CU16 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU16-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU16-4-secuencia-diseno.png" alt="CU16 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU16-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU16-4-secuencia-diseno.png" alt="CU16 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU16-5-boceto.png"><img src="diagramas/analisis-diseno/CU16-5-boceto.png" alt="CU16 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU16-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU16-5-boceto.png" alt="CU16 Boceto de pantalla" width="100%"/></a>
 
 ## CU18 · Creación de informes
 
@@ -109,23 +109,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU18-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU18-1-clases-analisis.png" alt="CU18 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU18-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU18-1-clases-analisis.png" alt="CU18 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU18-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU18-2-secuencia-analisis.png" alt="CU18 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU18-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU18-2-secuencia-analisis.png" alt="CU18 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU18-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU18-3-clases-diseno.png" alt="CU18 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU18-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU18-3-clases-diseno.png" alt="CU18 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU18-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU18-4-secuencia-diseno.png" alt="CU18 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU18-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU18-4-secuencia-diseno.png" alt="CU18 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU18-5-boceto.png"><img src="diagramas/analisis-diseno/CU18-5-boceto.png" alt="CU18 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU18-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU18-5-boceto.png" alt="CU18 Boceto de pantalla" width="100%"/></a>
 
 ## CU19 · Consulta de informes e imágenes
 
@@ -133,23 +133,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU19-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU19-1-clases-analisis.png" alt="CU19 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU19-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU19-1-clases-analisis.png" alt="CU19 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU19-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU19-2-secuencia-analisis.png" alt="CU19 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU19-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU19-2-secuencia-analisis.png" alt="CU19 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU19-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU19-3-clases-diseno.png" alt="CU19 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU19-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU19-3-clases-diseno.png" alt="CU19 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU19-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU19-4-secuencia-diseno.png" alt="CU19 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU19-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU19-4-secuencia-diseno.png" alt="CU19 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU19-5-boceto.png"><img src="diagramas/analisis-diseno/CU19-5-boceto.png" alt="CU19 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU19-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU19-5-boceto.png" alt="CU19 Boceto de pantalla" width="100%"/></a>
 
 ## CU25 · Creación y reprogramación de citas
 
@@ -157,23 +157,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU25-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU25-1-clases-analisis.png" alt="CU25 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU25-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU25-1-clases-analisis.png" alt="CU25 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU25-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU25-2-secuencia-analisis.png" alt="CU25 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU25-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU25-2-secuencia-analisis.png" alt="CU25 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU25-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU25-3-clases-diseno.png" alt="CU25 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU25-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU25-3-clases-diseno.png" alt="CU25 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU25-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU25-4-secuencia-diseno.png" alt="CU25 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU25-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU25-4-secuencia-diseno.png" alt="CU25 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU25-5-boceto.png"><img src="diagramas/analisis-diseno/CU25-5-boceto.png" alt="CU25 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU25-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU25-5-boceto.png" alt="CU25 Boceto de pantalla" width="100%"/></a>
 
 ## CU29 · Gestión de prioridades (lista de espera)
 
@@ -181,23 +181,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU29-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU29-1-clases-analisis.png" alt="CU29 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU29-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU29-1-clases-analisis.png" alt="CU29 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU29-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU29-2-secuencia-analisis.png" alt="CU29 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU29-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU29-2-secuencia-analisis.png" alt="CU29 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU29-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU29-3-clases-diseno.png" alt="CU29 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU29-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU29-3-clases-diseno.png" alt="CU29 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU29-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU29-4-secuencia-diseno.png" alt="CU29 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU29-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU29-4-secuencia-diseno.png" alt="CU29 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU29-5-boceto.png"><img src="diagramas/analisis-diseno/CU29-5-boceto.png" alt="CU29 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU29-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU29-5-boceto.png" alt="CU29 Boceto de pantalla" width="100%"/></a>
 
 ## CU31 · Informes operativos
 
@@ -205,23 +205,23 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU31-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU31-1-clases-analisis.png" alt="CU31 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU31-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU31-1-clases-analisis.png" alt="CU31 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU31-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU31-2-secuencia-analisis.png" alt="CU31 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU31-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU31-2-secuencia-analisis.png" alt="CU31 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU31-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU31-3-clases-diseno.png" alt="CU31 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU31-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU31-3-clases-diseno.png" alt="CU31 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU31-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU31-4-secuencia-diseno.png" alt="CU31 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU31-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU31-4-secuencia-diseno.png" alt="CU31 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU31-5-boceto.png"><img src="diagramas/analisis-diseno/CU31-5-boceto.png" alt="CU31 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU31-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU31-5-boceto.png" alt="CU31 Boceto de pantalla" width="100%"/></a>
 
 ## CU35 · Auditoría de accesos a datos clínicos
 
@@ -229,20 +229,20 @@ Pulsa una imagen para verla a tamaño completo.
 
 ### Clases de análisis
 
-<a href="diagramas/analisis-diseno/CU35-1-clases-analisis.png"><img src="diagramas/analisis-diseno/CU35-1-clases-analisis.png" alt="CU35 Clases de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU35-1-clases-analisis.png"><img src="diagramas/analisis-y-diseno/CU35-1-clases-analisis.png" alt="CU35 Clases de análisis" width="100%"/></a>
 
 ### Secuencia de análisis
 
-<a href="diagramas/analisis-diseno/CU35-2-secuencia-analisis.png"><img src="diagramas/analisis-diseno/CU35-2-secuencia-analisis.png" alt="CU35 Secuencia de análisis" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU35-2-secuencia-analisis.png"><img src="diagramas/analisis-y-diseno/CU35-2-secuencia-analisis.png" alt="CU35 Secuencia de análisis" width="100%"/></a>
 
 ### Clases de diseño
 
-<a href="diagramas/analisis-diseno/CU35-3-clases-diseno.png"><img src="diagramas/analisis-diseno/CU35-3-clases-diseno.png" alt="CU35 Clases de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU35-3-clases-diseno.png"><img src="diagramas/analisis-y-diseno/CU35-3-clases-diseno.png" alt="CU35 Clases de diseño" width="100%"/></a>
 
 ### Secuencia de diseño
 
-<a href="diagramas/analisis-diseno/CU35-4-secuencia-diseno.png"><img src="diagramas/analisis-diseno/CU35-4-secuencia-diseno.png" alt="CU35 Secuencia de diseño" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU35-4-secuencia-diseno.png"><img src="diagramas/analisis-y-diseno/CU35-4-secuencia-diseno.png" alt="CU35 Secuencia de diseño" width="100%"/></a>
 
 ### Boceto de pantalla
 
-<a href="diagramas/analisis-diseno/CU35-5-boceto.png"><img src="diagramas/analisis-diseno/CU35-5-boceto.png" alt="CU35 Boceto de pantalla" width="100%"/></a>
+<a href="diagramas/analisis-y-diseno/CU35-5-boceto.png"><img src="diagramas/analisis-y-diseno/CU35-5-boceto.png" alt="CU35 Boceto de pantalla" width="100%"/></a>
