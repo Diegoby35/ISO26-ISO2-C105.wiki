@@ -16,6 +16,8 @@ Para cada CU hay 5 diagramas:
 
 Pulsa una imagen para verla a tamaño completo.
 
+> **Auditoría de accesos clínicos (CU35, D-22).** En los CU cuyo servicio se registra envuelto en un decorador `*ServiceAuditado` (CU04, CU05, CU18, CU19, CU25 y CU29), las secuencias de diseño dibujan ese decorador entre el controlador y el `*ServiceImpl`, con su llamada a `IAuditoriaClinica.registrar(...)` tras la operación y el registro `DENEGADO` cuando el servicio lanza `SecurityException`. El diagrama de clases de diseño incluye el decorador e `IAuditoriaClinica`, y en el análisis aparece como la clase de control `AuditoriaAccesosClinicos`. El CU29 usa el decorador del CU28 (`GestionListaEsperaServiceAuditado`), que registra el cambio de prioridad con el código `CU29` (D-36). El CU16 y el CU31 no tienen decorador en el cableado real, y el CU35 es la propia auditoría.
+
 ## Índice
 
 | CU | Nombre | Actor | Qué muestra |
