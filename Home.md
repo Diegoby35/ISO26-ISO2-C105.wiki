@@ -23,6 +23,7 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 | 📝 [Actas de reuniones](Acta-de-reuniones) | Actas semanales: orden del día, decisiones y tareas con su issue |
 | 👥 [Equipo y Roles](Equipo-y-Roles) | Miembros, roles y forma de comunicarnos |
 | 🪞 [Autoevaluación y experiencia](Autoevaluación-y-experiencia) | Experiencia del proyecto y autoevaluación y autocrítica de cada miembro |
+| 🧪 [Casos de prueba](Casos-de-prueba) | Tablas de casos de prueba de cada CU (clases de equivalencia, valores límite, conjetura de errores y combinación) con el test que implementa cada caso |
 | 🧪 [Parte Testing](Parte-Testing) | Repositorios y wikis de los tres problemas de testing (P1, P2, P3) y reparto de pasos por parejas |
 
 ## 📝 Actas de reunión
