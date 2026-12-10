@@ -14,6 +14,6 @@ Segunda parte de las prácticas y segundo ejercicio teórico (enunciado [T2_ESP_
 
 | Problema | Paso 1 · Implementación | Paso 2 · Casos de prueba (teoría) | Paso 3 · JUnit + Surefire + JaCoCo |
 |---|---|---|---|
-| 1 | Óscar | Pablo Santillana y Pablo Menchén | Diego y Ángel |
+| 1 | Óscar y Carla | Pablo Santillana y Pablo Menchén | Diego y Ángel |
 | 2 | Pablo Menchén y Pablo Santillana | Diego y Ángel | Óscar y Carla |
 | 3 | Diego y Ángel | Óscar y Carla | Pablo Menchén y Pablo Santillana |
