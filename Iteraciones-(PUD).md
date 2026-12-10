@@ -56,7 +56,8 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | ✅ 30/11 | +4 días (sin retraso sobre el Plan v3) | servidor 1.16.0 | R2 (v0.2.0) | #208 |
 | It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
 | It29 | CU29 Prioridades de las citas | 27/11 | 30/11 | 30/11 | jue 03/12 | ✅ 07/12 | +7 días (+4 sobre el Plan v3) | servidor 1.19.0 | R2 (v0.2.0) | #217 |
-| It30 | CU30 Huecos en la agenda | 30/11 | 09/12 | 30/11 | mié 09/12 | 🔍 PR abierto | + 1 día | servidor 1.31.0, cliente-web 1.31.1 | R2 en el plan; entra en la siguiente release, como el CU02 | [#234](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/234) fix -> [#236](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/236)|
+| It30 | CU30 Huecos en la agenda | 30/11 | 09/12 | 30/11 | mié 09/12 | 🔍 PR abierto | + 1 día | servidor 1.31.0, cliente-web 1.31.1 | R2 en el plan; entra en la siguiente release, como el CU02 | [#234](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/234) 
+fix -> [#236](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/236)|
 | It31 | CU31 Informes operativos | 30/11 | 09/12 | 01/12 | mié 09/12 | ✅ 09/12 | +8 días (sin retraso sobre el Plan v3) | servidor 1.30.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entra en la siguiente release (`develop` ya está en 0.3.0-SNAPSHOT) | #233 |
 | It32 | CU34 Auditoría de actividades del sistema | 01/12 | 03/12 | 02/12 | mié 02/12 | ✅ 07/12 | +5 días (+5 sobre el Plan v3) | servidor 1.22.0 | R2 (v0.2.0) | #218 (el #219, duplicado, se cerró sin integrar) |
 | It33 | CU36 Integración con sistemas hospitalarios | 02/12 | — | 03/12 | mié 09/12 | ⏳ | — | — | **R2** (cierre) | — |
