@@ -43,12 +43,12 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU22 | Óscar | ✅ [Ver tablas](#cu22--estadísticas-de-solicitudes-del-médico) |
 | CU23 | Diego | ✅ [Ver tablas](#cu23--dar-de-alta-y-modificar-datos-de-los-pacientes) |
 | CU24 | Diego | ✅ [Ver tablas](#cu24--baja-de-un-paciente) |
-| CU25 | Pablo M. | Pendiente |
+| CU25 | Pablo M. | ✅ [Ver tablas](#cu25--creación-y-reprogramación-de-citas)|
 | CU26 | Pablo S. | ✅ [Ver tablas](#cu26--cancelación-de-una-cita) |
-| CU27 | Pablo M. | Pendiente |
-| CU28 | Pablo M. | Pendiente |
-| CU29 | Pablo M. | Pendiente |
-| CU30 | Pablo M. | Pendiente |
+| CU27 | Pablo M. | ✅ [Ver tablas](#cu27--gestion-de-la-agenda-diaria)|
+| CU28 | Pablo M. | ✅ [Ver tablas](#cu28--gestionar-la-lista-de-espera)|
+| CU29 | Pablo M. | ✅ [Ver tablas](#cu29--gestionar-las-prioridades-en-la-lista-de-espera)|
+| CU30 | Pablo M. | ✅ [Ver tablas](#cu30--gestionar-huecos-en-la-agenda)|
 | CU31 | Pablo S. | ✅ [Ver tablas](#cu31--informes-operativos-de-ocupación-esperas-y-cancelaciones) |
 | CU32 | Diego | ✅ [Ver tablas](#cu32--configurar-parámetros-del-sistema) |
 | CU33 | Ángel | ✅ [Ver tablas](#cu33--gestionar-roles-y-permisos) |
@@ -945,6 +945,58 @@ Reloj fijo en el test: `HOY` = 07/12/2026. La baja es lógica: la ficha y el his
 
 ---
 
+## CU25 · Creación y reprogramación de citas
+
+`GestionCitasAdminServiceTest` · operación `programarCita(idAdministrativo, DatosCrearCita)` y operaciones de consulta, cancelación y reprogramación. Reloj fijo: `AHORA` = 14/11/2026 10:00 UTC.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrativo` | V1: usuario autorizado (`admin-carmen`) | NV1: nulo, vacío, espacios o usuario sin permisos |
+| Datos de creación | V2: DTO completo con paciente identificado, tipo y fecha futura | NV2: DTO nulo; NV3: paciente nulo o en blanco, tipo nulo, fecha nula o pasada |
+| Tipo y recursos | V4: consulta con doctor y sala/recurso · V5: prueba diagnóstica con sala/equipo y sin doctor | NV4: consulta sin doctor · NV5: prueba sin sala/equipo |
+| Cita para reprogramar | V6: cita existente activa y nueva fecha futura sin conflictos | NV6: identificador nulo, en blanco o inexistente · NV7: fecha nula o pasada · NV8: cita realizada o cancelada |
+| Disponibilidad del horario | V7: paciente, doctor y sala/equipo disponibles en el horario | NV9: solapamiento con cita activa del paciente, doctor o sala/equipo |
+| Solicitud asociada | V8: vínculo opcional con una solicitud de prueba | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Fecha de programación | `AHORA` − 1 minuto | `IllegalArgumentException`; no se acepta una cita pasada | `GestionCitasAdminServiceTest#validacionesCreacionCita` |
+| Fecha de reprogramación | `AHORA` − 1 segundo | `IllegalArgumentException` | `GestionCitasAdminServiceTest#validacionesReprogramacion` |
+| Nueva fecha de reprogramación | En el pasado | `IllegalArgumentException` | `GestionCitasAdminServiceTest#reprogramarFechaPasadaFalla` |
+| Identificadores | Nulos o en blanco | Se rechazan; permisos con `SecurityException` e identificadores/datos con `IllegalArgumentException` | `GestionCitasAdminServiceTest#validacionesUsuarioAdmin`, `#validacionesCreacionCita`, `#validacionesReprogramacion` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario no administrativo intenta programar o reprogramar | `SecurityException` | `GestionCitasAdminServiceTest#noAdminNoPuedeProgramar`, `#noAdminNoPuedeReprogramar` |
+| Solicitud de consulta sin doctor o prueba sin sala/equipo | `IllegalArgumentException` | `GestionCitasAdminServiceTest#consultaSinDoctorFalla`, `#pruebaDiagnosticaSinSalaFalla` |
+| Paciente, doctor o sala/equipo ya ocupados | `IllegalStateException`; no se crea ni reprograma la cita | `GestionCitasAdminServiceTest#pacienteConCitaSolapadaLanzaExcepcion`, `#doctorOcupadoLanzaExcepcion`, `#salaOcupadaLanzaExcepcion`, `#conflictosAlReprogramar` |
+| Reprogramar una cita realizada o cancelada | `IllegalStateException` | `GestionCitasAdminServiceTest#reprogramarCitaRealizadaFalla`, `CitaTest#reprogramarCitaCanceladaFalla` |
+| Datos o cita inexistentes al consultar, cancelar o reprogramar | `IllegalArgumentException` | `GestionCitasAdminServiceTest#validacionesReprogramacion`, `#validacionesCancelacionYConsulta` |
+| Cancelar una cita válida | Estado `CANCELADA` | `GestionCitasAdminServiceTest#validacionesCancelacionYConsulta` |
+| Constructor con dependencias nulas | `NullPointerException` | `GestionCitasAdminServiceTest#constructorNulos` |
+
+### Combinación
+
+| Caso | Clases combinadas | Resultado esperado | Test |
+|---|---|---|---|
+| C1 | V1 + V2 + V4 + V7 | Se programa una consulta futura con doctor, estado `PROGRAMADA` y datos conservados | `GestionCitasAdminServiceTest#consultaConDoctorExitoso` |
+| C2 | V1 + V2 + V5 + V8 | Se programa una prueba sin doctor, con sala y vínculo a solicitud | `GestionCitasAdminServiceTest#pruebaDiagnosticaSinDoctorExitoso`, `#programarConSolicitud` |
+| C3 | V1 + V6 + V7 | Cambia fecha/hora y estado a `REPROGRAMADA`; mantiene paciente, doctor y tipo | `GestionCitasAdminServiceTest#reprogramacionModificaSoloFechaHora` |
+| C4 | NV1 | Se rechaza al usuario no autorizado | `GestionCitasAdminServiceTest#noAdminNoPuedeProgramar` |
+| C5 | NV2–NV3 | Se rechazan DTO o datos obligatorios inválidos | `GestionCitasAdminServiceTest#validacionesCreacionCita` |
+| C6 | NV4–NV5 | Se rechaza la combinación inválida de tipo y recurso | `GestionCitasAdminServiceTest#consultaSinDoctorFalla`, `#pruebaDiagnosticaSinSalaFalla` |
+| C7 | NV6–NV7 | Se rechazan identificador o nueva fecha inválidos | `GestionCitasAdminServiceTest#validacionesReprogramacion` |
+| C8 | NV8 | No se reprograma una cita realizada o cancelada | `GestionCitasAdminServiceTest#reprogramarCitaRealizadaFalla`, `CitaTest#reprogramarCitaCanceladaFalla` |
+| C9 | NV9 | El conflicto de agenda impide crear o reprogramar | `GestionCitasAdminServiceTest#doctorOcupadoLanzaExcepcion`, `#salaOcupadaLanzaExcepcion`, `#pacienteConCitaSolapadaLanzaExcepcion`, `#conflictosAlReprogramar` |
+
+---
+
 ## CU26 · Cancelación de una cita
 
 `administracion/cancelaciones/CancelacionCitasServiceTest` · operaciones `cancelarCita(idAdministrativo, DatosCancelacion(idCita, motivo))` y `consultarCitasPaciente(idAdministrativo, idPaciente)`
@@ -999,6 +1051,218 @@ Reloj fijo en el test: `AHORA` = 30/11/2026 10:00.
 | C9 | V1 | V3 | V4 | V6 | **NV9** | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
 | C10 | V1 | V3 | V4 | V6 | **NV10** | `IllegalArgumentException` | `Cancelacion#datosNoValidos` |
 | C11 | V1 | — | | | | Consulta sin paciente (**NV11**): `IllegalArgumentException` | `Consulta#pacienteObligatorio` |
+
+---
+
+## CU27 · Gestión de la agenda diaria
+
+`GestionAgendaDiariaServiceTest`, `EventoAgendaMedicoTest`, `EventoAgendaMedicoRepositoryEnMemoriaTest`, `AgendaDiariaControladorTest`, `AgendaDiariaHttpTest` y `VistaAgendaDiariaHtmlTest` · consulta diaria y operaciones de crear/modificar eventos de agenda. Reloj fijo del servicio: `AHORA` = 24/11/2026 10:00 UTC.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| Usuario | V1: administrativo autorizado | NV1: usuario no administrativo |
+| Consulta diaria | V2: doctor identificado y fecha indicada; devuelve los eventos de ese doctor y día ordenados por hora | NV2: doctor nulo o en blanco, o fecha nula |
+| Creación de evento | V3: doctor, fecha, inicio, fin y tipo válidos; franja disponible | NV3: DTO nulo, doctor vacío, fecha/inicio/fin/tipo nulos o inicio igual/posterior al fin |
+| Modificación de evento | V4: evento existente y nueva franja válida, sin solapar con otro evento | NV4: DTO nulo, identificador vacío/inexistente, inicio/fin nulos o incoherentes, tipo nulo |
+| Solapamiento | V5: intervalos sin intersección; otro doctor u otro día no genera conflicto | NV5: intervalos que se solapan para el mismo doctor y día |
+| Evento | V6: identificador y doctor no vacíos, fecha y tipo presentes; descripción opcional | NV6: identificador/doctor nulos o en blanco; fecha o tipo nulos |
+| Descripción | V7: texto, nulo o en blanco (estos dos últimos se normalizan a cadena vacía) | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Inicio y fin del evento | Inicio igual a fin o posterior al fin | `IllegalArgumentException` | `EventoAgendaMedicoTest#rechazarHorasIncoherentes`, `GestionAgendaDiariaServiceTest#rechazarCreacionDatosInvalidos` |
+| Intervalo frente a evento 10:00–12:00 | 10:30–11:30, 09:00–13:00, 09:30–10:30 o 11:30–12:30 | Se considera solapamiento | `EventoAgendaMedicoTest#detectarSolapamientos` |
+| Límite del intervalo ocupado | El nuevo intervalo termina justo a las 10:00 o empieza justo a las 12:00 | No se considera solapamiento | `EventoAgendaMedicoTest#detectarSolapamientos` |
+| Modificación | Mover un evento para que empiece justo cuando termina otro (12:00–13:00) | Se acepta; los extremos contiguos no se solapan | `GestionAgendaDiariaServiceTest#advertenciaSolapamientoAlModificar` |
+| Franja nueva | 17:00–18:00, libre | Evento creado correctamente | `AgendaDiariaHttpTest#getYPostCrear` |
+| Consulta diaria | Lista vacía | Mensaje informativo de que no hay eventos | `VistaAgendaDiariaHtmlTest#pantallaConsultaVacia` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario no administrativo consulta, crea, modifica o consulta un evento | `SecurityException` | `GestionAgendaDiariaServiceTest#rechazarSiNoEsAdministrativo` |
+| El servicio rechaza parámetros de creación o consulta diaria | `IllegalArgumentException` | `GestionAgendaDiariaServiceTest#rechazarCreacionDatosInvalidos`, `#validacionConsultaDiaria` |
+| El identificador de evento no existe o es inválido | `IllegalArgumentException` | `GestionAgendaDiariaServiceTest#consultarEventoPorId`, `#validacionModificacion` |
+| Se crea o modifica con solapamiento del mismo doctor y día | `IllegalStateException` con aviso de conflicto | `GestionAgendaDiariaServiceTest#advertenciaSolapamientoAlCrear`, `#advertenciaSolapamientoAlModificar` |
+| Se modifica un evento sin cambiar su franja | No se detecta un falso conflicto consigo mismo | `GestionAgendaDiariaServiceTest#modificarMismoHorarioSinFalsoSolapamiento` |
+| El solapamiento ocurre en otro doctor u otro día | No se produce conflicto | `GestionAgendaDiariaServiceTest#advertenciaSolapamientoAlCrear` |
+| Las consultas del repositorio reciben doctor/fecha nulos o identificador vacío | Devuelven resultado vacío | `EventoAgendaMedicoRepositoryEnMemoriaTest#guardarYBuscarPorId`, `#buscarPorDoctorYFecha`, `#buscarPorDoctor` |
+| Descripción nula o en blanco | Se normaliza a cadena vacía | `EventoAgendaMedicoTest#descripcionOpcional` |
+| El servicio devuelve error de permisos, validación o conflicto | El controlador traduce a `PERMISOS`, `VALIDACION` o `CONFLICTO` | `AgendaDiariaControladorTest#errorPermisos`, `#errorValidacion`, `#errorConflicto` |
+| Formulario nulo en cliente web | Error de validación | `AgendaDiariaControladorTest#formularioNulo` |
+| Texto controlado por el usuario contiene HTML/script | Se escapa en la página, sin insertarlo como marcado ejecutable | `VistaAgendaDiariaHtmlTest#pantallaCrearEscapaXSS` |
+
+### Combinación
+
+| Caso | Clases combinadas | Resultado esperado | Test |
+|---|---|---|---|
+| C1 | V1 + V2 + V3 + V5 + V6 + V7 | Se consulta la agenda y se crea un evento válido en una franja libre; se conserva su contenido | `GestionAgendaDiariaServiceTest#crearEventoValido` |
+| C2 | V1 + V4 + V5 | Se modifica un evento existente a una franja libre y se actualizan tipo y descripción | `GestionAgendaDiariaServiceTest#advertenciaSolapamientoAlModificar`, `#modificarMismoHorarioSinFalsoSolapamiento` |
+| C3 | NV1 | Se rechazan las operaciones de un usuario no administrativo | `GestionAgendaDiariaServiceTest#rechazarSiNoEsAdministrativo` |
+| C4 | NV2 | Se rechaza una consulta diaria sin doctor o fecha | `GestionAgendaDiariaServiceTest#validacionConsultaDiaria` |
+| C5 | NV3 | Se rechaza la creación con DTO o campos obligatorios inválidos | `GestionAgendaDiariaServiceTest#rechazarCreacionDatosInvalidos` |
+| C6 | NV4 | Se rechaza una modificación con identificador o datos inválidos | `GestionAgendaDiariaServiceTest#validacionModificacion` |
+| C7 | NV5 | Se impide la creación o modificación si hay solapamiento para ese doctor y día | `GestionAgendaDiariaServiceTest#advertenciaSolapamientoAlCrear`, `#advertenciaSolapamientoAlModificar` |
+| C8 | NV6 | Se rechaza un evento con identificador/doctor inválidos o fecha/tipo nulos | `EventoAgendaMedicoTest#rechazarIdInvalido`, `#rechazarDoctorInvalido`, `#rechazarFechaOTipoNulo` |
+
+---
+
+## CU28 · Gestionar la lista de espera
+
+`GestionListaEsperaServiceTest` · operaciones `consultarListaEspera`, `anadirEntrada` y `retirarEntrada`. Reloj fijo del servicio: 29/11/2026 12:00 UTC. La vista y el controlador web tienen tests complementarios.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| Usuario | V1: personal administrativo autorizado | NV1: usuario nulo, en blanco o no administrativo |
+| Alta: paciente y solicitud | V2: paciente y solicitud existentes, vinculados entre sí | NV2: paciente/solicitud obligatorios nulos o en blanco · NV3: paciente o solicitud inexistentes, o solicitud de otro paciente |
+| Estado de solicitud | V3: solicitud `PENDIENTE` y elegible | NV4: solicitud `CITADA`, `REALIZADA`, `INFORMADA` o `CANCELADA` |
+| Prioridad y observaciones | V4: prioridad válida; observaciones opcionales normalizadas y de hasta 500 caracteres | NV5: prioridad nula · NV6: observaciones de más de 500 caracteres |
+| Inclusión activa | V5: no hay otra entrada activa para la solicitud | NV7: ya existe una entrada activa para la misma solicitud |
+| Consulta | V6: filtro opcional por paciente, tipo de prueba y/o prioridad; nulo o vacío equivale a no filtrar | — |
+| Retirada | V7: identificador de entrada activa | NV8: identificador nulo, en blanco o inexistente · NV9: entrada ya retirada |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Reloj de inclusión | `29/11/2026 12:00 UTC` | La entrada usa exactamente el instante del `Clock` y queda `ACTIVA` | `GestionListaEsperaServiceTest#anadeSolicitudValida` |
+| Observaciones de alta | 500 caracteres | Aceptadas y conservadas | `GestionListaEsperaServiceTest#rechazaCamposObligatorios` |
+| Observaciones de alta | 501 caracteres | `IllegalArgumentException` | `GestionListaEsperaServiceTest#rechazaCamposObligatorios` |
+| Prioridad e instante de llegada | Prioridad igual con llegadas distintas; prioridad superior aunque haya llegado después | Orden por prioridad y, en empate, por llegada más antigua | `GestionListaEsperaServiceTest#ordenaPorPrioridadYLlegada` |
+| Filtros | Nulos o en blanco | Se tratan como criterios ausentes | `GestionListaEsperaServiceTest#filtraPorCriterios` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Operación solicitada por un usuario no autorizado | `SecurityException`; no se altera el repositorio | `GestionListaEsperaServiceTest#rechazaNoAdministrativos` |
+| Solicitud no pendiente, duplicada activa o retirada repetida | `IllegalStateException` | `GestionListaEsperaServiceTest#rechazaEstadosNoElegibles`, `#rechazaDuplicadoActivo`, `#rechazaRetiradaInvalida` |
+| Datos obligatorios, paciente o solicitud inexistentes/no coincidentes | `IllegalArgumentException` | `GestionListaEsperaServiceTest#rechazaCamposObligatorios`, `#rechazaInexistentesOCruzados` |
+| Retirar una entrada activa | Pasa a `RETIRADA`, deja de aparecer en activas y se conserva en el repositorio | `GestionListaEsperaServiceTest#retiraEntradaActiva` |
+| Retirar entrada inexistente o ya retirada | `IllegalArgumentException` para identificador inexistente y `IllegalStateException` si ya está retirada | `GestionListaEsperaServiceTest#rechazaRetiradaInvalida` |
+| Texto de observación con marcado | Se presenta escapado en HTML | `VistaListaEsperaHtmlTest#listadoYSeguridad`, `#altaConErrorYValoresConservados` |
+
+### Combinación
+
+| Caso | Clases combinadas | Resultado esperado | Test |
+|---|---|---|---|
+| C1 | V1 + V2 + V3 + V4 + V5 | Alta válida, marca temporal fija, estado activo y ordenación por prioridad/llegada | `GestionListaEsperaServiceTest#anadeSolicitudValida`, `#ordenaPorPrioridadYLlegada` |
+| C2 | V1 + V6 | Cada filtro aplicado limita los resultados y los filtros ausentes no restringen la lista | `GestionListaEsperaServiceTest#filtraPorCriterios` |
+| C3 | V1 + V7 | Se retira la entrada y deja de estar en la lista activa, pero queda preservada | `GestionListaEsperaServiceTest#retiraEntradaActiva` |
+| C4 | NV1 | Se deniega la operación | `GestionListaEsperaServiceTest#rechazaNoAdministrativos` |
+| C5 | NV2–NV3 | Se rechaza el alta con datos incompletos o referencias inválidas | `GestionListaEsperaServiceTest#rechazaCamposObligatorios`, `#rechazaInexistentesOCruzados` |
+| C6 | NV4 | Se rechaza la solicitud en estado no elegible | `GestionListaEsperaServiceTest#rechazaEstadosNoElegibles` |
+| C7 | NV5–NV7 | Se rechaza prioridad/dato inválido o duplicado activo | `GestionListaEsperaServiceTest#rechazaCamposObligatorios`, `#rechazaDuplicadoActivo` |
+| C8 | NV8–NV9 | Se rechaza identificador inválido o entrada retirada | `GestionListaEsperaServiceTest#rechazaRetiradaInvalida` |
+
+---
+
+## CU29 · Gestionar las prioridades en la lista de espera
+
+`GestionListaEsperaServiceTest#modificaPrioridadYReordenaConservandoFecha` y `#rechazaModificacionesInvalidas`; el controlador y el flujo HTTP reutilizan la gestión de lista de espera del CU28.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| Usuario | V1: personal administrativo autorizado | NV1: usuario no administrativo |
+| Entrada | V2: entrada activa existente | NV2: identificador nulo, en blanco o inexistente · NV3: entrada retirada |
+| Nueva prioridad | V3: prioridad distinta de la actual (`ORDINARIA`, `PREFERENTE` o `URGENTE`) | NV4: prioridad nula o igual a la actual |
+| Motivo/observaciones | V4: motivo opcional; nulo o en blanco conserva las observaciones previas; motivo no vacío sustituye el texto | NV5: motivo de más de 500 caracteres |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Motivo de cambio | 500 caracteres | Aceptado y conservado | `GestionListaEsperaServiceTest#conservaObservacionesSiMotivoBlanco` |
+| Motivo de cambio | 501 caracteres | `IllegalArgumentException` | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+| Motivo de cambio | Nulo o en blanco | Se mantienen las observaciones previas | `GestionListaEsperaServiceTest#conservaObservacionesSiMotivoBlanco` |
+| Prioridad e inclusión | Sube una entrada más antigua a `URGENTE` frente a otra urgente más reciente | Conserva la fecha de inclusión y queda antes en la cola | `GestionListaEsperaServiceTest#modificaPrioridadYReordenaConservandoFecha` |
+| Nueva prioridad | Igual a la prioridad actual | `IllegalStateException`; no se acepta un cambio sin cambio efectivo | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos | `SecurityException` | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+| Entrada no encontrada o identificador inválido | `IllegalArgumentException` | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+| Entrada retirada | `IllegalStateException` | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+| Repetir la prioridad actual | `IllegalStateException` | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas`, `ListaEsperaHttpTest#postModificarPrioridad` |
+| Cambio válido | Actualiza solo prioridad/observaciones, conserva fecha de inclusión y no modifica la prioridad de la solicitud vinculada | `GestionListaEsperaServiceTest#modificaPrioridadYReordenaConservandoFecha` |
+| Prioridad introducida como texto desconocido en el controlador | Se envía como `null` al servicio para que la validación la rechace | `ListaEsperaControladorTest#modificarPrioridad` |
+
+### Combinación
+
+| Caso | Clases combinadas | Resultado esperado | Test |
+|---|---|---|---|
+| C1 | V1 + V2 + V3 + V4 | Cambia prioridad y motivo, conserva la fecha de inclusión y reordena la lista sin cambiar la solicitud | `GestionListaEsperaServiceTest#modificaPrioridadYReordenaConservandoFecha` |
+| C2 | NV1 | Se deniega al usuario no autorizado | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+| C3 | NV2 | Se rechaza el identificador de entrada inválido o inexistente | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+| C4 | NV3 | No se puede modificar una entrada retirada | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+| C5 | NV4 | Se rechaza prioridad nula o sin cambio efectivo | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas`, `ListaEsperaHttpTest#postModificarPrioridad` |
+| C6 | NV5 | Se rechaza el motivo que supera 500 caracteres | `GestionListaEsperaServiceTest#rechazaModificacionesInvalidas` |
+
+---
+
+## CU30 · Gestionar huecos en la agenda
+
+`GestionHuecosAgendaServiceTest` · operaciones `consultarHuecosDisponibles` y `asignarHueco`. Reloj fijo: `AHORA` = 10/12/2026 10:00 UTC; la agenda de ejemplo contiene huecos futuros. El test parametrizado de asignación concentra las entradas inválidas y estados de conflicto.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| Usuario | V1: personal administrativo autorizado | NV1: usuario nulo, en blanco o no administrativo |
+| Consulta de huecos | V2: modalidad opcional; agendas futuras con huecos libres, no bloqueados ni ocupados | — |
+| Hueco | V3: hueco futuro perteneciente a la agenda y libre | NV2: agenda inexistente · NV3: hora nula, fuera de agenda o que no corresponde a un hueco · NV4: hueco pasado, bloqueado u ocupado |
+| Entrada de lista de espera | V4: entrada activa con solicitud pendiente y modalidad compatible con la agenda | NV5: entrada inexistente · NV6: solicitud no pendiente · NV7: modalidad incompatible · NV8: paciente con otra cita activa a esa hora |
+| Datos de asignación | V5: DTO con identificadores de agenda/entrada y hora obligatorios | NV9: DTO nulo o identificadores/hora nulos o en blanco |
+| Hueco liberado | V6: hueco disponible por cancelación | — |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Fecha del hueco | Día anterior a `AHORA` | Se excluye de los huecos disponibles y no se puede asignar | `GestionHuecosAgendaServiceTest#detectaYDestacaCancelados`, `#rechazaAsignacionesInvalidas` |
+| Fecha del hueco | 11/12/2026, posterior a `AHORA` | Puede mostrarse si está libre y cumple el resto de condiciones | `GestionHuecosAgendaServiceTest#detectaYDestacaCancelados` |
+| Hueco cancelado | Cita cancelada en la franja | Se muestra como liberado por cancelación | `GestionHuecosAgendaServiceTest#detectaYDestacaCancelados` |
+| Dos asignaciones simultáneas | Dos solicitudes para el mismo hueco | Solo una asignación tiene éxito | `GestionHuecosAgendaServiceTest#concurrenciaMismoHueco` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Consulta o asignación por usuario no autorizado | `SecurityException` | `GestionHuecosAgendaServiceTest#rechazaNoAdministrativos` |
+| DTO, agenda, hora o entrada obligatorios inválidos/inexistentes | `IllegalArgumentException` con mensaje de validación | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| Hueco pasado, bloqueado u ocupado | `IllegalStateException` | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| Modalidad de la solicitud incompatible con la agenda | `IllegalStateException` | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| Solicitud no pendiente o paciente ya citado en ese horario | `IllegalStateException` | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| Asignación válida | Crea cita, pasa la solicitud a `CITADA`, retira la entrada y elimina el hueco/entrada de los resultados activos | `GestionHuecosAgendaServiceTest#asignaHuecoCorrectamente` |
+| Carrera por asignar el mismo hueco | Una operación gana; la otra se rechaza como conflicto | `GestionHuecosAgendaServiceTest#concurrenciaMismoHueco` |
+| Resultado de fábrica construido con listas nulas | Listas vacías, no nulas | `FabricaGestionHuecosAgendaTest#resultadoHuecosNormalizaNulos` |
+
+### Combinación
+
+| Caso | Clases combinadas | Resultado esperado | Test |
+|---|---|---|---|
+| C1 | V1 + V2 + V3 + V4 + V5 | Se asigna una entrada compatible al hueco libre; se crea la cita y se actualizan solicitud, lista y disponibilidad | `GestionHuecosAgendaServiceTest#asignaHuecoCorrectamente` |
+| C2 | V1 + V2 + V6 | El hueco libre por cancelación se destaca y solo se sugieren entradas compatibles sin conflicto de paciente | `GestionHuecosAgendaServiceTest#detectaYDestacaCancelados` |
+| C3 | NV1 | Se deniega la operación | `GestionHuecosAgendaServiceTest#rechazaNoAdministrativos` |
+| C4 | NV2 | Se rechaza la agenda inexistente | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| C5 | NV3 | Se rechaza la hora nula o que no corresponde a un hueco de la agenda | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| C6 | NV4 | Se rechaza el hueco pasado, bloqueado u ocupado | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| C7 | NV5 | Se rechaza la entrada inexistente | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| C8 | NV6 | Se rechaza la solicitud que no está pendiente | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| C9 | NV7 | Se rechaza la modalidad incompatible | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| C10 | NV8 | Se rechaza el paciente que ya tiene una cita activa en ese horario | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
+| C11 | NV9 | Se rechaza el DTO o los campos obligatorios nulos/en blanco | `GestionHuecosAgendaServiceTest#rechazaAsignacionesInvalidas` |
 
 ---
 
