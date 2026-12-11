@@ -6,7 +6,7 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 
 | Elemento | Dónde está |
 |---|---|
-| Código fuente (proyecto Maven multimódulo) | `pom.xml` padre, `servidor/`, `cliente/cliente-web/`, `cliente/cliente-movil/` |
+| Código fuente (proyecto Maven multimódulo) | `pom.xml` padre, `servidor/`, `cliente/cliente-web/`, `cliente/cliente-movil/` *(el `cliente-movil` se retiró el 11/12/2026, D-52)* |
 | Pruebas | `src/test/java` de cada módulo (JUnit Jupiter) |
 | Decisiones de diseño y de proceso | [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md) |
 | Guía para implementar un CU | [`GUIA_DESARROLLO_CU.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/GUIA_DESARROLLO_CU.md) |
@@ -53,13 +53,15 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 
 `MAJOR.MINOR.PATCH`, con dos niveles (ver el apartado 9 de la [Planificación](Planificación)):
 - **Producto** (pom padre): `-SNAPSHOT` durante el desarrollo; cada release se etiqueta en `main` (R1 `v0.1.0`, R2 `v0.2.0`, R3 `v0.3.0`) y la entrega final es la **`v1.0.0`**.
-- **Módulos** (`servidor`, `cliente-web`, `cliente-movil`): **MINOR** sube al integrar un CU que añade funcionalidad; **PATCH** con correcciones y refactorizaciones sin cambio funcional.
+- **Módulos** (`servidor`, `cliente-web`, `cliente-movil`): **MINOR** sube al integrar un CU que añade funcionalidad; **PATCH** con correcciones y refactorizaciones sin cambio funcional. *(El `cliente-movil` se retiró el 11/12/2026 con la D-52.)*
 
 | Módulo | Versión en `develop` (10/12/2026) |
 |---|---|
 | `servidor` | 1.30.0-SNAPSHOT (tras el CU02, 1.29.0, y el CU31, 1.30.0) |
 | `cliente-web` | 1.30.0-SNAPSHOT |
-| `cliente-movil` | 1.0.0-SNAPSHOT, sin cambios: sigue siendo un esqueleto. Los CU del paciente integrados (CU01, CU02, CU04, CU05, CU07, CU10, CU19) se han hecho en el `cliente-web` (D-17 y D-41); si la parte móvil entra en la `v1.0.0` está pendiente de decidir en reunión |
+| `cliente-movil` | 1.0.0-SNAPSHOT, sin cambios: sigue siendo un esqueleto. Los CU del paciente integrados (CU01, CU02, CU04, CU05, CU07, CU10, CU19) se han hecho en el `cliente-web` (D-17 y D-41); si la parte móvil entra en la `v1.0.0` está pendiente de decidir en reunión **Actualización 11/12/2026:** se decidió no hacerlo (D-52, aprobada por la profesora el 10/12/2026) y el módulo se retiró del repositorio ([PR #241](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/241)). Los CU del paciente se usan desde el móvil con el `cliente-web` adaptable (RNF-03) |
+
+> **A 11/12/2026:** `servidor` 1.34.0-SNAPSHOT y `cliente-web` 1.34.0-SNAPSHOT, tras el CU03 (1.32.0), el CU06 (1.33.0), la D-52 (`cliente-web` 1.33.1) y el CU36 (1.34.0). El reactor ya no tiene el `cliente-movil`.
 
 > **Desviación respecto al plan:** la planificación preveía versiones `0.k.0` (k = nº de CU integrados, MAJOR en 0 hasta la entrega). En la práctica los módulos empezaron en `1.0.0` y suben un MINOR por CU (`1.8.0` el 23/11, tras el CU20, el CU35 y el CU18). **Pendiente del equipo:** mantener la numeración actual y actualizar el plan, o volver a la `0.k.0` en la próxima release.
 

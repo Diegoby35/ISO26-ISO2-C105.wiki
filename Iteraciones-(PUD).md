@@ -45,7 +45,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It16 | CU03 Solicitud de cambio de citas | 17/11 | 09/12 | 17/11 | mié 09/12 | 🔍 PR abierto | — | servidor 1.32.0 (reservada) | R2 en el plan; entra en la siguiente release, como el CU02 | #235 |
 | It17 | CU04 Solicitud de cancelación de citas | 17/11 | 07/12 | 18/11 | mié 02/12 | ✅ 07/12 | +19 días (+5 sobre el Plan v3) | servidor 1.24.0 | R2 (v0.2.0) | #223 |
 | It18 | CU05 Notificaciones y recordatorios | 18/11 | 01/12 | 19/11 | lun 30/11 | ✅ 08/12 | +19 días (+8 sobre el Plan v3) | servidor 1.27.0 | R2 (v0.2.0) | #216 · corrección #226 |
-| It19 | CU06 Notificación de disponibilidad de informes | 19/11 | — | 19/11 | jue 10/12 | ⏳ | — | — | R2 | — |
+| It19 | CU06 Notificación de disponibilidad de informes | 19/11 | 10/12 | 19/11 | jue 10/12 | ✅ 11/12 | +22 días (+1 sobre el Plan v3) | servidor 1.33.0 | R2 en el plan; entra en la siguiente release, como el CU02 | #237 |
 | It20 | CU07 Consulta del historial de pruebas | 19/11 | 07/12 | 20/11 | vie 04/12 | ✅ 07/12 | +17 días (+3 sobre el Plan v3) | servidor 1.23.0 | R2 (v0.2.0) | #222 |
 | It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | 08/12 | 20/11 | mié 09/12 | ✅ 08/12 | +18 días (1 día antes que el Plan v3) | servidor 1.28.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entra en la siguiente release (`develop` ya está en 0.3.0-SNAPSHOT) | #229 |
 | It22 | CU12 Prescripción de pruebas de seguimiento | 20/11 | 27/11 | 23/11 | lun 30/11 | ✅ 28/11 | +5 días | servidor 1.14.0 | R2 | #200 |
@@ -109,6 +109,7 @@ Igual que el registro de la Release 1 del [Acta nº 06](Acta-de-reuniones#acta-d
 | It23 | CU13 | 24/11 | 04/12 | ✅ 01/12 | +7 días sobre el plan original; 3 días antes que el Plan v3 | Arrastre de la Release 1 y orden de trabajo del responsable (primero el CU12, del que depende). Empezó el 30/11 (primer commit), el PR #214 se abrió ese día y se integró el 01/12. *Confirmado por Óscar el 10/12.* |
 | It28 | CU28 | 27/11 | 30/11 | ✅ 30/11 | +3 días sobre el plan original; sin retraso sobre el Plan v3 | Arrastre de la Release 1: empezó el 29/11 (primer commit), el PR #204 se abrió ese día y se integró el 30/11. *Motivo pendiente de confirmar por el responsable.* |
 | It29 | CU29 | 30/11 | 03/12 | ✅ 07/12 | +7 días sobre el plan original; +4 sobre el Plan v3 | Arrastre de la Release 1 y orden de trabajo del responsable (primero el CU28, del que depende). Empezó el 30/11 y el PR #217 se abrió el 02/12, pero no se integró hasta el 07/12: hubo que corregir lo señalado en la revisión y el solapamiento de número de decisión y versión con los PR del CU05 y el CU34, abiertos a la vez. *Motivo pendiente de confirmar por el responsable.* |
+| It19 | CU06 | 19/11 | 10/12 | ✅ 11/12 (PR #237) | +22 días sobre el plan original; +1 sobre el Plan v3 | Orden de trabajo de la responsable: después del CU19 (integrado el 08/12) revisó las PR del CU30 (#236, que integró) y del CU03 (#235), y el 10/12 revisó con el equipo las issues y la planificación. El CU06 empezó el 10/12 (primer commit) y el PR #237 se abrió ese día con la D-49 y la 1.33.0 reservadas. Esa noche se integró antes el CU03 y hubo que traer `develop` y resolver los conflictos (`pom.xml`, `DECISIONS.md`, `AplicacionClienteWeb` y `REPO_MAP.md`); se integró el 11/12 a las 02:34. |
 
 ## Numeración de versiones real
 
@@ -121,3 +122,4 @@ Los módulos empezaron en `1.0.0` en vez de `0.0.0` (ver [Gestión de la Configu
 | Tras CU12 y CU28 | — | 1.15.0 (30/11) | 0.2.0-SNAPSHOT tras rehacer la R1 |
 | Release 2 (It. 33) | 0.33.0 | 1.27.0 (en `main`, 08/12) | `v0.2.0` (08/12, `release/0.2.0`, PR #228) |
 | Tras volver a `develop` y el CU10 | — | 1.28.0-SNAPSHOT (08/12) | 0.3.0-SNAPSHOT (PR #230) |
+| Tras el CU03, el CU06, la D-52 y el CU36 | — | 1.34.0-SNAPSHOT (11/12). El `cliente-web` pasó por la 1.33.1 (PATCH de la D-52, PR #241) y el `cliente-movil` se retiró | 0.3.0-SNAPSHOT |

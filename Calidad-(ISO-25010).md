@@ -12,7 +12,7 @@ Características de calidad que el equipo seleccionó para el sistema y cómo se
 | **Seguridad** | **Confidencialidad**, integridad, no repudio, **responsabilidad** y autenticidad | Datos clínicos protegidos (RGPD y normativa sanitaria) | Acceso mínimo por rol (D-05): cada servicio comprueba el rol **antes** que los datos y lanza `SecurityException`. Registro de solo añadir de cada acceso a datos clínicos, incluidos los denegados (D-22, CU35). Las vistas solo reciben los datos que el actor puede ver y escapan todo texto (evita inyección de HTML) |
 | **Mantenibilidad** | **Modularidad**, reusabilidad, analizabilidad, modificabilidad y **capacidad de ser probado** (testabilidad) | Proyecto de 38 CU desarrollado por 6 personas en paralelo y con asistencia de IA | Módulos Maven separados (servidor y clientes) y paquetes por actor y funcionalidad. Contratos `I*Service` con DTO inmutables (D-03). Modelos compartidos sin duplicar (D-10, D-15). Reglas y excepciones comunes en la guía. Dependencias inyectadas (repositorios, control de acceso y `Clock`) para probar sin infraestructura. **Cobertura mínima del 75 % por módulo con JaCoCo, obligatoria en la CI** (D-08, 27/11) |
 | **Compatibilidad** | Coexistencia e **interoperabilidad** | El sistema debe integrarse con SSO, historia clínica, admisión y RIS/PACS del SESCAM | Las integraciones hospitalarias van detrás de contratos y se simulan (D-04); su implementación está en el CU36 (HL7/FHIR/DICOM). El cliente solo conoce las interfaces del servidor (D-13), así que pasar a REST en la fase 2 no cambia los controladores ni las vistas (D-17) |
-| **Usabilidad** | Reconocibilidad, facilidad de aprendizaje, operabilidad, protección frente a errores y **accesibilidad** | Lo usan pacientes, médicos y administrativos sin formación técnica | Menú de inicio por actor. HTML accesible (`lang="es"`, cada campo con su etiqueta, errores con `role="alert"`). Mensajes de error comprensibles para el usuario, que conservan lo que había escrito. Confirmación tras cada acción |
+| **Usabilidad** | Reconocibilidad, facilidad de aprendizaje, operabilidad, protección frente a errores y **accesibilidad** | Lo usan pacientes, médicos y administrativos sin formación técnica | Menú de inicio por actor. HTML accesible (`lang="es"`, cada campo con su etiqueta, errores con `role="alert"`). Mensajes de error comprensibles para el usuario, que conservan lo que había escrito. Confirmación tras cada acción Cliente web **adaptable** a ordenador, móvil y tableta (RNF-03, D-52): ver [RNF-03](#rnf-03--cliente-web-adaptable-cómo-se-comprueba) |
 
 ## Características no priorizadas por ahora
 
@@ -20,7 +20,7 @@ Características de calidad que el equipo seleccionó para el sistema y cómo se
 |---|---|---|
 | Eficiencia de desempeño | Los datos están en memoria y la comunicación cliente-servidor es simulada (D-13), así que no hay tiempos reales que medir | Pruebas de carga y rendimiento en la Transición (It. N) |
 | Fiabilidad | Sin despliegue ni persistencia real todavía | Transición, al desplegar en preproducción |
-| Portabilidad | Java 21 y Maven ya son multiplataforma; no se exige instalación en entornos distintos | Empaquetado en la Transición |
+| Portabilidad | Java 21 y Maven ya son multiplataforma; no se exige instalación en entornos distintos. *(11/12/2026: la **adaptabilidad** a distintos tamaños de pantalla sí se asegura con el RNF-03, ver abajo)* | Empaquetado en la Transición |
 
 ## Métricas
 
@@ -31,5 +31,38 @@ Características de calidad que el equipo seleccionó para el sistema y cómo se
 | Operaciones de cada servicio con test de acceso denegado | Seguridad | 100 % | Propuesta, pendiente de aprobar en reunión |
 | Operaciones sobre datos clínicos que quedan auditadas | Seguridad (responsabilidad) | 100 % de los servicios clínicos montados con su decorador | Propuesta, pendiente de aprobar en reunión |
 | PR integrados con la CI en verde y una revisión aprobada | Adecuación funcional y mantenibilidad | 100 % | ✅ Vigente: regla del repositorio |
+| Páginas que se salen del ancho de la pantalla, de 360 a 1920 px | Usabilidad y portabilidad (adaptabilidad) | 0 | ✅ 0 de 33 páginas el 11/12/2026 (RNF-03, D-52) |
+| Botones y campos de menos de 44 px de alto y casillas de menos de 24 px, hasta 768 px | Usabilidad (operabilidad y accesibilidad) | 0 | ✅ 0 el 11/12/2026 (RNF-03, D-52) |
 
 > **Pendiente del equipo (D-08):** aprobar las métricas propuestas y la estrategia de pruebas de integración y sistema para la Transición.
+
+## RNF-03 · Cliente web adaptable: cómo se comprueba
+
+*Añadido el 11/12/2026 (D-52). El detalle completo está en [`docs/WIKI_CALIDAD_ISO25010.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/WIKI_CALIDAD_ISO25010.md).*
+
+**Requisito (memoria del ET.01, 3.3.2):** todas las funcionalidades de cada actor se pueden usar desde ordenador, teléfono móvil y tableta con el cliente web adaptable, con anchos de 360 a 1920 px. No hay app móvil nativa ni API REST: el cliente web llama directamente a las interfaces del servidor (D-13, D-17), y esas dos cosas quedan como evolución futura.
+
+**Cómo está hecho:** todas las pantallas generan su cabecera con `PaginaHtml.cabecera`, que lleva la etiqueta `viewport` y unas reglas comunes:
+
+- ninguna caja se sale de la pantalla;
+- una tabla que no cabe se desplaza dentro de su propia caja. Todas las tablas del cliente son de datos, con cabeceras, que es lo que exceptúa el criterio 1.4.10 de WCAG 2.1;
+- hasta 768 px, los botones y campos miden al menos 44 px de alto y las casillas 24 px (criterio 2.5.8 de WCAG 2.2).
+
+El test `PaginaHtmlTest.cabeceraAdaptable` comprueba que la cabecera lleva estas reglas, no su efecto en pantalla. El efecto se comprueba midiendo en el navegador.
+
+**Medición (11/12/2026, `develop` con el CU36):** 33 páginas (el inicio y los 32 enlaces del menú) y 31 páginas de error, a 360, 375, 768, 1024, 1280 y 1920 px.
+
+| Ancho | Dispositivo | Antes del cambio (28 páginas) | Ahora (33 páginas) | Botones y campos de menos de 44 px | Casillas de menos de 24 px |
+|---|---|---|---|---|---|
+| 360 px | Móvil pequeño | 19 se salían | **0** | 0 | 0 |
+| 375 px | Móvil | — | **0** | 0 | 0 |
+| 768 px | Tableta | — | **0** | 0 | 0 |
+| 1024 px | Tableta horizontal | — | **0** | — | — |
+| 1280 px | Escritorio | 1 (`/lista-espera`) | **0** | — | — |
+| 1920 px | Escritorio grande | — | **0** | — | — |
+
+| Móvil (375 px) | Tabla desplazada en el móvil | Tableta (768 px) | Escritorio (1280 px) |
+|---|---|---|---|
+| ![CU01 en el móvil](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/movil-375-cu01-mis-citas.jpg?raw=true) | ![CU04: columna Cancelar](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/movil-375-cu04-tabla-desplazada.jpg?raw=true) | ![CU17 en la tableta](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/tableta-768-cu17-agendas.jpg?raw=true) | ![CU01 en el escritorio](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/escritorio-1280-cu01-mis-citas.jpg?raw=true) |
+
+**Límites:** se ha medido con el modo de dispositivo del navegador (Chromium), no en teléfonos reales, y falta Safari de iOS. No se midieron los resultados de enviar cada formulario. Las pantallas de los CU que faltan (CU22, CU08…) hay que medirlas antes de la `v1.0.0`.

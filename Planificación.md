@@ -5,6 +5,8 @@ Planificación del Sistema Integral de Gestión de Radiodiagnóstico e Imagen M�
 > **Resumen:** 38 CU (1 RF = 1 CU = 1 iteración) · 6 personas · 30 €/h · Inicio el 06/10/2026 · Línea base de la arquitectura el 09/11 · Releases el 16/11 (v0.1.0), el 03/12 (v0.2.0) y el 07/12 (v0.3.0) · Entrega el **15/12/2026 (v1.0.0)** · Presupuesto **39.040 €** (43.360 € con contingencia) · ≈ 13,5 M tokens
 >
 > **Plan v3 (30/11/2026):** las iteraciones pendientes se han replanificado (D-31). Las fechas de esta página son las del **plan original y no se modifican**; las nuevas están en el [apartado 10. Plan v3](#10-plan-v3-replanificación-del-30112026).
+>
+> **Cambio de alcance (10/12/2026, D-52):** no se hace cliente móvil. Los CU del paciente se usan desde el móvil y la tableta con el cliente web adaptable (RNF-03) y el módulo `cliente-movil` se retiró del repositorio el 11/12/2026. Lo que dice esta página sobre el `cliente-movil` es el plan original y **se mantiene sin cambios**; el cambio está en el [apartado 11](#11-cambio-de-alcance-cliente-móvil-10122026-d-52).
 
 ---
 
@@ -324,6 +326,8 @@ Los módulos empezaron en `1.0.0` en lugar de `0.0.0`, así que la numeración r
 - El seguimiento real de cada iteración (versión con la que se integró cada CU, fechas y desviaciones) está en [Iteraciones (PUD)](Iteraciones-(PUD)).
 
 > **Pendiente de confirmar en reunión:** las versiones de los hitos futuros de esta tabla y el paso a `2.0.0` en la entrega.
+>
+> **Nota (11/12/2026, D-52):** la columna `cliente-movil` de las dos tablas ya no se aplica, porque el módulo se retiró. Las tablas se dejan como estaban; ver el [apartado 11](#11-cambio-de-alcance-cliente-móvil-10122026-d-52).
 
 ---
 
@@ -358,3 +362,30 @@ Los módulos empezaron en `1.0.0` en lugar de `0.0.0`, así que la numeración r
 A 30/11/2026 ya están integrados en `develop` el CU12 (28/11), el CU28 y el CU26 (30/11).
 
 **Cómo se sigue:** al integrar cada CU se apunta su fin real, su versión y su release en [Iteraciones (PUD)](Iteraciones-(PUD)). Si una fecha del Plan v3 deja de ser viable, se decide en reunión, se registra en `DECISIONS.md` y se publica una nueva versión del plan, sin borrar las anteriores.
+
+---
+
+## 11. Cambio de alcance: cliente móvil (10/12/2026, D-52)
+
+> Este apartado se añade el 11/12/2026 **sin cambiar nada de lo anterior**, como pidió la profesora. Decisión: **D-52** de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md), aprobada por la profesora el 10/12/2026 y recogida en el acta nº 07.
+
+**Qué decía el plan.** La arquitectura tenía un servidor y dos clientes, `cliente-web` y `cliente-movil` (apartado 1). La Elaboración preparaba los dos módulos (apartado 5). Los CU del paciente (CU01–CU10) se hacían también en el móvil, y el `cliente-movil` tenía sus versiones por hito: 1.8.0 en la R2, 1.10.0 en la R3 y 2.0.0 en la entrega (apartado 9).
+
+**Qué se ha decidido.**
+
+- No se desarrolla un cliente móvil nativo. Los CU del paciente se usan desde el móvil y la tableta con el **cliente web adaptable**, que es lo que promete el Trabajo de Teoría 1 (ET.01, RNF-03).
+- El módulo `cliente-movil`, que solo tenía la estructura inicial y un test de arranque, se retira del repositorio en un PR propio para que quede en el historial.
+- La arquitectura sigue admitiendo otros clientes: un cliente nuevo sería otro submódulo de `cliente` que use los mismos contratos `I*Service`. No hay API REST ni app nativa; quedan como evolución futura.
+
+**Cómo se ha hecho.**
+
+| Fecha | Cambio | PR |
+|---|---|---|
+| 11/12/2026 | Se retira `cliente-movil` y el cliente web pasa a ser adaptable (etiqueta `viewport`, tablas que se desplazan dentro de su caja, botones y campos de 44 px y casillas de 24 px en el móvil). `cliente-web` 1.33.1 (PATCH) | [#241](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/241) |
+| 11/12/2026 | Corrección de textos de la D-52 y nueva medición con el CU36 integrado. `cliente-web` 1.34.1 (PATCH) | [#242](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/242) |
+
+**Efecto en el plan.**
+
+- No cambia el número de CU ni sus fechas: los CU del paciente ya se estaban haciendo en el cliente web (D-17 y D-41).
+- Las versiones del `cliente-movil` del apartado 9 dejan de usarse; el `servidor` y el `cliente-web` siguen su numeración.
+- La comprobación del RNF-03 (anchos de 360 a 1920 px) está en [Calidad (ISO 25010)](Calidad-(ISO-25010)).
