@@ -24,7 +24,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU03 | Diego | ✅ [Ver tablas](#cu03--solicitud-de-cambio-de-citas-programadas) (PR #235) |
 | CU04 | Pablo S. | ✅ [Ver tablas](#cu04--solicitud-de-cancelación-de-citas-programadas) |
 | CU05 | Ángel | ✅ [Ver tablas](#cu05--recepción-de-notificaciones-y-recordatorios-de-citas) |
-| CU06 | Carla | Pendiente |
+| CU06 | Carla | ✅ [Ver tablas](#cu06--notificación-de-disponibilidad-de-informes) |
 | CU07 | Pablo S. | ✅ [Ver tablas](#cu07--consulta-del-historial-de-pruebas-realizadas) |
 | CU08 | Carla | Pendiente |
 | CU09 | Ángel | Pendiente |
@@ -35,11 +35,11 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU14 | Óscar | ✅ [Ver tablas](#cu14--gestión-de-solicitudes-de-pruebas) |
 | CU15 | Ángel | ✅ [Ver tablas](#cu15--consulta-del-estado-de-las-solicitudes-de-pruebas) |
 | CU16 | Pablo S. | ✅ [Ver tablas](#cu16--gestión-de-agendas-de-realización-disponibles) |
-| CU17 | Carla | Pendiente |
-| CU18 | Carla | Pendiente |
-| CU19 | Carla | Pendiente |
-| CU20 | Carla | Pendiente |
-| CU21 | Carla | Pendiente |
+| CU17 | Carla | ✅ [Ver tablas](#cu17--consulta-de-agendas-de-realización-disponibles) |
+| CU18 | Carla | ✅ [Ver tablas](#cu18--creación-de-informes-de-las-pruebas) |
+| CU19 | Carla | ✅ [Ver tablas](#cu19--consulta-de-informes-e-imágenes) |
+| CU20 | Carla | ✅ [Ver tablas](#cu20--registro-de-realización-de-la-prueba) |
+| CU21 | Carla | ✅ [Ver tablas](#cu21--registro-de-incidencias-de-la-prueba) |
 | CU22 | Óscar | ✅ [Ver tablas](#cu22--estadísticas-de-solicitudes-del-médico) |
 | CU23 | Diego | ✅ [Ver tablas](#cu23--dar-de-alta-y-modificar-datos-de-los-pacientes) |
 | CU24 | Diego | ✅ [Ver tablas](#cu24--baja-de-un-paciente) |
@@ -341,6 +341,67 @@ Reloj fijo en el test: `AHORA` = 07/12/2026 10:00.
 | C10 | — | — | — | — | **NV9** | `SecurityException` en el buzón y en las instrucciones | `Buzon#buzonAjeno`, `Instrucciones#enNombreDeOtro` |
 | C11 | — | — | — | — | V9 + **NV10/NV11/NV12** | `IllegalArgumentException` (mismo mensaje) | `Buzon#marcarNoEncontrada` |
 | C12 | **NV13/NV14** | — | — | — | V9 | `IllegalArgumentException` (mismo mensaje) | `Instrucciones#mismoErrorAjenaOInexistente` |
+
+---
+
+## CU06 · Notificación de disponibilidad de informes
+
+`paciente/informes/AvisosInformesServiceTest` · operaciones `procesarInformesDisponibles(canal)`, `consultarAvisos(idPaciente)` y `marcarComoLeido(idPaciente, idAviso)`
+
+Reloj fijo en el test: 10/12/2026 9:30. Un informe está **disponible** cuando su versión vigente está firmada (CU18, D-23); el envío se simula con un doble de prueba que se puede hacer fallar.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| Estado del informe | V1: firmado y sin avisar · V2: corrección firmada (versión nueva) | NV1: solo borrador · NV2: ya avisado |
+| `canal` | V3: `APP_MOVIL` · V4: `CORREO_ELECTRONICO` con correo · V5: `SMS` con teléfono | NV3: `null` · NV4: correo o SMS sin ese dato de contacto |
+| Paciente del informe | V6: con ficha | NV5: sin ficha |
+| `idPaciente` (consultar y marcar) | V7: paciente identificado (`PAC-1`) | NV6: `null`, vacío o en blanco · NV7: inexistente (`PAC-NO`) · NV8: no es paciente (`MED-1`) |
+| `idAviso` (marcar) | V8: aviso suyo | NV9: `null`, vacío o en blanco · NV10: inexistente · NV11: de otro paciente |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Versiones firmadas sin avisar | Varias a la vez | Solo se avisa de la vigente | `#soloVigente` |
+| Contacto del paciente | Sin correo / con correo; sin teléfono / con teléfono | Se avisa solo cuando existe el dato del canal | `#contactoPorCanal` |
+| Avisos del paciente | Ninguno | Lista vacía, no error | `#soloLosSuyos` |
+| Marcar como leído | Dos veces el mismo aviso | No falla y sigue `LEIDA` | `#idempotente` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Segunda pasada sobre un informe ya avisado | No se repite el aviso | `#sinDuplicados` |
+| Borrador de una corrección sobre un informe firmado | No tapa la versión firmada | `#borradorDeCorreccion` |
+| El envío falla | No se guarda el aviso y se reintenta en la siguiente pasada | `#envioRechazado` |
+| Prueba de un tipo que no está en el catálogo | Se muestra un nombre genérico | `#pruebaSinTipo` |
+| Consultar los avisos | No los marca como leídos | `#consultarSoloLee` |
+| Aviso inexistente frente a aviso de otro paciente | El mismo `SecurityException`, sin revelar si existe | `#errores` |
+
+### Combinación
+
+| Caso | Informe | Canal / contacto | Paciente | Resultado esperado | Test |
+|---|---|---|---|---|---|
+| C1 | V1 | V3 | V6 | Aviso enviado por el canal indicado y guardado | `#informeFirmado` |
+| C2 | V2 | V3 | V6 | Aviso nuevo de informe actualizado | `#correccion` |
+| C3 | V1 (varios) | V3 | V6 | Avisos en el orden en que se firmaron | `#ordenDeFirma` |
+| C4 | V1 | V4/V5 | V6 | Aviso enviado | `#contactoPorCanal` |
+| C5 | **NV1** | V3 | V6 | Ningún aviso | `#borradorNoAvisa` |
+| C6 | **NV2** | V3 | V6 | Ningún aviso nuevo | `#sinDuplicados` |
+| C7 | V1 | **NV3** | V6 | `IllegalArgumentException` | `#canalObligatorio` |
+| C8 | V1 | **NV4** | V6 | No se avisa | `#contactoPorCanal` |
+| C9 | V1 | V3 | **NV5** | No se avisa y cuenta como no avisado | `#pacienteSinFicha` |
+
+| Caso | `idPaciente` | `idAviso` | Resultado esperado | Test |
+|---|---|---|---|---|
+| C10 | V7 | — | Sus avisos, el más reciente primero, con la cita para abrir la prueba en el CU07 | `#consultar` |
+| C11 | V7 | V8 | Aviso `LEIDA` | `#marcarLeido` |
+| C12 | **NV6/NV7/NV8** | — | `SecurityException` | `#sinPermiso` |
+| C13 | **NV6/NV7** | V8 | `SecurityException` | `#errores` |
+| C14 | V7 | **NV9** | `IllegalArgumentException` | `#errores` |
+| C15 | V7 | **NV10/NV11** | `SecurityException` | `#errores` |
 
 ---
 
@@ -759,6 +820,317 @@ En el test: reloj fijo el 16/11/2026, y la agenda `AG-1` va de 9:00 a 10:00 en h
 | C11 | V1 | V3 | V4, V5 | V6 | **NV12/NV13** | V9 | `IllegalStateException` | `DisponibilidadYPlanificacion#transicionesInvalidasDelHueco` |
 | C12 | V1 | V3 | V4, V5 | V6 | **NV14** | V9 | `IllegalStateException` | `DisponibilidadYPlanificacion#noSeBloqueaHuecoOcupado` |
 | C13 | V1 | V3 | V4, V5 | V6 | V7 | **NV15** | `IllegalArgumentException` | `DisponibilidadYPlanificacion#datosIncorrectos` |
+
+---
+
+## CU17 · Consulta de agendas de realización disponibles
+
+`medico/agendas/ConsultaAgendasServiceTest` · operación `consultarAgendas(idMedico, DatosConsultaAgendas(desde, hasta, modalidad, codigoTipoPrueba, idSalaOEquipo))`
+
+Reloj fijo en el test: 16/11/2026 10:00. Agendas: `AG-HOY` (hoy de 9:30 a 10:30), `AG-RX` y `AG-RX-TARDE` (mañana), `AG-TAC` (pasado mañana), `AG-AYER` y `AG-REALIZADA`; en `AG-RX` el hueco de las 9:15 está bloqueado y el de las 9:30 tiene una cita.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico autorizado (`MED-1`, `MED-2`) | NV1: `null`, vacío o en blanco · NV2: usuario que no es médico (`ADM-1`) |
+| `datos` | V2: objeto con datos (también sin filtros) | NV3: `null` |
+| `desde` / `hasta` | V3: sin indicar · V4: `desde` hoy o posterior y `hasta` igual o posterior | NV4: `desde` anterior a hoy · NV5: `hasta` anterior a `desde` |
+| `modalidad` | V5: sin indicar · V6: modalidad con agendas | — (una modalidad sin agendas da un resultado vacío) |
+| `codigoTipoPrueba` | V7: del catálogo · V8: vacío o en blanco (no filtra) | NV6: fuera del catálogo |
+| `idSalaOEquipo` | V9: sala existente, con o sin espacios alrededor | — (una sala que no existe da un resultado vacío) |
+| Agenda | V10: no realizada, de hoy en adelante | NV7: de ayer · NV8: `REALIZADA` · NV9: de hoy y ya terminada |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Fecha de la agenda | Hoy / ayer | Aparece / no aparece | `#agendaDeHoyAparece`, `#agendaDeAyerNoAparece` |
+| Huecos de hoy (ahora = 10:00) | 9:30 y 9:45 (ya empezados) / 10:00 y 10:15 | No se muestran / se muestran | `#huecosVigentesDeHoy` |
+| `desde` | Ayer | `IllegalArgumentException` | `#desdeAyer` |
+| `desde` y `hasta` | El mismo día | Solo las agendas de ese día | `#unSoloDia` |
+| `hasta` | Anterior a `desde` | `IllegalArgumentException` | `#hastaAnteriorADesde` |
+| Rango de fechas | Mañana a pasado mañana | Solo las agendas de esos días | `#rangoDeFechas` |
+| Huecos libres | Agenda con 0 libres | Se muestra igualmente, con 0 libres | `#agendaCompletaSeMuestra` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Sin ninguna agenda | Resultado vacío, no error | `#sinAgendasResultadoVacio` |
+| Tipo de prueba `null`, vacío o en blanco | No filtra | `#tipoDePruebaVacioNoFiltra` |
+| Tipo de prueba y modalidad incompatibles | Los filtros se combinan y no hay resultados | `#filtrosIncompatibles` |
+| Usuario sin permisos **y** datos `null` | `SecurityException`: los permisos van antes que los datos | `#permisosAntesQueDatos` |
+| Consultar | No guarda nada en agendas ni en citas y los bloqueos siguen igual | `#noGuardaNada` |
+| Consultar dos veces seguidas | El mismo resultado | `#consultaRepetible` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasNulas` |
+
+### Combinación
+
+| Caso | `idMedico` | Fechas | Modalidad / tipo | Sala | Resultado esperado | Test |
+|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V5 | — | Agendas no realizadas de hoy en adelante, ordenadas por fecha y hora, con sala, modalidad, médico, fecha y estado de cada hueco | `#sinFiltrosOrdenadas`, `#informacionDeLaAgenda`, `#estadoDeLosHuecos` |
+| C2 | V1 | V3 | V6 | — | Solo las agendas de esa modalidad | `#filtroPorModalidad`, `#modalidadSinAgendas` |
+| C3 | V1 | V3 | V7 | — | El tipo se traduce a su modalidad | `#filtroPorTipoDePrueba` |
+| C4 | V1 | V3 | V5 | V9 | Solo las agendas de esa sala | `#filtroPorSala`, `#salaInexistente` |
+| C5 | V1 (`MED-2`) | V3 | V5 | — | Ve todas las agendas, pero solo son gestionables las suyas | `#otroMedicoVeTodas` |
+| C6 | **NV1/NV2** | V3 | V5 | — | `SecurityException` | `#sinPermisos` |
+| C7 | V1 | `datos = null` (**NV3**) | | | `IllegalArgumentException` | `#datosNulos` |
+| C8 | V1 | **NV4** | V5 | — | `IllegalArgumentException` | `#desdeAyer` |
+| C9 | V1 | **NV5** | V5 | — | `IllegalArgumentException` | `#hastaAnteriorADesde` |
+| C10 | V1 | V3 | **NV6** | — | `IllegalArgumentException` | `#tipoDePruebaInexistente` |
+| C11 | V1 | V3 | V5 | — | Las agendas **NV7**, **NV8** y **NV9** no aparecen | `#agendaDeAyerNoAparece`, `#agendaRealizadaNoAparece`, `#agendaDeHoyTerminada` |
+
+---
+
+## CU18 · Creación de informes de las pruebas
+
+`medico/informes/CreacionInformesServiceTest` · operaciones `consultarPrueba(idMedico, idCita)`, `guardarBorrador(idMedico, DatosInforme(idCita, hallazgos, conclusion, recomendaciones))`, `firmarInforme(idMedico, idCita)` y `crearNuevaVersion(idMedico, idCita)`
+
+Reloj fijo en el test: 20/11/2026 10:00. La prueba `CITA-RX` está realizada (CU20) y es de `PAC-1`, a cargo de `MED-1`.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico a cargo del paciente (`MED-1`) | NV1: `null`, vacío o en blanco · NV2: no es médico (`ADMVO-1`, `PAC-1`) · NV3: médico sin el paciente a su cargo (`MED-2`) |
+| `datos` | V2: objeto con datos | NV4: `null` |
+| `idCita` | V3: prueba realizada con registro de realización y solicitud `REALIZADA` o `INFORMADA` | NV5: `null` o en blanco · NV6: inexistente · NV7: cita de consulta · NV8: prueba `PROGRAMADA` o `CANCELADA` · NV9: sin registro de realización, sin solicitud o de un tipo fuera del catálogo · NV10: cita, realización y solicitud que no cuadran |
+| `hallazgos`, `conclusion`, `recomendaciones` | V4: texto de 1 a 4.000 caracteres · V5: en blanco en un borrador (se guarda `null`) | NV11: más de 4.000 caracteres · NV12: en blanco al firmar |
+| Estado del informe | V6: sin informe (crear) · V7: borrador del autor (actualizar o firmar) · V8: firmado (nueva versión) | NV13: firmado (modificar o firmar) · NV14: sin borrador (firmar) · NV15: borrador o sin informe (nueva versión) · NV16: borrador de otro médico |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Cada apartado | 4.000 caracteres / 4.001 | Se acepta / `IllegalArgumentException` | `#longitudMaxima` |
+| Apartados de un borrador | En blanco | Se guarda con el apartado a `null` | `#borradorIncompleto` |
+| Versión | Primer borrador | Versión 1, sin espacios de sobra | `#primerBorrador` |
+| Versión | Firmar la versión 2 | Las dos quedan firmadas y la solicitud sigue `INFORMADA` | `#firmarSegundaVersion` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos `null` | `SecurityException`: los permisos van antes que los datos | `#permisosAntesQueDatos` |
+| Prueba de un paciente ajeno frente a prueba inexistente | El mismo mensaje de error (no se revela si existe) | `#pacienteNoACargo` |
+| Guardar otra vez | Actualiza el mismo borrador, sin otra versión | `#actualizarBorrador` |
+| Nueva versión en borrador | Sigue vigente la última firmada; sin firmar no hay vigente | `#informeVigente` |
+| Otro médico a cargo del paciente | Ve la prueba y quién redacta, pero no el contenido del borrador | `#otroMedicoNoVeElBorrador` |
+| Varios primeros borradores a la vez (también con dos instancias del servicio) | Una sola versión 1 | `#borradoresALaVez` |
+| Dos firmas o dos nuevas versiones a la vez | Solo una sale bien y no hay dos borradores | `#firmasYVersionesALaVez` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idMedico` | `idCita` | Apartados | Estado del informe | Operación | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | — | V6 | Consultar | Muestra la realización y se puede escribir | `#sinInforme` |
+| C2 | V1 | V3 | V4 | V6 | Guardar | Borrador versión 1; la solicitud no cambia | `#primerBorrador` |
+| C3 | V1 | V3 | V4 | V7 | Firmar | Firmado con su fecha; la solicitud pasa a `INFORMADA` | `#firmar` |
+| C4 | V1 | V3 | — | V8 | Nueva versión | Borrador con el mismo contenido que apunta al firmado, que no cambia | `#nuevaVersion` |
+| C5 | otro médico a cargo | V3 | — | V8 | Nueva versión | La crea y ese borrador es suyo | `#nuevaVersionDeOtroMedico` |
+| C6 | **NV1/NV2** | V3 | V4 | V6 | Todas | `SecurityException`; no se guarda nada | `#usuarioNoAutorizado` |
+| C7 | **NV3** | V3 | V4 | V6 | Guardar | `SecurityException` | `#pacienteNoACargo` |
+| C8 | V1 | `datos = null` (**NV4**) | | | Guardar | `IllegalArgumentException` | `#datosDeLaCita` |
+| C9 | V1 | **NV5/NV7** | V4 | — | Guardar y consultar | `IllegalArgumentException` | `#datosDeLaCita` |
+| C10 | V1 | **NV6** | — | — | Consultar | `SecurityException` (mismo mensaje que C7) | `#pacienteNoACargo` |
+| C11 | V1 | **NV8** | V4 | — | Guardar y consultar | `IllegalStateException` | `#pruebaNoRealizada` |
+| C12 | V1 | **NV9** | — | — | Consultar | `IllegalStateException` | `#pruebaRealizadaIncompleta` |
+| C13 | V1 | **NV10** | V4 | — | Guardar y consultar | `IllegalStateException` | `#estadosIncoherentes` |
+| C14 | V1 | V3 | **NV11** | V6 | Guardar | `IllegalArgumentException` | `#longitudMaxima` |
+| C15 | V1 | V3 | **NV12** | V7 | Firmar | `IllegalArgumentException`; sigue en borrador | `#firmarIncompleto` |
+| C16 | V1 | V3 | V4 | **NV13** | Guardar y firmar | `IllegalStateException`; no cambia | `#firmadoCerrado` |
+| C17 | V1 | V3 | — | **NV14** | Firmar | `IllegalStateException` | `#firmarSinBorrador` |
+| C18 | V1 | V3 | — | **NV15** | Nueva versión | `IllegalStateException` | `#nuevaVersionNoPermitida` |
+| C19 | otro médico a cargo | V3 | V4 | **NV16** | Guardar, firmar y nueva versión | Se rechaza (`SecurityException` o `IllegalStateException`) y nada cambia | `#otroMedicoNoLoToca` |
+
+---
+
+## CU19 · Consulta de informes e imágenes
+
+`medico/consultainformes/ConsultaInformesServiceTest` · operaciones `buscarInformes(idMedico, FiltroInformes(idPaciente, desde, hasta, codigoTipoPrueba))`, `consultarInforme(idMedico, idCita)`, `consultarImagenes(idMedico, idCita)` y `tiposDePrueba()`
+
+Reloj fijo en el test: 07/12/2026. El RIS/PACS es un simulador (D-42) al que se le pueden añadir estudios o hacer que no responda.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico autorizado (`MED-1`, `MED-2`) | NV1: vacío o en blanco · NV2: médico inexistente (`MED-9`) · NV3: con otras mayúsculas (`med-1`) |
+| `idPaciente` (filtro) | V2: sin indicar · V3: paciente a su cargo, con o sin espacios alrededor | NV4: paciente de otro médico (`PAC-2`) · NV5: inexistente (`PAC-9`) |
+| `desde` / `hasta` | V4: sin indicar, solo uno o los dos con `desde` ≤ `hasta` | NV6: `desde` posterior a `hasta` |
+| `codigoTipoPrueba` | V5: sin indicar · V6: del catálogo | NV7: fuera del catálogo |
+| `idCita` (abrir informe o imágenes) | V7: prueba de un paciente a su cargo con informe firmado | NV8: vacía o en blanco · NV9: prueba ajena (`C2`) · NV10: inexistente · NV11: sin informe o solo con un borrador |
+| Estudio del PACS | V8: estudio de esa prueba | NV12: no hay estudio · NV13: el PACS no responde · NV14: estudio de otro paciente · NV15: estudio de otra prueba del mismo paciente |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `desde` = `hasta` = 03/12 | Los dos extremos incluidos | Solo la prueba del 03/12 | `#porFechas` |
+| `desde` 02/12, `hasta` 04/12 | Intervalo que solo contiene el 03 | Solo la prueba del 03/12 | `#porFechas` |
+| Solo `hasta` = 01/12 | El mismo día de la prueba | La prueba del 01/12 | `#porFechas` |
+| `desde` = `hasta` = 05/12 | Prueba a las 23:59 | Cuenta en su día | `#porFechas` |
+| Solo `desde` = 06/12 | El día siguiente a la última prueba | Lista vacía | `#porFechas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Paciente ajeno frente a paciente inexistente en el filtro | El mismo error, sin decir cuál de los dos es | `#filtroPacienteAjeno` |
+| Prueba ajena frente a prueba inexistente al abrir | El mismo error | `#pruebaAjena` |
+| Nueva versión en borrador | Se sigue mostrando la firmada | `#nuevaVersionEnBorrador` |
+| Nueva versión ya firmada | Se muestra esa y una sola fila por prueba | `#nuevaVersionFirmada` |
+| Paciente dado de baja (CU24) | Sus informes se siguen viendo, marcados | `#deBaja`, `#activo` |
+| El PACS no responde | Se avisa sin error y vuelve a funcionar cuando responde | `#pacsCaido` |
+| Estudio del PACS de otro paciente o de otra prueba | No se muestra | `#estudioDeOtroPaciente`, `#estudioDeOtraPrueba` |
+| Informe cuya cita ya no existe | No rompe el listado | `#datosIncoherentes` |
+
+### Combinación
+
+| Caso | `idMedico` | Filtro | `idCita` | PACS | Resultado esperado | Test |
+|---|---|---|---|---|---|---|
+| C1 | V1 | V2, V4, V5 | — | — | Solo los informes de sus pacientes, del más reciente al más antiguo, con los datos de la prueba, del catálogo y de la firma | `#soloSusPacientes`, `#orden`, `#datosDelResumen` |
+| C2 | V1 | V3 | — | — | Solo los informes de ese paciente | `#porPaciente`, `#pacienteCompartido` |
+| C3 | V1 | V6 | — | — | Solo los de ese tipo; el filtro ofrece los tipos del catálogo | `#porTipo`, `#tiposDePrueba` |
+| C4 | V1 | V3 + V4 + V6 | — | — | Los filtros se combinan | `#combinados` |
+| C5 | V1 | — | V7 | V8 | Informe vigente y estudio con sus series | `#conEstudio` |
+| C6 | **NV1/NV2/NV3** | V2 | V7 | — | `SecurityException` al buscar, abrir y ver imágenes | `#medicoNoAutorizado` |
+| C7 | V1 | **NV4/NV5** | — | — | `SecurityException` | `#filtroPacienteAjeno` |
+| C8 | V1 | **NV6** | — | — | `IllegalArgumentException` | `#fechasAlReves` |
+| C9 | V1 | **NV7** | — | — | `IllegalArgumentException` | `#tipoInexistente` |
+| C10 | V1 | — | **NV8** | — | `IllegalArgumentException` | `#sinCita` |
+| C11 | V1 | — | **NV9/NV10** | — | `SecurityException` | `#pruebaAjena` |
+| C12 | V1 | — | **NV11** | — | No aparece y no se puede abrir ni ver sus imágenes | `#soloBorrador`, `#sinInforme` |
+| C13 | V1 | — | V7 | **NV12** | Se avisa de que no hay estudio, sin error | `#sinEstudio` |
+| C14 | V1 | — | V7 | **NV13** | Se avisa de que el PACS no responde, sin error | `#pacsCaido` |
+| C15 | V1 | — | V7 | **NV14/NV15** | El estudio no se muestra | `#estudioDeOtroPaciente`, `#estudioDeOtraPrueba` |
+
+---
+
+## CU20 · Registro de realización de la prueba
+
+`medico/realizacion/RegistroRealizacionServiceTest` · operaciones `consultarCita(idMedico, idCita)` y `registrarRealizacion(idMedico, DatosRealizacion(idCita, fechaHora, observaciones, preparacionConfirmada, consentimientoConfirmado))`
+
+Reloj fijo en el test: 20/11/2026 10:00. El TAC exige preparación y consentimiento; la radiografía (Rx), ninguno.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico autorizado (`MED-1`, también con espacios alrededor) | NV1: `null` o en blanco · NV2: no es médico (`ADMVO-1`) |
+| `datos` | V2: objeto con datos | NV3: `null` |
+| `idCita` | V3: cita de prueba diagnóstica `PROGRAMADA` o `REPROGRAMADA` | NV4: `null`, en blanco o inexistente · NV5: cita de consulta · NV6: `CANCELADA` |
+| Solicitud de la cita | V4: `PENDIENTE` o `CITADA`, del mismo paciente y de un tipo del catálogo | NV7: sin solicitud, inexistente o de un tipo fuera del catálogo · NV8: `REALIZADA`, `INFORMADA` o `CANCELADA` · NV9: de otro paciente |
+| `fechaHora` | V5: desde el día de la cita hasta ahora | NV10: `null` · NV11: posterior a ahora · NV12: anterior al día de la cita |
+| `observaciones` | V6: en blanco (se guarda `null`) · V7: de 1 a 1.000 caracteres | NV13: más de 1.000 caracteres |
+| Preparación y consentimiento | V8: confirmados cuando el tipo los exige · V9: el tipo no exige ninguno | NV14: falta alguno de los que exige el tipo |
+| Registro previo | V10: la cita no tiene ninguno | NV15: ya registrada |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `fechaHora` | Ahora mismo / un minuto después | Se registra / `IllegalArgumentException` | `#fechaFutura` |
+| `fechaHora` | El día de la cita antes de su hora / el día anterior | Se registra / `IllegalArgumentException` | `#diaDeLaCita` |
+| `observaciones` | 1.000 caracteres / 1.001 | Se guarda / `IllegalArgumentException` y la cita sigue `PROGRAMADA` | `#longitudObservaciones` |
+| `observaciones` | En blanco / con espacios alrededor | `null` / sin los espacios | `#observacionesNormalizadas` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos `null` | `SecurityException`: los permisos van antes que los datos | `#permisosAntesQueDatos` |
+| Registrar dos veces la misma cita | El segundo se rechaza y no cambia el primero | `#segundoRegistro` |
+| Varias peticiones a la vez sobre la misma cita (también con dos instancias del servicio) | Solo una registra | `#registrosALaVez` |
+| Cita cuya solicitud es de otro paciente | No se abre ni se registra; nada cambia | `#solicitudDeOtroPaciente` |
+| Cita reprogramada con la solicitud aún `PENDIENTE` | Se puede realizar | `#reprogramadaYPendiente` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idMedico` | `idCita` / solicitud | `fechaHora` | Observaciones | Requisitos | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 + V4 | V5 | V7 | V8 | Cita y solicitud `REALIZADA`; se guarda el registro completo y deja de ser registrable | `#registroCompleto`, `#confirmado` |
+| C2 | V1 | V3 + V4 | — | — | — | La consulta devuelve el tipo, los requisitos y que es registrable | `#citaPendiente`, `#resultadoSinPreparacion` |
+| C3 | **NV1/NV2** | V3 + V4 | V5 | V7 | V9 | `SecurityException`; la cita sigue `PROGRAMADA` | `#usuarioNoAutorizado` |
+| C4 | V1 | `datos = null` (**NV3**) | | | | `IllegalArgumentException` | `#datosObligatorios` |
+| C5 | V1 | **NV4** | V5 | V7 | V9 | `IllegalArgumentException` | `#citaNoExiste` |
+| C6 | V1 | **NV5** | V5 | V7 | V9 | `IllegalArgumentException` | `#citaDeConsulta` |
+| C7 | V1 | **NV6** | V5 | V7 | V9 | `IllegalStateException`; se consulta pero no es registrable | `#cancelada`, `#citaCancelada` |
+| C8 | V1 | **NV7** | V5 | V7 | V9 | `IllegalStateException` | `#citaSinSolicitudValida` |
+| C9 | V1 | **NV8** | V5 | V7 | V9 | `IllegalStateException`; nada cambia | `#estadoDeLaSolicitud`, `#cancelada` |
+| C10 | V1 | **NV9** | V5 | V7 | V9 | `IllegalStateException` | `#solicitudDeOtroPaciente` |
+| C11 | V1 | V3 + V4 | **NV10** | V7 | V9 | `IllegalArgumentException` | `#datosObligatorios` |
+| C12 | V1 | V3 + V4 | **NV11/NV12** | V7 | V9 | `IllegalArgumentException` | `#fechaFutura`, `#diaDeLaCita` |
+| C13 | V1 | V3 + V4 | V5 | **NV13** | V9 | `IllegalArgumentException` | `#longitudObservaciones` |
+| C14 | V1 | V3 + V4 | V5 | V7 | **NV14** | `IllegalArgumentException`; nada cambia | `#faltaConfirmacion` |
+| C15 | V1 | V3 + V4 + **NV15** | V5 | V7 | V9 | `IllegalStateException` | `#segundoRegistro`, `#citaRealizada` |
+
+---
+
+## CU21 · Registro de incidencias de la prueba
+
+`medico/incidencias/RegistroIncidenciasServiceTest` · operaciones `consultarPrueba(idMedico, idCita)` y `registrarIncidencia(idMedico, DatosIncidencia(idCita, tipo, gravedad, descripcion, claveEnvio))`
+
+Reloj fijo en el test: 30/11/2026 10:00. La `claveEnvio` la da cada consulta y evita que el mismo formulario se registre dos veces (doble clic).
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idMedico` | V1: médico autorizado, aunque no pidiera la prueba | NV1: `null`, vacío o en blanco · NV2: no es médico (`ADMVO-1`) · NV3: médico inexistente |
+| `datos` | V2: objeto con datos | NV4: `null` |
+| `tipo` | V3: `TECNICA`, `CLINICA` o `PACIENTE` | NV5: `null` |
+| `gravedad` | V4: `LEVE`, `MODERADA`, `GRAVE` o `CRITICA` | NV6: `null` |
+| `descripcion` | V5: de 1 a 1.000 caracteres sin contar los espacios de los extremos | NV7: vacía o solo con espacios · NV8: más de 1.000 caracteres |
+| `claveEnvio` | V6: la de la última consulta, sin usar | NV9: `null`, vacía o en blanco · NV10: ya usada |
+| `idCita` | V7: cita de prueba diagnóstica con solicitud del mismo paciente y de un tipo del catálogo | NV11: `null`, vacía o en blanco · NV12: inexistente · NV13: cita de consulta · NV14: sin solicitud · NV15: solicitud de otro paciente · NV16: tipo fuera del catálogo |
+| Estado de la cita | V8: `REALIZADA` con su día ya llegado · V9: `PROGRAMADA` o `REPROGRAMADA` con su hora ya alcanzada | NV17: `CANCELADA` · NV18: hora todavía no alcanzada · NV19: `REALIZADA` con un día que no ha llegado |
+| Cita y solicitud | V10: coherentes (`PROGRAMADA` con `PENDIENTE` o `CITADA`; `REALIZADA` con `REALIZADA` o `INFORMADA`) | NV20: incoherentes |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `descripcion` | 1, 999 y 1.000 caracteres / 1.001 | Se admite / `IllegalArgumentException` | `#descripcionAdmitida`, `#descripcionLarga` |
+| Cita `PROGRAMADA` (ahora = 10:00) | 9:59 y 10:00 / 10:01 | Admite / no admite | `#admite` |
+| Cita `REALIZADA` | 30/11 a las 23:59 / 01/12 a las 0:00 | Admite / no admite | `#admite` |
+| Prueba que empieza dentro de un minuto | 10:01 | Todavía no admite incidencias | `#futura` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos no válidos | `SecurityException`: los permisos van antes que los datos | `#sinPermiso` |
+| El mismo formulario enviado dos veces | Solo se registra una incidencia | `#dobleEnvio` |
+| La cita no admite la incidencia | La clave no se gasta y sirve al reintentar | `#claveNoGastada` |
+| Falla el guardado | La clave se libera y el mismo formulario sirve al reintentar | `#claveLiberadaSiFallaElGuardado` |
+| Varias incidencias, también iguales | De la más reciente a la más antigua; a igual hora, la última primero | `#orden` |
+| El resultado | Copia la lista: no se puede modificar desde fuera | `#resultadoInmutable` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idMedico` | `idCita` / estado | Tipo y gravedad | Descripción | Clave | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V7 + V8/V9 + V10 | V3 + V4 | V5 | V6 | Incidencia guardada con la fecha del servidor y el médico como autor, asociada a la cita | `#registra`, `#tiposYGravedades`, `#otroMedicoAutorizado` |
+| C2 | V1 | V7 (cualquier estado) | — | — | — | La consulta devuelve la prueba sin datos personales y sus incidencias | `#datosDeLaPrueba`, `#consultaEnCualquierEstado` |
+| C3 | **NV1/NV2/NV3** | V7 | V3 + V4 | V5 | V6 | `SecurityException`; no se registra ni se consulta | `#sinPermiso` |
+| C4 | V1 | `datos = null` (**NV4**) | | | | `IllegalArgumentException` | `#sinDatos` |
+| C5 | V1 | V7 | **NV5** | V5 | V6 | `IllegalArgumentException` | `#sinTipo` |
+| C6 | V1 | V7 | **NV6** | V5 | V6 | `IllegalArgumentException` | `#sinGravedad` |
+| C7 | V1 | V7 | V3 + V4 | **NV7** | V6 | `IllegalArgumentException` | `#sinDescripcion` |
+| C8 | V1 | V7 | V3 + V4 | **NV8** | V6 | `IllegalArgumentException` | `#descripcionLarga` |
+| C9 | V1 | V7 | V3 + V4 | V5 | **NV9** | `IllegalArgumentException` | `#sinClave` |
+| C10 | V1 | V7 | V3 + V4 | V5 | **NV10** | `IllegalStateException`; solo queda una incidencia | `#dobleEnvio` |
+| C11 | V1 | **NV11** | V3 + V4 | V5 | V6 | `IllegalArgumentException` al registrar y al consultar | `#sinCita` |
+| C12 | V1 | **NV12/NV13** | V3 + V4 | V5 | V6 | `IllegalArgumentException` | `#citaInexistente`, `#noEsPrueba` |
+| C13 | V1 | **NV14/NV15/NV16** | V3 + V4 | V5 | V6 | `IllegalStateException` | `#sinSolicitud`, `#solicitudDeOtroPaciente`, `#tipoFueraDeCatalogo` |
+| C14 | V1 | **NV17** | V3 + V4 | V5 | V6 | Se consulta, pero al registrar da `IllegalStateException` | `#cancelada` |
+| C15 | V1 | **NV18/NV19** | V3 + V4 | V5 | V6 | No admite incidencias | `#futura`, `#realizadaFutura` |
+| C16 | V1 | **NV20** | V3 + V4 | V5 | V6 | No admite y al registrar da `IllegalStateException` | `#coherencia`, `#incoherenteNoRegistra` |
 
 ---
 
