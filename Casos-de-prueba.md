@@ -45,7 +45,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU24 | Diego | ✅ [Ver tablas](#cu24--baja-de-un-paciente) |
 | CU25 | Pablo M. | ✅ [Ver tablas](#cu25--creación-y-reprogramación-de-citas)|
 | CU26 | Pablo S. | ✅ [Ver tablas](#cu26--cancelación-de-una-cita) |
-| CU27 | Pablo M. | ✅ [Ver tablas](#cu27--gestion-de-la-agenda-diaria)|
+| CU27 | Pablo M. | ✅ [Ver tablas](#cu27--gestión-de-la-agenda-diaria)|
 | CU28 | Pablo M. | ✅ [Ver tablas](#cu28--gestionar-la-lista-de-espera)|
 | CU29 | Pablo M. | ✅ [Ver tablas](#cu29--gestionar-las-prioridades-en-la-lista-de-espera)|
 | CU30 | Pablo M. | ✅ [Ver tablas](#cu30--gestionar-huecos-en-la-agenda)|
