@@ -32,12 +32,16 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-22 | Auditoría de accesos a datos clínicos: registro de solo añadir y decoradores sobre CU11, CU14, CU20 y CU25 | CU35 |
 | D-23 | Creación de informes de las pruebas por el médico | CU18 |
 | D-25 | Configuración de parámetros del sistema por el administrador (catálogo de pruebas y horario de citación compartidos) | CU32 |
+| D-28 | Prescripción de pruebas de seguimiento por el médico (modelo compartido `seguimiento` con periodicidad explícita de semanas o meses) | CU12 |
+| D-30 | Entrega de la Release 1 y criterio de versionado y ramas (a `main` solo `release/*` y `hotfix/*`; las etiquetas `vX.Y.Z` son del producto) | Proceso |
 | D-31 | Registro de desviaciones y replanificación (Plan v3) | Proceso |
 | D-33 | Cuentas de autor de los commits (Diego, Carla y Pablo Menchén) | Proceso |
+| D-34 | Generación automática de citas de seguimiento (modelo compartido `necesidadcita`, sin duplicados por periodo, lanzada por un temporizador) | CU13 |
 | D-37 | Baja de un paciente por el administrativo (baja lógica: la ficha y el historial se conservan) | CU24 |
 | D-39 | Consulta del historial de pruebas realizadas por el paciente (control de acceso del paciente en el modelo compartido) | CU07 |
 | D-40 | Solicitud de cancelación de citas por el paciente (reutiliza el repositorio de cancelaciones del CU26) | CU04 |
 | D-41 | Consulta de citas programadas por el paciente (el lugar es la sala o el médico, porque el sistema no tiene centros) | CU01 |
+| D-44 | Acceso del paciente a sus pruebas de seguimiento y revisiones periódicas (solo lectura sobre las prescripciones del CU12) | CU10 |
 | D-45 | Confirmación de citas programadas por el paciente (registro propio de confirmaciones, sin cambiar `EstadoCita`) | CU02 |
 | D-46 | Informes operativos de ocupación, esperas y cancelaciones (periodo obligatorio de hasta 366 días y exportación a CSV) | CU31 |
 | D-48 | Solicitud de cambio de citas programadas por el paciente (registro propio de peticiones, sin cambiar la cita; la gestión por Admisión queda pendiente) | CU03 |
