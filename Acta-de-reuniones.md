@@ -293,13 +293,13 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | 11/12 | Óscar | Diagramas de análisis y diseño de 9 CU (Visual Paradigm) | #239 |
 | 12/12 | Carla | Corrección de la D-52 (CU32 y medición con el CU36), aprobada por Óscar | #242 |
 | 12/12 | Óscar | CU22 - Estadísticas de solicitudes del médico (`1.35.0`), después del #242 | #240 |
-| 12/12 | Carla | CU08 - Comunicar incidencias (`1.36.0`, D-53), después del #240 | #243 |
+| 12/12 | Carla | CU08 - Comunicar incidencias (`1.36.0`, D-53), después del #240, y límite conocido de la D-53 (avisar a Admisión antes de guardar la incidencia) | #243, #244 |
 
 **Cerrados sin integrar:** #205 (sustituido por el #206), #219 (duplicado del #218), #225 (primer intento de la `v0.2.0`, sustituido por el #228) y #231 (`main` → `develop`, no hacía falta tras el #230).
 
-**Abiertos a 12/12/2026:** ninguno. Con el #243 integrado, todo lo previsto para la `v0.3.0` está en `develop`.
+**Abiertos a 12/12/2026:** ningún CU. Con el #243 y el #244 integrados, todo lo previsto para la `v0.3.0` está en `develop`. Queda abierto el #245 (Carla), con la D-54 y el Plan v4 (punto 6).
 
-**Decisiones de diseño registradas en el periodo:** de la D-32 a la D-53 de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md): una por cada CU integrado, más la D-33 (cuentas de autor) y la D-52 (cliente móvil). La D-53 es la del CU08 (#243) y la D-54 queda reservada para el Plan v4 (punto 6). Las decisiones del CU09, el CU37 y el CU38 se reservan a partir de la D-55, junto con su versión, al empezar cada CU (acta nº 06, D03).
+**Decisiones de diseño registradas en el periodo:** la D-28, la D-29 y de la D-32 a la D-53 de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md): una por cada CU integrado (la D-28 del CU12 y la D-29 del CU28, que el acta nº 06 no nombra), más la D-33 (cuentas de autor) y la D-52 (cliente móvil). La D-30 y la D-31 ya se recogieron en el acta nº 06. La D-53 es la del CU08 (#243) y la D-54 queda reservada para el Plan v4 (punto 6). Las decisiones del CU09, el CU37 y el CU38 se reservan a partir de la D-55, junto con su versión, al empezar cada CU (acta nº 06, D03).
 
 ### 2. Releases
 
@@ -351,7 +351,7 @@ Al revisar la planificación se vio que el responsable de varios CU de la Releas
 | **D01** | Cada CU de la Release 3 lo hace el responsable asignado en su issue; Diego se queda el CU09. | Que la planificación, las issues y el trabajo real coincidan (enunciado, coherencia entre plan, actas e issues). |
 | **D02** | Se publica el Plan v4: `v0.3.0` el 12/12 y la última release antes de la entrega, sin cambiar los planes anteriores (D-54). | Indicación de la profesora de hacer más releases, y lo que dice la D-31. |
 | **D03** | Se retira el cliente móvil y se usa el cliente web adaptable (D-52). | Aprobado por la profesora el 10/12/2026. |
-| **D04** | Los PR que tocan la versión se integran en el orden #242 → #240 → #243 (los tres, integrados el 12/12). | Los números de versión reservados (`1.34.1`, `1.35.0` y `1.36.0`) no bajan. |
+| **D04** | Los PR que tocan la versión se integran en el orden #242 → #240 → #243 (los tres, integrados el 12/12, y después la corrección #244). | Los números de versión reservados (`1.34.1`, `1.35.0` y `1.36.0`) no bajan. |
 
 ## Tareas asignadas
 
