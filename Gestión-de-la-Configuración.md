@@ -71,5 +71,5 @@ Cómo controlamos los cambios del proyecto: repositorio, ramas, Pull Requests, i
 |---|---|---|---|
 | R1 `v0.1.0` | It. 13 | 16/11/2026 | Etiquetada el 30/11/2026 desde `release/0.1.0` (PR #207, D-30): [Release v0.1.0](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.1.0). Vuelta a `develop`: PR #209 |
 | R2 `v0.2.0` | It. 33 | 03/12/2026 (Plan v3: 11/12/2026) | Etiquetada el 08/12/2026 desde `release/0.2.0` (PR #228): [Release v0.2.0](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.2.0), 13 CU, `servidor` y `cliente-web` 1.27.0. Vuelta a `develop`: PR #230 (`0.3.0-SNAPSHOT`) |
-| R3 `v0.3.0` | It. 38 | 07/12/2026 (Plan v3: 14/12/2026) | — |
+| R3 `v0.3.0` | It. 38 | 07/12/2026 (Plan v3: 14/12/2026; Plan v4: 12/12/2026) | Etiquetada el 12/12/2026 desde `release/0.3.0` (PR #247): [Release v0.3.0](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.3.0), 9 CU, `servidor` y `cliente-web` 1.36.0. Vuelta a `develop`: PR #248 (`1.0.0-SNAPSHOT`) |
 | Entrega `v1.0.0` | It. N | 15/12/2026 | — |

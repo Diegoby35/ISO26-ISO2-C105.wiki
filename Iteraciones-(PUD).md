@@ -2,7 +2,7 @@
 
 Seguimiento real de cada iteración frente a la [Planificación](Planificación) original, que **no se modifica**: un CU por iteración, con su inicio y fin previstos, su inicio y fin reales, la versión del módulo con la que se integró en `develop` y la release que lo entrega. Es el **registro de desviaciones** del apartado 8 del plan; el motivo de cada retraso se explica en el acta correspondiente.
 
-> **Estado a 10/12/2026.** Cómo se obtiene cada dato:
+> **Estado a 12/12/2026.** Cómo se obtiene cada dato:
 > - **Inicio y fin previstos:** tablas del apartado 5 de la [Planificación](Planificación).
 > - **Inicio real:** fecha del primer commit de la rama del CU.
 > - **Fin real:** fecha en que se fusionó su PR en `develop` (el fin de iteración que define el plan).
@@ -41,13 +41,13 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
 | It14 | CU01 Consulta de citas programadas | 16/11 | 07/12 | 16/11 | mar 01/12 | ✅ 08/12 | +22 días | servidor 1.25.0 | R2 (v0.2.0) | #224 |
-| It15 | CU02 Confirmación de citas | 16/11 | 08/12 | 17/11 | jue 03/12 | ✅ 09/12 | +22 días | servidor 1.29.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entra en la siguiente release (`develop` ya está en 0.3.0-SNAPSHOT) | #232 |
-| It16 | CU03 Solicitud de cambio de citas | 17/11 | 09/12 | 17/11 | mié 09/12 | ✅ 10/12 | +23 días (+1 sobre el Plan v3) | servidor 1.32.0 | R2 en el plan; entra en la siguiente release, como el CU02 | #235 |
+| It15 | CU02 Confirmación de citas | 16/11 | 08/12 | 17/11 | jue 03/12 | ✅ 09/12 | +22 días | servidor 1.29.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entró en la `v0.3.0` (12/12, PR #247) | #232 |
+| It16 | CU03 Solicitud de cambio de citas | 17/11 | 09/12 | 17/11 | mié 09/12 | ✅ 10/12 | +23 días (+1 sobre el Plan v3) | servidor 1.32.0 | R2 en el plan; entró en la `v0.3.0` (12/12, PR #247) | #235 |
 | It17 | CU04 Solicitud de cancelación de citas | 17/11 | 07/12 | 18/11 | mié 02/12 | ✅ 07/12 | +19 días (+5 sobre el Plan v3) | servidor 1.24.0 | R2 (v0.2.0) | #223 |
 | It18 | CU05 Notificaciones y recordatorios | 18/11 | 01/12 | 19/11 | lun 30/11 | ✅ 08/12 | +19 días (+8 sobre el Plan v3) | servidor 1.27.0 | R2 (v0.2.0) | #216 · corrección #226 |
-| It19 | CU06 Notificación de disponibilidad de informes | 19/11 | 10/12 | 19/11 | jue 10/12 | ✅ 11/12 | +22 días (+1 sobre el Plan v3) | servidor 1.33.0 | R2 en el plan; entra en la siguiente release, como el CU02 | #237 |
+| It19 | CU06 Notificación de disponibilidad de informes | 19/11 | 10/12 | 19/11 | jue 10/12 | ✅ 11/12 | +22 días (+1 sobre el Plan v3) | servidor 1.33.0 | R2 en el plan; entró en la `v0.3.0` (12/12, PR #247) | #237 |
 | It20 | CU07 Consulta del historial de pruebas | 19/11 | 07/12 | 20/11 | vie 04/12 | ✅ 07/12 | +17 días (+3 sobre el Plan v3) | servidor 1.23.0 | R2 (v0.2.0) | #222 |
-| It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | 08/12 | 20/11 | mié 09/12 | ✅ 08/12 | +18 días (1 día antes que el Plan v3) | servidor 1.28.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entra en la siguiente release (`develop` ya está en 0.3.0-SNAPSHOT) | #229 |
+| It21 | CU10 Información sobre pruebas de seguimiento | 20/11 | 08/12 | 20/11 | mié 09/12 | ✅ 08/12 | +18 días (1 día antes que el Plan v3) | servidor 1.28.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entró en la `v0.3.0` (12/12, PR #247) | #229 |
 | It22 | CU12 Prescripción de pruebas de seguimiento | 20/11 | 27/11 | 23/11 | lun 30/11 | ✅ 28/11 | +5 días | servidor 1.14.0 | R2 | #200 |
 | It23 | CU13 Citas de seguimiento automáticas | 23/11 | 30/11 | 24/11 | vie 04/12 | ✅ 01/12 | +7 días (3 días antes que el Plan v3) | servidor 1.17.0 | R2 (v0.2.0) | #214 |
 | It24 | CU19 Consulta de informes e imágenes | 24/11 | 07/12 | 25/11 | vie 04/12 | ✅ 08/12 | +13 días (+4 sobre el Plan v3) | servidor 1.26.0 | R2 (v0.2.0) | #227 |
@@ -56,10 +56,10 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It27 | CU26 Cancelación de una cita | 26/11 | 30/11 | 26/11 | lun 30/11 | ✅ 30/11 | +4 días (sin retraso sobre el Plan v3) | servidor 1.16.0 | R2 (v0.2.0) | #208 |
 | It28 | CU28 Gestionar la lista de espera | 27/11 | 29/11 | 27/11 | lun 30/11 | ✅ 30/11 | +3 días | servidor 1.15.0 | R2 | #204 |
 | It29 | CU29 Prioridades de las citas | 27/11 | 30/11 | 30/11 | jue 03/12 | ✅ 07/12 | +7 días (+4 sobre el Plan v3) | servidor 1.19.0 | R2 (v0.2.0) | #217 |
-| It30 | CU30 Huecos en la agenda | 30/11 | 09/12 | 30/11 | mié 09/12 | ✅ 10/12 | +11 días (+1 sobre el Plan v3) Motivo: Detección y corrección de errores post-implementación| servidor 1.31.0, cliente-web 1.31.1 | R2 en el plan; entra en la siguiente release, como el CU02 | [#234](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/234) Posteriormente se corrigieron errores en: [#236](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/236)|
-| It31 | CU31 Informes operativos | 30/11 | 09/12 | 01/12 | mié 09/12 | ✅ 09/12 | +8 días (sin retraso sobre el Plan v3) | servidor 1.30.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entra en la siguiente release (`develop` ya está en 0.3.0-SNAPSHOT) | #233 |
+| It30 | CU30 Huecos en la agenda | 30/11 | 09/12 | 30/11 | mié 09/12 | ✅ 10/12 | +11 días (+1 sobre el Plan v3) Motivo: Detección y corrección de errores post-implementación| servidor 1.31.0, cliente-web 1.31.1 | R2 en el plan; entró en la `v0.3.0` (12/12, PR #247) | [#234](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/234) Posteriormente se corrigieron errores en: [#236](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/236)|
+| It31 | CU31 Informes operativos | 30/11 | 09/12 | 01/12 | mié 09/12 | ✅ 09/12 | +8 días (sin retraso sobre el Plan v3) | servidor 1.30.0 | R2 en el plan; la v0.2.0 se publicó el 08/12 sin él, así que entró en la `v0.3.0` (12/12, PR #247) | #233 |
 | It32 | CU34 Auditoría de actividades del sistema | 01/12 | 03/12 | 02/12 | mié 02/12 | ✅ 07/12 | +5 días (+5 sobre el Plan v3) | servidor 1.22.0 | R2 (v0.2.0) | #218 (el #219, duplicado, se cerró sin integrar) |
-| It33 | CU36 Integración con sistemas hospitalarios | 02/12 | 10/12 | 03/12 | mié 09/12 | ✅ 11/12 | +8 días (+2 sobre el Plan v3) | servidor 1.34.0 | R2 en el plan; entra en la siguiente release, como el CU02 | #238 |
+| It33 | CU36 Integración con sistemas hospitalarios | 02/12 | 10/12 | 03/12 | mié 09/12 | ✅ 11/12 | +8 días (+2 sobre el Plan v3) | servidor 1.34.0 | R2 en el plan; entró en la `v0.3.0` (12/12, PR #247) | #238 |
 
 **Release 2:** prevista el 03/12 como `v0.2.0` (Plan v3: viernes 11/12). Se cerró el **08/12/2026** con la rama `release/0.2.0` → `main` (PR #228, aprobado por otra persona), la etiqueta **`v0.2.0`** y su [Release](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.2.0), con 13 CU: CU12, CU28, CU26, CU13, CU21, CU29, CU24, CU34, CU07, CU04, CU05, CU01 y CU19 (`servidor` y `cliente-web` 1.27.0). `develop` volvió a recibir la release y pasó a `0.3.0-SNAPSHOT` (PR #230). Se entregó 5 días tarde sobre el plan original y 3 días antes que el Plan v3. **No entraron en la `v0.2.0`** (estaban pendientes al cerrarla): CU02, CU03, CU06, CU10, CU30, CU31 y CU36. Después de la release se integraron el CU10 (08/12, PR #229), el CU02 (09/12, PR #232) y el CU31 (09/12, PR #233); a 10/12 el CU03 (PR #235) y el CU30 (PR #234) tienen el PR abierto, y el CU06 y el CU36 están pendientes. En qué release entran se decide en reunión. Hueco de numeración: la `1.20.0` la reservó el CU34 en su rama y se integró con la `1.22.0`, así que no llegó a usarse (como la `1.9.0`, D-30).
 
@@ -67,11 +67,13 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 
 | Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
-| It34 | CU08 Comunicar incidencias | 03/12 | 11/12 | 03/12 | lun 14/12 (R3) | ✅ 12/12 | +9 días (2 días antes que el Plan v3) | servidor y cliente-web 1.36.0 | R3 en el plan; entra en la `v0.3.0` (Plan v4). Responsable real: Carla (acta nº 07, D01) | #243 · límite conocido de la D-53 #244 |
+| It34 | CU08 Comunicar incidencias | 03/12 | 11/12 | 03/12 | lun 14/12 (R3) | ✅ 12/12 | +9 días (2 días antes que el Plan v3) | servidor y cliente-web 1.36.0 | R3 en el plan; entró en la `v0.3.0` (12/12, PR #247, Plan v4). Responsable real: Carla (acta nº 07, D01) | #243 · límite conocido de la D-53 #244 |
 | It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
-| It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | 10/12 | 04/12 | lun 14/12 (R3) | ✅ 12/12 | +8 días (2 días antes que el Plan v3) | servidor y cliente-web 1.35.0 | R3 en el plan; entra en la `v0.3.0` (Plan v4) | #240 |
+| It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | 10/12 | 04/12 | lun 14/12 (R3) | ✅ 12/12 | +8 días (2 días antes que el Plan v3) | servidor y cliente-web 1.35.0 | R3 en el plan; entró en la `v0.3.0` (12/12, PR #247, Plan v4) | #240 |
 | It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
 | It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | **R3** (cierre) en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
+
+**Release 3:** prevista el 07/12 como `v0.3.0` (Plan v3: lunes 14/12). Con el Plan v4 (D-54) se adelantó y se cerró el **12/12/2026** con la rama `release/0.3.0` → `main` (PR #247, aprobado por otra persona), la etiqueta **`v0.3.0`** y su [Release](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.3.0), con 9 CU: los siete que no entraron en la `v0.2.0` (CU02, CU03, CU06, CU10, CU30, CU31 y CU36) y el CU22 y el CU08 de la Release 3 (`servidor` y `cliente-web` 1.36.0). Lleva además el cliente web adaptable (D-52) y los diagramas de análisis y diseño del CU36 (#246). `develop` volvió a recibir la release y pasó a `1.0.0-SNAPSHOT` (PR #248). El CU09, el CU37 y el CU38 entran en la `v1.0.0`.
 
 > Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `DECISIONS.md` y se publican en una **nueva versión del plan**, sin borrar la original. Desde el 30/11/2026 la columna **Fin replanificado (Plan v3)** recoge las fechas nuevas ([Plan v3](Planificación#10-plan-v3-replanificación-del-30112026), D-31); el fin previsto original no se toca.
 
@@ -124,3 +126,6 @@ Los módulos empezaron en `1.0.0` en vez de `0.0.0` (ver [Gestión de la Configu
 | Release 2 (It. 33) | 0.33.0 | 1.27.0 (en `main`, 08/12) | `v0.2.0` (08/12, `release/0.2.0`, PR #228) |
 | Tras volver a `develop` y el CU10 | — | 1.28.0-SNAPSHOT (08/12) | 0.3.0-SNAPSHOT (PR #230) |
 | Tras el CU03, el CU06, la D-52 y el CU36 | — | 1.34.0-SNAPSHOT (11/12). El `cliente-web` pasó por la 1.33.1 (PATCH de la D-52, PR #241) y el `cliente-movil` se retiró | 0.3.0-SNAPSHOT |
+| Tras la corrección de la D-52, el CU22 y el CU08 | — | 1.36.0-SNAPSHOT (12/12). El `cliente-web` pasó por la 1.34.1 (PATCH, PR #242) | 0.3.0-SNAPSHOT |
+| Release 3 (Plan v4) | 0.38.0 | 1.36.0 (en `main`, 12/12) | `v0.3.0` (12/12, `release/0.3.0`, PR #247) |
+| Tras volver a `develop` | — | 1.36.0; el siguiente CU sube a 1.37.0-SNAPSHOT | 1.0.0-SNAPSHOT (PR #248) |
