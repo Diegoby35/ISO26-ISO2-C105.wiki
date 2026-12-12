@@ -259,7 +259,7 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 4. Cambio de alcance: se retira el cliente móvil (D-52).
 5. Cambios de responsable de los CU de la Release 3.
 6. Plan v4: releases que quedan hasta la entrega del 15/12.
-7. Parte de testing y tareas pendientes.
+7. Decisiones y tareas pendientes.
 
 ## Desarrollo y decisiones
 
@@ -344,12 +344,7 @@ Al revisar la planificación se vio que el responsable de varios CU de la Releas
 - **Última release, 13/12/2026 o, como muy tarde, el 14/12/2026:** cuando estén integrados el CU09, el CU37 y el CU38. Es la `v1.0.0` que se entrega el 15/12/2026, con la iteración N (integración, pruebas y documentación).
 - El Plan v4 se publica en la Planificación (apartado 12) y en la decisión D-54, sin borrar los planes anteriores.
 
-### 7. Parte de testing
-
-Estado de los repositorios a 12/12/2026:
-- **Problema 1:** pasos 1 y 2 integrados. El paso 3 (pruebas JUnit, `hotfix 1.0.1`) está en los PR #6 (a `main`) y #7 (a `develop`), abiertos y sin integrar.
-- **Problema 2:** paso 1 integrado en `main` el 10/12 (PR #3); falta la etiqueta `v1.0.0`. Los pasos 2 y 3 están sin empezar.
-- **Problema 3:** pasos 1 (`v1.0.0`) y 3 (pruebas, integradas el 08/12) hechos. El documento del paso 2 (diseño de los casos de prueba) no está en el repositorio.
+### 7. Decisiones
 
 | ID | Decisión | Justificación |
 | :--- | :--- | :--- |
@@ -371,7 +366,6 @@ Estado de los repositorios a 12/12/2026:
 | CU09 y pasarse sus issues (#43, #93 y #94) | Diego | 13/12/2026 |
 | CU37 | Pablo Menchén | 13/12/2026 |
 | CU38 | Pablo Santillana | 13/12/2026 |
-| Informe de pruebas del problema 2 | Pablo Santillana | 14/12/2026 |
 | Confirmar el motivo del retraso del CU33 y del CU15 en el acta nº 06 (los del CU35 y el CU16 los confirmó Pablo Santillana el 12/12) | Ángel | 13/12/2026 |
 | Volver a medir el RNF-03 con los CU integrados después del CU36 | Carla | 14/12/2026 |
 | Última release (`v1.0.0`) | Óscar | 14/12/2026 |
