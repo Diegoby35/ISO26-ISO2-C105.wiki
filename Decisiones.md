@@ -46,6 +46,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-46 | Informes operativos de ocupación, esperas y cancelaciones (periodo obligatorio de hasta 366 días y exportación a CSV) | CU31 |
 | D-48 | Solicitud de cambio de citas programadas por el paciente (registro propio de peticiones, sin cambiar la cita; la gestión por Admisión queda pendiente) | CU03 |
 | D-49 | Notificación de disponibilidad de informes (avisos aparte de los recordatorios del CU05, uno por versión vigente del informe) | CU06 |
+| D-51 | Estadísticas de solicitudes del médico (solo sus solicitudes, sin datos de pacientes; periodo obligatorio de hasta 366 días y exportación a CSV) | CU22 |
 | D-52 | Un único cliente web adaptable a ordenador, móvil y tableta; se retira el cliente móvil (aprobada por la profesora el 10/12/2026) | RNF-03 |
 
 ## Números reservados
@@ -54,7 +55,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 |---|---|---|
 | D-49 y versión `1.33.0` | CU06 - Notificación de disponibilidad de informes (Carla), rama `feature/CU06` | Ya las usa en su rama el 10/12/2026. Integrada el 11/12/2026 ([PR #237](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/237)) |
 | D-50 y versión `1.34.0` | CU36 - Gestionar la integración con sistemas hospitalarios (Ángel) | Reservadas el 10/12/2026: la D-48 y la `1.32.0` son del CU03 (PR #235) y la D-49 y la `1.33.0` del CU06 |
-| D-51 y versión `1.35.0` | CU22 - Estadísticas de solicitudes del médico (Óscar), PR #240 | Usadas el 10/12/2026: la D-48/`1.32.0` es del CU03 (#235), la D-49/`1.33.0` del CU06 (#237) y la D-50/`1.34.0` del CU36 (#238) |
+| D-51 y versión `1.35.0` | CU22 - Estadísticas de solicitudes del médico (Óscar), PR #240 | Usadas el 10/12/2026: la D-48/`1.32.0` es del CU03 (#235), la D-49/`1.33.0` del CU06 (#237) y la D-50/`1.34.0` del CU36 (#238). Integrada el 12/12/2026 ([PR #240](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/240)) |
 | D-52 y `cliente-web` `1.33.1` (PATCH) | Cliente web adaptable y retirada del cliente móvil (Carla), PR #241 | Usadas el 10/12/2026: la D-51 ya la tenía el CU22. Es una corrección, así que solo sube el PATCH del `cliente-web`. Integrada el 11/12/2026; la corrección de textos de la [PR #242](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/242) sube a `1.34.1` |
 | D-53 y versión `1.36.0` | CU08 - Comunicar incidencias (Carla), rama `feature/CU08` | Reservadas el 11/12/2026: la D-51 y la `1.35.0` son del CU22 (PR #240) y la D-52 del cliente web adaptable |
 
