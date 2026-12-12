@@ -39,6 +39,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-29 | Gestión de la lista de espera por el administrativo | CU28 |
 | D-30 | Entrega de la Release 1 y criterio de versionado y ramas (a `main` solo `release/*` y `hotfix/*`; las etiquetas `vX.Y.Z` son del producto) | Proceso |
 | D-31 | Registro de desviaciones y replanificación (Plan v3) | Proceso |
+| D-32 | Cancelación de una cita por el administrativo (la cita pasa a `CANCELADA` y no se borra; registro compartido de cancelaciones de solo añadir) | CU26 |
 | D-33 | Cuentas de autor de los commits (Diego, Carla y Pablo Menchén) | Proceso |
 | D-34 | Generación automática de citas de seguimiento (modelo compartido `necesidadcita`, sin duplicados por periodo, lanzada por un temporizador) | CU13 |
 | D-35 | Registro de incidencias de la prueba por el médico (modelo compartido `incidencia`, solo se añaden; con tipo, gravedad y descripción) | CU21 |
