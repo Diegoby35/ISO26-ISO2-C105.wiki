@@ -41,12 +41,14 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-31 | Registro de desviaciones y replanificación (Plan v3) | Proceso |
 | D-33 | Cuentas de autor de los commits (Diego, Carla y Pablo Menchén) | Proceso |
 | D-34 | Generación automática de citas de seguimiento (modelo compartido `necesidadcita`, sin duplicados por periodo, lanzada por un temporizador) | CU13 |
+| D-35 | Registro de incidencias de la prueba por el médico (modelo compartido `incidencia`, solo se añaden; con tipo, gravedad y descripción) | CU21 |
 | D-36 | Sistema de prioridades en lista de espera | CU29 |
 | D-37 | Baja de un paciente por el administrativo (baja lógica: la ficha y el historial se conservan) | CU24 |
 | D-38 | Auditoría de actividades del sistema (modelo compartido `actividad` de solo añadir, separado de la auditoría clínica del CU35) | CU34 |
 | D-39 | Consulta del historial de pruebas realizadas por el paciente (control de acceso del paciente en el modelo compartido) | CU07 |
 | D-40 | Solicitud de cancelación de citas por el paciente (reutiliza el repositorio de cancelaciones del CU26) | CU04 |
 | D-41 | Consulta de citas programadas por el paciente (el lugar es la sala o el médico, porque el sistema no tiene centros) | CU01 |
+| D-42 | Consulta de informes e imágenes por el médico (solo sus pacientes y el informe firmado vigente; imágenes a través del adaptador `IRisPacs`) | CU19 |
 | D-43 | Recepción de notificaciones y recordatorios de citas (los programa y remite un temporizador; envío simulado detrás de `IEnvioNotificaciones`) | CU05 |
 | D-44 | Acceso del paciente a sus pruebas de seguimiento y revisiones periódicas (solo lectura sobre las prescripciones del CU12) | CU10 |
 | D-45 | Confirmación de citas programadas por el paciente (registro propio de confirmaciones, sin cambiar `EstadoCita`) | CU02 |
@@ -57,6 +59,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-50 | Integración con los sistemas hospitalarios (SSO, HCE, Admisión y RIS/PACS simulados; estándares por sistema; fallos en la auditoría del CU34; el RIS/PACS del CU19 detrás de `IRisPacs`) | CU36 |
 | D-51 | Estadísticas de solicitudes del médico (solo sus solicitudes, sin datos de pacientes; periodo obligatorio de hasta 366 días y exportación a CSV) | CU22 |
 | D-52 | Un único cliente web adaptable a ordenador, móvil y tableta; se retira el cliente móvil (aprobada por la profesora el 10/12/2026) | RNF-03 |
+| D-53 | Comunicar incidencias del paciente y gestionarlas desde Admisión (registro propio, aparte de las del CU21; aviso a Admisión simulado antes de guardar) | CU08 |
 
 ## Números reservados
 
@@ -66,7 +69,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-50 y versión `1.34.0` | CU36 - Gestionar la integración con sistemas hospitalarios (Ángel) | Reservadas el 10/12/2026: la D-48 y la `1.32.0` son del CU03 (PR #235) y la D-49 y la `1.33.0` del CU06. Integrada el 11/12/2026 ([PR #238](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/238)) |
 | D-51 y versión `1.35.0` | CU22 - Estadísticas de solicitudes del médico (Óscar), PR #240 | Usadas el 10/12/2026: la D-48/`1.32.0` es del CU03 (#235), la D-49/`1.33.0` del CU06 (#237) y la D-50/`1.34.0` del CU36 (#238). Integrada el 12/12/2026 ([PR #240](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/240)) |
 | D-52 y `cliente-web` `1.33.1` (PATCH) | Cliente web adaptable y retirada del cliente móvil (Carla), PR #241 | Usadas el 10/12/2026: la D-51 ya la tenía el CU22. Es una corrección, así que solo sube el PATCH del `cliente-web`. Integrada el 11/12/2026; la corrección de textos de la [PR #242](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/242) sube a `1.34.1` |
-| D-53 y versión `1.36.0` | CU08 - Comunicar incidencias (Carla), rama `feature/CU08` | Reservadas el 11/12/2026: la D-51 y la `1.35.0` son del CU22 (PR #240) y la D-52 del cliente web adaptable |
+| D-53 y versión `1.36.0` | CU08 - Comunicar incidencias (Carla), PR #243 | Reservadas el 11/12/2026: la D-51 y la `1.35.0` son del CU22 (PR #240) y la D-52 del cliente web adaptable. Integrada el 12/12/2026 ([PR #243](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/243)); el límite conocido del aviso se documentó en la [PR #244](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/244), sin cambiar la versión |
 
 ## Cómo se registra una decisión
 
