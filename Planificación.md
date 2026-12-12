@@ -437,7 +437,7 @@ Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Antes 
 | 4 | Pasar las issues del CU09 (#43, #93 y #94) a Diego | Issues | Diego | 13/12 |
 | 5 | Poner la versión en el título de las issues del CU09, el CU37 y el CU38 al terminarlos | Issues | Responsable de cada CU | `v1.0.0` |
 | 6 | Tablas de casos de prueba del CU09, el CU37 y el CU38 | [Casos de prueba](Casos-de-prueba) | Responsable de cada CU | `v1.0.0` |
-| 7 | Diagramas de análisis y diseño: solo los tienen 9 CU (CU04, CU05, CU16, CU18, CU19, CU25, CU29, CU31 y CU35, PR #239) | [Diagramas de análisis y diseño](Diagramas-de-análisis-y-diseño) | Equipo | `v1.0.0` |
+| 7 | Diagramas de análisis y diseño: solo los tienen 10 CU (CU04, CU05, CU16, CU18, CU19, CU25, CU29, CU31 y CU35, PR #239; CU36, PR #246) | [Diagramas de análisis y diseño](Diagramas-de-análisis-y-diseño) | Equipo | `v1.0.0` |
 | 8 | Volver a medir el RNF-03 con las pantallas de los CU integrados después del CU36 (CU22, CU08, CU09, CU37 y CU38) | [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Carla | `v1.0.0` |
 | 9 | Autoevaluación de los seis miembros (todas siguen «pendiente») | [Autoevaluación y experiencia](Autoevaluación-y-experiencia) | Todos | 14/12 |
 | 10 | Horas de cada CU en el Excel | Excel de horas | Todos | 14/12 |

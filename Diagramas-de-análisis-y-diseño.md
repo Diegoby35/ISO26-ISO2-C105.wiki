@@ -1,9 +1,9 @@
 # Diagramas de análisis y diseño
 
-Diagramas hechos en **Visual Paradigm 18.1** para 9 casos de uso ya implementados. Se han elegido para cubrir los cuatro actores y estructuras distintas: decorador, adaptador, agregación, temporizador y ordenación.
+Diagramas hechos en **Visual Paradigm 18.1** para 10 casos de uso ya implementados. Se han elegido para cubrir los cuatro actores y estructuras distintas: decorador, adaptador, agregación, temporizador y ordenación.
 
 - **Proyecto de Visual Paradigm:** [`docs/diagramas/SESCAM-analisis-diseno.vpp`](https://github.com/Diegoby35/ISO26-ISO2-C105/tree/develop/docs/diagramas), con un paquete por CU.
-- **Diagramas de diseño:** salen del código de `develop` del 10/12/2026: las clases, los métodos públicos y las relaciones reales del cliente web y del servidor.
+- **Diagramas de diseño:** salen del código de `develop` del 10/12/2026 (el CU36, del 12/12/2026): las clases, los métodos públicos y las relaciones reales del cliente web y del servidor.
 - **Diagramas de análisis:** usan los estereotipos *boundary*, *control* y *entity* del PUD.
 
 Para cada CU hay 5 diagramas:
@@ -17,6 +17,8 @@ Para cada CU hay 5 diagramas:
 Pulsa una imagen para verla a tamaño completo.
 
 > **Auditoría de accesos clínicos (CU35, D-22).** En los CU cuyo servicio se registra envuelto en un decorador `*ServiceAuditado` (CU04, CU05, CU18, CU19, CU25 y CU29), las secuencias de diseño dibujan ese decorador entre el controlador y el `*ServiceImpl`, con su llamada a `IAuditoriaClinica.registrar(...)` tras la operación y el registro `DENEGADO` cuando el servicio lanza `SecurityException`. El diagrama de clases de diseño incluye el decorador e `IAuditoriaClinica`, y en el análisis aparece como la clase de control `AuditoriaAccesosClinicos`. El CU29 usa el decorador del CU28 (`GestionListaEsperaServiceAuditado`), que registra el cambio de prioridad con el código `CU29` (D-36). El CU16 y el CU31 no tienen decorador en el cableado real, y el CU35 es la propia auditoría.
+>
+> **Integración con los sistemas hospitalarios (CU36).** No lleva decorador de auditoría clínica porque no toca datos de pacientes: los cambios de configuración (`CAMBIO_CONFIGURACION`) y los fallos de conexión (`FALLO_INTEGRACION`) se registran en la auditoría del sistema del CU34 a través de `IRegistroActividad`.
 
 ## Índice
 
@@ -31,7 +33,7 @@ Pulsa una imagen para verla a tamaño completo.
 | [CU29](#cu29--gestión-de-prioridades-lista-de-espera) | Gestión de prioridades (lista de espera) | Administrativo | Cambio de prioridad de una entrada y reordenación de la cola por prioridad y fecha de inclusión. |
 | [CU31](#cu31--informes-operativos) | Informes operativos | Administrativo | Agregación de datos de seis repositorios (citas, agendas, cancelaciones, lista de espera, solicitudes e incidencias) y exportación a CSV. |
 | [CU35](#cu35--auditoría-de-accesos-a-datos-clínicos) | Auditoría de accesos a datos clínicos | Administrador | Decoradores `*ServiceAuditado` que registran cada acceso en un registro de solo lectura, y consulta de ese registro por el administrador. |
-| CU36 | Integración con sistemas hospitalarios | Administrador | *Pendiente: se diagramará cuando esté implementado.* |
+| [CU36](#cu36--integración-con-los-sistemas-hospitalarios) | Integración con los sistemas hospitalarios | Administrador | Configuración validada de la conexión con SSO, HCE, Admisión y RIS/PACS, y comprobación de las conexiones activas: un sistema que no responde deja una alerta y un evento en la auditoría del sistema. |
 
 ## CU04 · Solicitud de cancelación de citas
 
@@ -248,3 +250,27 @@ Pulsa una imagen para verla a tamaño completo.
 ### Boceto de pantalla
 
 <a href="diagramas/analisis-y-diseno/CU35-5-boceto.jpg?v=2"><img src="diagramas/analisis-y-diseno/CU35-5-boceto.jpg?v=2" alt="CU35 Boceto de pantalla" width="100%"/></a>
+
+## CU36 · Integración con los sistemas hospitalarios
+
+**Actor:** Administrador. Configuración validada de la conexión con SSO, HCE, Admisión y RIS/PACS (dirección https, estándar admitido por el sistema y tiempo de espera), y comprobación de las conexiones activas: un sistema que no responde deja una alerta en `MonitorIntegraciones` y un evento `FALLO_INTEGRACION` en la auditoría del sistema.
+
+### Clases de análisis
+
+<a href="diagramas/analisis-y-diseno/CU36-1-clases-analisis.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU36-1-clases-analisis.jpg?v=1" alt="CU36 Clases de análisis" width="100%"/></a>
+
+### Secuencia de análisis
+
+<a href="diagramas/analisis-y-diseno/CU36-2-secuencia-analisis.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU36-2-secuencia-analisis.jpg?v=1" alt="CU36 Secuencia de análisis" width="100%"/></a>
+
+### Clases de diseño
+
+<a href="diagramas/analisis-y-diseno/CU36-3-clases-diseno.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU36-3-clases-diseno.jpg?v=1" alt="CU36 Clases de diseño" width="100%"/></a>
+
+### Secuencia de diseño
+
+<a href="diagramas/analisis-y-diseno/CU36-4-secuencia-diseno.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU36-4-secuencia-diseno.jpg?v=1" alt="CU36 Secuencia de diseño" width="100%"/></a>
+
+### Boceto de pantalla
+
+<a href="diagramas/analisis-y-diseno/CU36-5-boceto.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU36-5-boceto.jpg?v=1" alt="CU36 Boceto de pantalla" width="100%"/></a>
