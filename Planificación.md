@@ -411,7 +411,9 @@ A 30/11/2026 ya están integrados en `develop` el CU12 (28/11), el CU28 y el CU2
 | Release 3 | `v0.3.0` | lunes 14/12/2026 (CU08, CU09, CU22, CU37 y CU38) | **sábado 12/12/2026** | Los siete CU que no entraron en la `v0.2.0`, el CU22 (#240), el CU08 (#243 y #244) y el cliente web adaptable (D-52, #241 y #242). La rama `release/0.3.0` la crea Óscar |
 | Entrega final | `v1.0.0` | 15/12/2026 | **domingo 13/12/2026 o, como muy tarde, lunes 14/12/2026** | El CU09, el CU37 y el CU38, con la iteración N (integración, pruebas y documentación). Se entrega el 15/12/2026 |
 
-### Responsables y fecha de fin de la Release 3
+**Versiones.** La `v0.3.0` sale con el `servidor` y el `cliente-web` en `1.36.0`. Las notas de la release en GitHub listan los CU que lleva y la versión de cada módulo. Después, como pide la D-30, la release vuelve a `develop` y el producto (pom padre) pasa a `1.0.0-SNAPSHOT`, porque la siguiente release es la de la entrega.
+
+### Responsables y fecha de fin de los CU de la Release 3 del plan original
 
 Cada CU lo hace la persona asignada en su issue (acta nº 07, D01).
 
@@ -425,21 +427,19 @@ Cada CU lo hace la persona asignada en su issue (acta nº 07, D01).
 
 ### Lo que queda por corregir antes de la entrega
 
-Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Al corregir cada punto se marca aquí con la fecha.
+Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Antes de publicar el plan ya se corrigieron la fila del CU22 en [Iteraciones (PUD)](Iteraciones-(PUD)) (Óscar) y el acta nº 07, con la PR #244 y las decisiones D-28 y D-29 del periodo (Pablo Santillana). Al corregir cada punto se marca aquí con la fecha.
 
 | # | Qué falta | Dónde | Responsable | Para |
 |---|---|---|---|---|
-| 1 | Fila del CU22: sigue como «PR abierto» y se integró el 12/12 (#240) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Óscar | `v0.3.0` |
-| 2 | Pasar el motivo del retraso del CU30 a la tabla de motivos de la Release 2 (ahora está en la fila de la iteración) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Pablo Menchén | `v0.3.0` |
-| 3 | Confirmar el motivo del retraso del CU33 y del CU15 (siguen «pendiente de confirmar») | [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones) | Ángel | 13/12 |
-| 4 | Cerrar las issues ya integradas del CU05 (#62, #85 y #86) y del CU34 (#144 y #145), y la #60 del CU03, que además sigue con «vX.Y.Z» en el título | Issues | Ángel y Diego | 13/12 |
-| 5 | Pasar las issues del CU09 (#43, #93 y #94) a Diego | Issues | Diego | 13/12 |
-| 6 | Poner la versión en el título de las issues del CU09, el CU37 y el CU38 al terminarlos | Issues | Responsable de cada CU | `v1.0.0` |
-| 7 | Tablas de casos de prueba del CU09, el CU37 y el CU38 | [Casos de prueba](Casos-de-prueba) | Responsable de cada CU | `v1.0.0` |
-| 8 | Diagramas de análisis y diseño: solo los tienen 11 CU (CU04, CU05, CU16, CU18, CU19, CU25, CU28, CU29, CU31, CU35 y CU36) | [Diagramas de análisis y diseño](Diagramas-de-análisis-y-diseño) | Equipo | `v1.0.0` |
-| 9 | Volver a medir el RNF-03 con las pantallas de los CU integrados después del CU36 (CU22, CU08, CU09, CU37 y CU38) | [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Carla | `v1.0.0` |
-| 10 | Acta nº 07: añadir la PR #244 a lo integrado y la D-28 y la D-29 a las decisiones del periodo | [Acta de reuniones](Acta-de-reuniones) | Pablo Santillana | `v0.3.0` |
-| 11 | Autoevaluación de los seis miembros (todas siguen «pendiente») | [Autoevaluación y experiencia](Autoevaluación-y-experiencia) | Todos | 14/12 |
-| 12 | Horas de cada CU en el Excel | Excel de horas | Todos | 14/12 |
+| 1 | Pasar el motivo del retraso del CU30 a la tabla de motivos de la Release 2 (ahora está en la fila de la iteración) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Pablo Menchén | `v0.3.0` |
+| 2 | Confirmar el motivo del retraso del CU33 y del CU15 (siguen «pendiente de confirmar») | [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones) | Ángel | 13/12 |
+| 3 | Cerrar las issues ya integradas del CU05 (#62, #85 y #86) y del CU34 (#144 y #145), y la #60 del CU03, que además sigue con «vX.Y.Z» en el título | Issues | Ángel y Diego | 13/12 |
+| 4 | Pasar las issues del CU09 (#43, #93 y #94) a Diego | Issues | Diego | 13/12 |
+| 5 | Poner la versión en el título de las issues del CU09, el CU37 y el CU38 al terminarlos | Issues | Responsable de cada CU | `v1.0.0` |
+| 6 | Tablas de casos de prueba del CU09, el CU37 y el CU38 | [Casos de prueba](Casos-de-prueba) | Responsable de cada CU | `v1.0.0` |
+| 7 | Diagramas de análisis y diseño: solo los tienen 9 CU (CU04, CU05, CU16, CU18, CU19, CU25, CU29, CU31 y CU35, PR #239) | [Diagramas de análisis y diseño](Diagramas-de-análisis-y-diseño) | Equipo | `v1.0.0` |
+| 8 | Volver a medir el RNF-03 con las pantallas de los CU integrados después del CU36 (CU22, CU08, CU09, CU37 y CU38) | [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Carla | `v1.0.0` |
+| 9 | Autoevaluación de los seis miembros (todas siguen «pendiente») | [Autoevaluación y experiencia](Autoevaluación-y-experiencia) | Todos | 14/12 |
+| 10 | Horas de cada CU en el Excel | Excel de horas | Todos | 14/12 |
 
 **Cómo se sigue:** igual que en el Plan v3. Al integrar cada CU se apunta su fin real, su versión y su release en [Iteraciones (PUD)](Iteraciones-(PUD)). Si una fecha del Plan v4 deja de ser viable, se decide en reunión, se registra en `DECISIONS.md` y se publica una nueva versión del plan, sin borrar las anteriores.

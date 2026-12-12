@@ -68,10 +68,10 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
 | It34 | CU08 Comunicar incidencias | 03/12 | 11/12 | 03/12 | lun 14/12 (R3) | ✅ 12/12 | +9 días (2 días antes que el Plan v3) | servidor y cliente-web 1.36.0 | R3 en el plan; entra en la `v0.3.0` (Plan v4). Responsable real: Carla (acta nº 07, D01) | #243 · límite conocido de la D-53 #244 |
-| It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
+| It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
 | It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | 10/12 | 04/12 | lun 14/12 (R3) | ✅ 12/12 | +8 días (2 días antes que el Plan v3) | servidor y cliente-web 1.35.0 | R3 en el plan; entra en la `v0.3.0` (Plan v4) | #240 |
-| It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
-| It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | **R3** (cierre) | — |
+| It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
+| It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | **R3** (cierre) en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
 
 > Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `DECISIONS.md` y se publican en una **nueva versión del plan**, sin borrar la original. Desde el 30/11/2026 la columna **Fin replanificado (Plan v3)** recoge las fechas nuevas ([Plan v3](Planificación#10-plan-v3-replanificación-del-30112026), D-31); el fin previsto original no se toca.
 
