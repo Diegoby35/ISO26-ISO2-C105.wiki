@@ -295,6 +295,7 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | 12/12 | Óscar | CU22 - Estadísticas de solicitudes del médico (`1.35.0`), después del #242 | #240 |
 | 12/12 | Carla | CU08 - Comunicar incidencias (`1.36.0`, D-53), después del #240, y límite conocido de la D-53 (avisar a Admisión antes de guardar la incidencia) | #243, #244 |
 | 12/12 | Carla | D-54: Plan v4 (release `v0.3.0` y reparto real de la Release 3) | #245 |
+| 12/12 | Óscar | Diagramas de análisis y diseño del CU36 (Visual Paradigm) | #246 |
 
 **Cerrados sin integrar:** #205 (sustituido por el #206), #219 (duplicado del #218), #225 (primer intento de la `v0.2.0`, sustituido por el #228) y #231 (`main` → `develop`, no hacía falta tras el #230).
 
