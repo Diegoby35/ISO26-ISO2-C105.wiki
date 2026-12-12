@@ -294,12 +294,13 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | 12/12 | Carla | Corrección de la D-52 (CU32 y medición con el CU36), aprobada por Óscar | #242 |
 | 12/12 | Óscar | CU22 - Estadísticas de solicitudes del médico (`1.35.0`), después del #242 | #240 |
 | 12/12 | Carla | CU08 - Comunicar incidencias (`1.36.0`, D-53), después del #240, y límite conocido de la D-53 (avisar a Admisión antes de guardar la incidencia) | #243, #244 |
+| 12/12 | Carla | D-54: Plan v4 (release `v0.3.0` y reparto real de la Release 3) | #245 |
 
 **Cerrados sin integrar:** #205 (sustituido por el #206), #219 (duplicado del #218), #225 (primer intento de la `v0.2.0`, sustituido por el #228) y #231 (`main` → `develop`, no hacía falta tras el #230).
 
-**Abiertos a 12/12/2026:** ningún CU. Con el #243 y el #244 integrados, todo lo previsto para la `v0.3.0` está en `develop`. Queda abierto el #245 (Carla), con la D-54 y el Plan v4 (punto 6).
+**Abiertos a 12/12/2026:** ninguno. Con el #243, el #244 y el #245 integrados, todo lo previsto para la `v0.3.0` está en `develop`.
 
-**Decisiones de diseño registradas en el periodo:** la D-28, la D-29 y de la D-32 a la D-53 de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md): una por cada CU integrado (la D-28 del CU12 y la D-29 del CU28, que el acta nº 06 no nombra), más la D-33 (cuentas de autor) y la D-52 (cliente móvil). La D-30 y la D-31 ya se recogieron en el acta nº 06. La D-53 es la del CU08 (#243) y la D-54 queda reservada para el Plan v4 (punto 6). Las decisiones del CU09, el CU37 y el CU38 se reservan a partir de la D-55, junto con su versión, al empezar cada CU (acta nº 06, D03).
+**Decisiones de diseño registradas en el periodo:** la D-28, la D-29 y de la D-32 a la D-54 de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md): una por cada CU integrado (la D-28 del CU12 y la D-29 del CU28, que el acta nº 06 no nombra), más la D-33 (cuentas de autor), la D-52 (cliente móvil) y la D-54 (Plan v4). La D-30 y la D-31 ya se recogieron en el acta nº 06. La D-53 es la del CU08 (#243) y la D-54, la del Plan v4 (#245, punto 6). Las decisiones del CU09, el CU37 y el CU38 se reservan a partir de la D-55, junto con su versión, al empezar cada CU (acta nº 06, D03).
 
 ### 2. Releases
 
@@ -342,7 +343,7 @@ Al revisar la planificación se vio que el responsable de varios CU de la Releas
 
 - **Release `v0.3.0`, 12/12/2026:** el #240 y el #243 ya están integrados, así que se hace ese mismo día. Lleva los siete CU que no entraron en la `v0.2.0`, el CU22, el CU08 y la D-52. Crea la rama `release/0.3.0` Óscar.
 - **Última release, 13/12/2026 o, como muy tarde, el 14/12/2026:** cuando estén integrados el CU09, el CU37 y el CU38. Es la `v1.0.0` que se entrega el 15/12/2026, con la iteración N (integración, pruebas y documentación).
-- El Plan v4 se publica en la Planificación (apartado 12) y en la decisión D-54, sin borrar los planes anteriores.
+- El Plan v4 se publica en la Planificación (apartado 12) y en la decisión D-54 (#245), sin borrar los planes anteriores.
 
 ### 7. Decisiones
 
@@ -358,7 +359,6 @@ Al revisar la planificación se vio que el responsable de varios CU de la Releas
 | Tarea | Responsable | Fecha límite |
 | :--- | :--- | :--- |
 | Añadir lo del CU08 en la wiki (Iteraciones, casos de prueba, Calidad e issues) | Carla | 12/12/2026 |
-| Publicar el Plan v4 (D-54 y apartado 12 de la Planificación) | Carla | 12/12/2026 |
 | Crear la rama `release/0.3.0` y publicar la `v0.3.0` | Óscar | 12/12/2026 |
 | Actualizar la fila del CU36 en Iteraciones (integrado el 11/12, PR #238) | Ángel | 12/12/2026 |
 | Pasar el motivo del retraso del CU30 a la tabla de desviaciones de Iteraciones (ahora está en la fila de la iteración) | Pablo Menchén | 12/12/2026 |
