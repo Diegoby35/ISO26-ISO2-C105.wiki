@@ -26,7 +26,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU05 | Ángel | ✅ [Ver tablas](#cu05--recepción-de-notificaciones-y-recordatorios-de-citas) |
 | CU06 | Carla | ✅ [Ver tablas](#cu06--notificación-de-disponibilidad-de-informes) |
 | CU07 | Pablo S. | ✅ [Ver tablas](#cu07--consulta-del-historial-de-pruebas-realizadas) |
-| CU08 | Carla | Pendiente |
+| CU08 | Carla | ✅ [Ver tablas](#cu08--comunicar-incidencias) |
 | CU09 | Ángel | Pendiente |
 | CU10 | Óscar | ✅ [Ver tablas](#cu10--acceso-a-información-sobre-pruebas-de-seguimiento-y-revisiones-periódicas) |
 | CU11 | Óscar | ✅ [Ver tablas](#cu11--solicitud-de-pruebas-diagnósticas) |
@@ -453,6 +453,81 @@ Reloj fijo en el test: 10/12/2026 9:30. Un informe está **disponible** cuando s
 | C6 | V1 | **NV7** | | | `SecurityException` (mismo mensaje que C5) | `Acceso#pruebaAjenaOInexistente` |
 | C7 | V1 | V2 | **NV8** | V4 | `IllegalArgumentException` | `Detalle#noEsPrueba` |
 | C8 | V1 | V2 | V3 | **NV9/NV10/NV11** | `IllegalStateException` | `Detalle#noRealizada` |
+
+---
+
+## CU08 · Comunicar incidencias
+
+`paciente/incidencias/ComunicacionIncidenciasServiceTest` · operaciones `consultarIncidencias(idPaciente)` y `comunicarIncidencia(idPaciente, datos)` (paciente)
+`administracion/incidencias/GestionIncidenciasPacienteServiceTest` · operaciones `consultarIncidencias(idAdministrativo)` y `cerrarIncidencia(idAdministrativo, datos)` (Admisión)
+
+Reloj fijo en los dos tests: 11/12/2026 10:00. El aviso a Admisión se simula con un doble de prueba que se puede hacer fallar (D-53).
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idPaciente` | V1: paciente identificado (`PAC-1`) | NV1: `null`, vacío o en blanco · NV2: no es paciente (`MED-1`) · NV3: inexistente (`PAC-99`) |
+| `datos` | V2: con todos los campos | NV4: `null` |
+| `idCita` | V3: cita suya, en cualquier estado | NV5: `null`, vacío o en blanco · NV6: de otro paciente · NV7: inexistente |
+| `tipo` | V4: cualquiera del catálogo (`RETRASO`, `ATENCION`, `INFORMACION`, `INSTALACIONES`, `OTRA`) | NV8: `null` |
+| `descripcion` | V5: de 1 a 1.000 caracteres sin contar los espacios de los extremos | NV9: `null`, vacía o en blanco · NV10: más de 1.000 caracteres |
+| `claveEnvio` | V6: identificador nuevo | NV11: `null`, vacío o en blanco · NV12: ya usado |
+| `idAdministrativo` | V7: personal de Admisión (`ADMVO-1`) | NV13: `null`, vacío, paciente (`PAC-1`) o médico (`MED-1`) |
+| `idIncidencia` (cerrar) | V8: incidencia abierta | NV14: `null`, vacío o en blanco · NV15: inexistente · NV16: ya cerrada |
+| `respuesta` (cerrar) | V9: de 1 a 500 caracteres | NV17: `null`, vacía o en blanco · NV18: más de 500 caracteres |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `descripcion` | 1.000 caracteres con espacios a los lados | Se acepta y se guarda sin los espacios (1.000) | `#descripcionLimite` |
+| `descripcion` | 1.001 caracteres | `IllegalArgumentException` | `#descripcionLarga` |
+| `respuesta` | 500 caracteres / 501 caracteres | Se cierra / `IllegalArgumentException` | `#respuestaLimite` |
+| Incidencias en la bandeja de Admisión | Ninguna | Bandeja vacía, no error | `#vacia` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| El mismo formulario enviado dos veces (doble clic) | `IllegalStateException` y no se avisa otra vez | `#dobleEnvio` |
+| Dos incidencias iguales con formularios distintos | Se comunican y se avisan las dos | `#dosIguales` |
+| El aviso a Admisión falla | No se guarda y el mismo formulario sirve para reintentar | `#avisoFalla` |
+| Guardar falla después del aviso | Se relanza el error y se libera el identificador de envío | `#guardarFalla` |
+| Cita de otro paciente frente a cita inexistente | El mismo `SecurityException`, sin avisar a Admisión (D-39) | `#citaAjena` |
+| La cita ya no está en el sistema | La incidencia se muestra sin fecha (paciente) o sin fecha ni tipo de cita (Admisión) | `#citaDesaparecida`, `#sinCita` |
+| Usuario sin permiso | Se rechaza antes de mirar los datos | `#noPaciente`, `#noAdministrativo` |
+| Cerrar una incidencia ya cerrada | `IllegalStateException` y no cambia la respuesta | `#yaCerrada` |
+| Cada consulta del formulario | Un identificador de envío distinto | `#claveNueva` |
+
+### Combinación
+
+| Caso | `idPaciente` | `idCita` | `tipo` | `descripcion` | `claveEnvio` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | V5 | V6 | Incidencia abierta, con la fecha del servidor, y aviso a Admisión sin la descripción | `#comunica` |
+| C2 | V1 | V3 (cada estado) | V4 | V5 | V6 | Se comunica | `#cualquierEstado` |
+| C3 | V1 | V3 | V4 (cada tipo) | V5 | V6 | Se comunica | `#cadaTipo` |
+| C4 | **NV1/NV2/NV3** | — | — | — | — | `SecurityException` | `#noPaciente` |
+| C5 | V1 | **NV4** (sin datos) | — | — | — | `IllegalArgumentException` | `#sinDatos` |
+| C6 | V1 | **NV5** | V4 | V5 | V6 | `IllegalArgumentException` | `#sinCita` |
+| C7 | V1 | **NV6/NV7** | V4 | V5 | V6 | `SecurityException` | `#citaAjena` |
+| C8 | V1 | V3 | **NV8** | V5 | V6 | `IllegalArgumentException` | `#sinTipo` |
+| C9 | V1 | V3 | V4 | **NV9** | V6 | `IllegalArgumentException` | `#sinDescripcion` |
+| C10 | V1 | V3 | V4 | **NV10** | V6 | `IllegalArgumentException` | `#descripcionLarga` |
+| C11 | V1 | V3 | V4 | V5 | **NV11** | `IllegalArgumentException` | `#sinClave` |
+| C12 | V1 | V3 | V4 | V5 | **NV12** | `IllegalStateException` | `#dobleEnvio` |
+
+| Caso | `idAdministrativo` | `idIncidencia` | `respuesta` | Resultado esperado | Test |
+|---|---|---|---|---|---|
+| C13 | V7 | — | — | Abiertas de la más antigua a la más reciente, con la descripción, el paciente y la cita | `#abiertas` |
+| C14 | V7 | V8 | V9 | Queda cerrada con la respuesta, quién y cuándo; el paciente la ve con su estado | `#cierra`, `#verEstado` |
+| C15 | **NV13** | — | — | `SecurityException` | `#noAdministrativo` |
+| C16 | V7 | — (sin datos) | — | `IllegalArgumentException` | `#sinDatos` |
+| C17 | V7 | **NV14** | V9 | `IllegalArgumentException` | `#sinIncidencia` |
+| C18 | V7 | **NV15** | V9 | `IllegalArgumentException` | `#noExiste` |
+| C19 | V7 | **NV16** | V9 | `IllegalStateException` | `#yaCerrada` |
+| C20 | V7 | V8 | **NV17** | `IllegalArgumentException` | `#sinRespuesta` |
+| C21 | V7 | V8 | **NV18** | `IllegalArgumentException` | `#respuestaLimite` |
 
 ---
 

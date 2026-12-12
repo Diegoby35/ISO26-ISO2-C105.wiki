@@ -67,7 +67,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 
 | Iteración | Caso de uso | Inicio previsto | Inicio real | Fin previsto | Fin replanificado (Plan v3) | Fin real | Desviación | Versión del módulo | Release | PR |
 |---|---|---|---|---|---|---|---|---|---|---|
-| It34 | CU08 Comunicar incidencias | 03/12 | — | 03/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
+| It34 | CU08 Comunicar incidencias | 03/12 | 11/12 | 03/12 | lun 14/12 (R3) | ✅ 12/12 | +9 días (2 días antes que el Plan v3) | servidor y cliente-web 1.36.0 | R3 en el plan; entra en la `v0.3.0` (Plan v4). Responsable real: Carla (acta nº 07, D01) | #243 · límite conocido de la D-53 #244 |
 | It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |
 | It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | 10/12 | 04/12 | lun 14/12 (R3) | 🔍 PR abierto | — | servidor y cliente-web 1.35.0 (reservada) | R3 | #240 |
 | It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 | — |

@@ -71,6 +71,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-51 y versión `1.35.0` | CU22 - Estadísticas de solicitudes del médico (Óscar), PR #240 | Usadas el 10/12/2026: la D-48/`1.32.0` es del CU03 (#235), la D-49/`1.33.0` del CU06 (#237) y la D-50/`1.34.0` del CU36 (#238). Integrada el 12/12/2026 ([PR #240](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/240)) |
 | D-52 y `cliente-web` `1.33.1` (PATCH) | Cliente web adaptable y retirada del cliente móvil (Carla), PR #241 | Usadas el 10/12/2026: la D-51 ya la tenía el CU22. Es una corrección, así que solo sube el PATCH del `cliente-web`. Integrada el 11/12/2026; la corrección de textos de la [PR #242](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/242) sube a `1.34.1` |
 | D-53 y versión `1.36.0` | CU08 - Comunicar incidencias (Carla), PR #243 | Reservadas el 11/12/2026: la D-51 y la `1.35.0` son del CU22 (PR #240) y la D-52 del cliente web adaptable. Integrada el 12/12/2026 ([PR #243](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/243)); el límite conocido del aviso se documentó en la [PR #244](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/244), sin cambiar la versión |
+| D-54 (sin versión) | Plan v4: release `v0.3.0` y reparto real de la Release 3 (Carla), rama `feature/plan-v4` | Reservada el 12/12/2026 en el acta nº 07. Es de planificación, como la D-31, así que no cambia la versión de ningún módulo |
 
 ## Cómo se registra una decisión
 

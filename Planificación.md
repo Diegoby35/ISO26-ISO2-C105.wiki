@@ -7,6 +7,8 @@ Planificación del Sistema Integral de Gestión de Radiodiagnóstico e Imagen M�
 > **Plan v3 (30/11/2026):** las iteraciones pendientes se han replanificado (D-31). Las fechas de esta página son las del **plan original y no se modifican**; las nuevas están en el [apartado 10. Plan v3](#10-plan-v3-replanificación-del-30112026).
 >
 > **Cambio de alcance (10/12/2026, D-52):** no se hace cliente móvil. Los CU del paciente se usan desde el móvil y la tableta con el cliente web adaptable (RNF-03) y el módulo `cliente-movil` se retiró del repositorio el 11/12/2026. Lo que dice esta página sobre el `cliente-movil` es el plan original y **se mantiene sin cambios**; el cambio está en el [apartado 11](#11-cambio-de-alcance-cliente-móvil-10122026-d-52).
+>
+> **Plan v4 (12/12/2026, D-54):** se añade la release `v0.3.0` el 12/12, la `v1.0.0` pasa al 13/12 o al 14/12 y la Release 3 se reparte según las issues. Incluye la lista de lo que queda por corregir antes de la entrega: [apartado 12. Plan v4](#12-plan-v4-replanificación-del-12122026).
 
 ---
 
@@ -389,3 +391,55 @@ A 30/11/2026 ya están integrados en `develop` el CU12 (28/11), el CU28 y el CU2
 - No cambia el número de CU ni sus fechas: los CU del paciente ya se estaban haciendo en el cliente web (D-17 y D-41).
 - Las versiones del `cliente-movil` del apartado 9 dejan de usarse; el `servidor` y el `cliente-web` siguen su numeración.
 - La comprobación del RNF-03 (anchos de 360 a 1920 px) está en [Calidad (ISO 25010)](Calidad-(ISO-25010)).
+
+---
+
+## 12. Plan v4 (replanificación del 12/12/2026)
+
+> **Versión 4 del plan.** Se añade el 12/12/2026 **sin cambiar nada de lo anterior**: el plan original, el [Plan v3](#10-plan-v3-replanificación-del-30112026) y el [cambio de alcance del cliente móvil](#11-cambio-de-alcance-cliente-móvil-10122026-d-52) siguen como estaban. Decisión: **D-54** de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md), recogida en el [Acta nº 07](Acta-de-reuniones#acta-de-reunión-nº-07--seguimiento-de-la-release-2-cambio-de-alcance-y-plan-v4) (D01 y D02). Seguimiento real: [Iteraciones (PUD)](Iteraciones-(PUD)).
+
+**Por qué.**
+
+- En una revisión en clase, la profesora indicó que deberíamos haber hecho más releases. No se puede rehacer lo ya publicado, así que se añade una release más antes de la entrega.
+- La `v0.2.0` se publicó el 08/12/2026 sin siete CU de la Release 2 (CU02, CU03, CU06, CU10, CU30, CU31 y CU36). Ya están integrados en `develop`, pero no estaban en ninguna release.
+- El Plan v3 no repartía los CU de la Release 3, y el responsable de varios de ellos no coincidía con el de sus issues.
+
+### Releases: Plan v3 y Plan v4
+
+| Release | Versión | Plan v3 | Plan v4 | Qué lleva |
+|---|---|---|---|---|
+| Release 3 | `v0.3.0` | lunes 14/12/2026 (CU08, CU09, CU22, CU37 y CU38) | **sábado 12/12/2026** | Los siete CU que no entraron en la `v0.2.0`, el CU22 (#240), el CU08 (#243 y #244) y el cliente web adaptable (D-52, #241 y #242). La rama `release/0.3.0` la crea Óscar |
+| Entrega final | `v1.0.0` | 15/12/2026 | **domingo 13/12/2026 o, como muy tarde, lunes 14/12/2026** | El CU09, el CU37 y el CU38, con la iteración N (integración, pruebas y documentación). Se entrega el 15/12/2026 |
+
+### Responsables y fecha de fin de la Release 3
+
+Cada CU lo hace la persona asignada en su issue (acta nº 07, D01).
+
+| CU | Plan original | Responsable real | Fin (Plan v4) | Estado a 12/12/2026 |
+|---|---|---|---|---|
+| CU08 - Comunicar incidencias | Diego | Carla | — | ✅ Integrado el 12/12 (#243 y #244, `1.36.0`) |
+| CU22 - Estadísticas de solicitudes del médico | Pablo Santillana | Óscar | — | ✅ Integrado el 12/12 (#240, `1.35.0`) |
+| CU09 - Encuestas de satisfacción | Diego (issue asignada a Ángel) | Diego | domingo 13/12 | ⏳ Pendiente |
+| CU37 - Estadísticas globales del servicio | Pablo Santillana | Pablo Menchén | domingo 13/12 | ⏳ Pendiente |
+| CU38 - Reportes de uso del sistema | Pablo Santillana | Pablo Santillana | domingo 13/12 | ⏳ Pendiente |
+
+### Lo que queda por corregir antes de la entrega
+
+Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Al corregir cada punto se marca aquí con la fecha.
+
+| # | Qué falta | Dónde | Responsable | Para |
+|---|---|---|---|---|
+| 1 | Fila del CU22: sigue como «PR abierto» y se integró el 12/12 (#240) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Óscar | `v0.3.0` |
+| 2 | Pasar el motivo del retraso del CU30 a la tabla de motivos de la Release 2 (ahora está en la fila de la iteración) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Pablo Menchén | `v0.3.0` |
+| 3 | Confirmar el motivo del retraso del CU33 y del CU15 (siguen «pendiente de confirmar») | [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones) | Ángel | 13/12 |
+| 4 | Cerrar las issues ya integradas del CU05 (#62, #85 y #86) y del CU34 (#144 y #145), y la #60 del CU03, que además sigue con «vX.Y.Z» en el título | Issues | Ángel y Diego | 13/12 |
+| 5 | Pasar las issues del CU09 (#43, #93 y #94) a Diego | Issues | Diego | 13/12 |
+| 6 | Poner la versión en el título de las issues del CU09, el CU37 y el CU38 al terminarlos | Issues | Responsable de cada CU | `v1.0.0` |
+| 7 | Tablas de casos de prueba del CU09, el CU37 y el CU38 | [Casos de prueba](Casos-de-prueba) | Responsable de cada CU | `v1.0.0` |
+| 8 | Diagramas de análisis y diseño: solo los tienen 11 CU (CU04, CU05, CU16, CU18, CU19, CU25, CU28, CU29, CU31, CU35 y CU36) | [Diagramas de análisis y diseño](Diagramas-de-análisis-y-diseño) | Equipo | `v1.0.0` |
+| 9 | Volver a medir el RNF-03 con las pantallas de los CU integrados después del CU36 (CU22, CU08, CU09, CU37 y CU38) | [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Carla | `v1.0.0` |
+| 10 | Acta nº 07: añadir la PR #244 a lo integrado y la D-28 y la D-29 a las decisiones del periodo | [Acta de reuniones](Acta-de-reuniones) | Pablo Santillana | `v0.3.0` |
+| 11 | Autoevaluación de los seis miembros (todas siguen «pendiente») | [Autoevaluación y experiencia](Autoevaluación-y-experiencia) | Todos | 14/12 |
+| 12 | Horas de cada CU en el Excel | Excel de horas | Todos | 14/12 |
+
+**Cómo se sigue:** igual que en el Plan v3. Al integrar cada CU se apunta su fin real, su versión y su release en [Iteraciones (PUD)](Iteraciones-(PUD)). Si una fecha del Plan v4 deja de ser viable, se decide en reunión, se registra en `DECISIONS.md` y se publica una nueva versión del plan, sin borrar las anteriores.
