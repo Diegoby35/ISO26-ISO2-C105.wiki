@@ -218,14 +218,14 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | It1 | CU33 | 03/11 | 17/11 | +14 d | C1 y C3: empezó el 14/11, en cuanto hubo estructura Maven, y se integró el 17/11 con la parte del cliente. *(pendiente de confirmar por su responsable)* |
 | It2 | CU32 | 04/11 | 23/11 | +19 d | C4: reutiliza el control de acceso del administrador del CU35 (`IControlAccesoAdministrador`, D-25), integrado el 23/11, y aplica el horario de citación al CU25 (16/11). |
-| It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. *(pendiente de confirmar por su responsable)* |
+| It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. *Confirmado por Pablo Santillana el 12/12.* |
 | It4 | CU23 | 06/11 | 25/11 | +19 d | C4: el primer PR (#180) se cerró por conflictos con `develop` y hubo que rehacerlo (#191 y #192), con la ficha del paciente auditable. |
 | It5 | CU25 | 09/11 | 16/11 | +7 d | C1: empezó el 14/11, al tener la estructura Maven. El retraso en el mergeo de este CU se debió a que aún quedaba por decidir como iba a estar diseñado el frontend (cliente) ni como iba a ser la comunicación cliente-servidor |
 | It6 | CU27 | 10/11 | 24/11 | +14 d | La agenda diaria es un modelo propio, distinto de las agendas del CU16 y del CU17, según la D-24. Hubo que plantear un nuevo sistema de agendas, además después de ser terminado esta agenda no estaba  correctamente vinculada al resto del sistema y hubo que realizar modificaciones en ese aspecto asi como rehacer los test con nuevos casos y valores de prueba |
 | It7 | CU11 | 11/11 | 16/11 | +5 d | C1: empezó el 14/11, al tener la estructura Maven. Además, el responsable no pudo avanzar antes por el límite de uso de la herramienta de IA (tokens). *Confirmado por Óscar el 30/11.* |
 | It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. Además, el responsable no pudo dedicarle tiempo antes por la preparación de un examen parcial de otra asignatura. *Confirmado por Óscar el 30/11.* |
 | It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). *(pendiente de confirmar por su responsable)* |
-| It10 | CU16 | 12/11 | 17/11 | +5 d | C1 y C3. *(pendiente de confirmar por su responsable)* |
+| It10 | CU16 | 12/11 | 17/11 | +5 d | C1 y C3. *Confirmado por Pablo Santillana el 12/12.* |
 | It11 | CU17 | 13/11 | 18/11 | +5 d | C1, C3 y C4: empezó el 17/11, el día en que se cerró la estrategia del cliente web (D-17) y se integró el CU16 (#174), cuyas agendas consulta el CU17. *Confirmado por Carla el 30/11.* |
 | It12 | CU20 | 13/11 | 23/11 | +10 d | C4: dependía de los cambios acordados en el CU25 y en el modelo común `Cita`. Además, CU17, CU20 y CU18 los hizo la misma responsable, uno detrás de otro: el CU20 empezó el 21/11, después de terminar el CU17. *Confirmado por Carla el 30/11.* |
 | It13 | CU18 | 16/11 | 23/11 | +7 d | C4: el informe se hace sobre una prueba ya realizada (CU20, integrado el mismo 23/11). *Confirmado por Carla el 30/11.* |
@@ -242,3 +242,136 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | :--- | :--- | :--- | :--- |
 | Confirmar o corregir el motivo del retraso de sus CU en esta acta | Responsable de cada CU | 02/12/2026 | — |
 | Publicar el Plan v3 en la wiki manteniendo el plan original visible (D-31) | Por asignar | 02/12/2026 | — |
+
+---
+
+# Acta de reunión nº 07 — Seguimiento de la Release 2, cambio de alcance y Plan v4
+
+**Fecha:** 12/12/2026 · **Tipo:** registro de seguimiento antes de la release `v0.3.0`, preparado a partir de los acuerdos del grupo del equipo, del historial del repositorio y de la wiki.
+**Redacta el acta:** Pablo Santillana (secretario), con un primer borrador de Carla. Publicada el 12/12/2026.
+**Periodo que recoge:** desde el acta nº 06 (seguimiento del 24/11/2026, publicada el 30/11/2026, que llega hasta las integraciones del 25/11) hasta el 12/12/2026.
+
+## Orden del día
+
+1. Estado de los casos de uso y de los Pull Requests integrados en `develop` desde el acta nº 06.
+2. Releases: la `v0.1.0` rehecha, la `v0.2.0` y la indicación de la profesora de hacer más releases.
+3. Desviaciones de las iteraciones de la Release 2 sobre el Plan v3.
+4. Cambio de alcance: se retira el cliente móvil (D-52).
+5. Cambios de responsable de los CU de la Release 3.
+6. Plan v4: releases que quedan hasta la entrega del 15/12.
+7. Parte de testing y tareas pendientes.
+
+## Desarrollo y decisiones
+
+### 1. Trabajo integrado desde el acta nº 06
+
+| Fecha | Responsable | Qué se ha integrado | PR |
+| :--- | :--- | :--- | :--- |
+| 27/11 | Óscar | Paso de `develop` a `main` para cerrar la Release 1 ("Release MVP") | #199 |
+| 27/11 – 28/11 | Carla | JaCoCo para la compilación por debajo del 75 %, `hotfix/1.13.0` (versión del CU15, etiqueta `v1.13.0`) y su vuelta a `develop` | #201, #202, #203 |
+| 28/11 | Óscar | CU12 - Prescripción de pruebas de seguimiento | #200 |
+| 30/11 | Óscar | D-30, plantilla de PR y comprobación de la rama que va a `main`; release `v0.1.0` | #206, #207 |
+| 30/11 | Diego | Vuelta de la `v0.1.0` a `develop`, D-33 (cuentas de autor y `.mailmap`), D-31 y acta nº 06 | #209, #210, #213 |
+| 30/11 | Pablo Menchén | CU28 - Lista de espera; archivos locales del `.gitignore`; grafo de conocimientos y `agents.md` | #204, #211, #212 |
+| 30/11 | Pablo Santillana | CU26 - Cancelación de una cita | #208 |
+| 01/12 | Óscar | CU13 - Citas de seguimiento automáticas | #214 |
+| 02/12 | Carla | CU21 - Registro de incidencias de la prueba | #215 |
+| 07/12 | Diego | CU24 - Baja de un paciente (modelo compartido y CU) | #220, #221 |
+| 07/12 | Pablo Santillana | CU07 - Historial de pruebas y CU04 - Solicitud de cancelación | #222, #223 |
+| 07/12 | Pablo Menchén | CU29 - Prioridades en la lista de espera | #217 |
+| 07/12 | Ángel | CU34 - Auditoría de actividades | #218 |
+| 08/12 | Ángel | CU05 - Notificaciones y recordatorios, y su corrección | #216, #226 |
+| 08/12 | Diego | CU01 - Consulta de citas programadas | #224 |
+| 08/12 | Carla | CU19 - Consulta de informes e imágenes; release `v0.2.0` y su vuelta a `develop` | #227, #228, #230 |
+| 08/12 | Óscar | CU10 - Pruebas de seguimiento y revisiones periódicas | #229 |
+| 09/12 | Diego | CU02 - Confirmación de citas | #232 |
+| 09/12 | Pablo Santillana | CU31 - Informes operativos | #233 |
+| 10/12 | Pablo Menchén | CU30 - Huecos en la agenda y su corrección | #234, #236 |
+| 10/12 | Diego | CU03 - Solicitud de cambio de citas | #235 |
+| 11/12 | Carla | CU06 - Disponibilidad de informes; cliente web adaptable y retirada del cliente móvil (D-52) | #237, #241 |
+| 11/12 | Ángel | CU36 - Integración con los sistemas hospitalarios | #238 |
+| 11/12 | Óscar | Diagramas de análisis y diseño de 9 CU (Visual Paradigm) | #239 |
+| 12/12 | Carla | Corrección de la D-52 (CU32 y medición con el CU36), aprobada por Óscar | #242 |
+| 12/12 | Óscar | CU22 - Estadísticas de solicitudes del médico (`1.35.0`), después del #242 | #240 |
+
+**Cerrados sin integrar:** #205 (sustituido por el #206), #219 (duplicado del #218), #225 (primer intento de la `v0.2.0`, sustituido por el #228) y #231 (`main` → `develop`, no hacía falta tras el #230).
+
+**Abierto a 12/12/2026:** CU08 (Carla, #243, `1.36.0` y D-53). Al actualizarlo con `develop` puede tener conflictos en los dos `pom.xml` (se deja la `1.36.0`) y en el README del cliente web (se mantienen las dos secciones).
+
+**Decisiones de diseño registradas en el periodo:** de la D-32 a la D-52 de [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md): una por cada CU integrado, más la D-33 (cuentas de autor) y la D-52 (cliente móvil). La D-53 está reservada para el CU08 y la D-54 para el Plan v4 (punto 6). Las decisiones del CU09, el CU37 y el CU38 se reservan a partir de la D-55, junto con su versión, al empezar cada CU (acta nº 06, D03).
+
+### 2. Releases
+
+- El 27/11/2026 se llevó `develop` a `main` para cerrar la Release 1 (#199) y se hizo el `hotfix/1.13.0` (#202). Como esa entrega no seguía el esquema de versiones, la Release 1 se rehízo y etiquetó como `v0.1.0` el 30/11/2026 (D-30, #207).
+- La Release 2 (`v0.2.0`) se publicó el 08/12/2026 (PR #228). El Plan v3 la fijaba el 11/12. Salió sin siete CU que todavía no estaban integrados: CU02, CU03, CU06, CU10, CU30, CU31 y CU36. Están en `develop` y entran en la siguiente release.
+- En una revisión en clase, la profesora indicó que deberíamos haber hecho más releases. Como ya teníamos muchos CU hechos, no se podía rehacer lo anterior. Por eso se cerró la `v0.2.0` sin esperar a todos sus CU, y ahora se hará una release más antes de la entrega final (punto 6).
+
+### 3. Desviaciones de la Release 2 sobre el Plan v3
+
+La fecha de fin real y el motivo de cada iteración están en [Iteraciones (PUD)](Iteraciones-(PUD)). Fuera de plazo respecto al Plan v3 quedaron:
+- CU01 (+7 días), CU05 (+8), CU02 (+6), CU04 (+5) y CU34 (+5);
+- CU19 (+4), CU29 (+4), CU07 (+3), CU21 (+2) y CU36 (+2);
+- CU03 (+1), CU06 (+1) y CU30 (+1).
+
+Terminaron en la fecha del Plan v3 o antes: CU12, CU13, CU10, CU24, CU26, CU28 y CU31.
+
+Las causas principales son el arrastre de la Release 1, el orden de trabajo de cada responsable y los conflictos entre PR que tocaban los mismos ficheros (`AplicacionClienteWeb`, `VistaInicioHtml`, `DECISIONS.md` y la versión de los `pom.xml`).
+
+### 4. Cambio de alcance: cliente móvil (D-52)
+
+El 10/12/2026 se decidió no desarrollar un cliente móvil nativo y usar el cliente web adaptable en el móvil y la tableta, que es lo prometido en el Trabajo de Teoría 1 (RNF-03). La profesora lo aprobó el mismo día.
+- El módulo `cliente-movil`, que solo tenía la estructura inicial, se retiró en el #241.
+- El #242 corrigió los textos de la decisión y repitió la medición con el CU36 integrado.
+
+Está en la [Planificación](Planificación) (apartado 11), sin cambiar el plan anterior.
+
+### 5. Cambios de responsable
+
+Al revisar la planificación se vio que el responsable de varios CU de la Release 3 no coincidía con el de las issues. Se acuerda que **cada CU lo hace la persona asignada en su issue**, y que Diego se queda el CU09, que estaba asignado a Ángel, para darle más tiempo.
+
+| CU | Responsable en el plan original | Responsable real |
+| :--- | :--- | :--- |
+| CU08 - Comunicar incidencias | Diego | Carla |
+| CU09 - Encuestas de satisfacción | Diego (issue asignada a Ángel) | Diego |
+| CU22 - Estadísticas de solicitudes del médico | Pablo Santillana | Óscar |
+| CU37 - Estadísticas globales del servicio | Pablo Santillana | Pablo Menchén |
+| CU38 - Reportes de uso del sistema | Pablo Santillana | Pablo Santillana |
+
+### 6. Plan v4
+
+- **Release `v0.3.0`, 12/12/2026:** cuando se integre el #243 (el #240 ya lo está). Lleva los siete CU que no entraron en la `v0.2.0`, el CU22, el CU08 y la D-52. Crea la rama `release/0.3.0` Óscar.
+- **Última release, 13/12/2026 o, como muy tarde, el 14/12/2026:** cuando estén integrados el CU09, el CU37 y el CU38. Es la `v1.0.0` que se entrega el 15/12/2026, con la iteración N (integración, pruebas y documentación).
+- El Plan v4 se publica en la Planificación (apartado 12) y en la decisión D-54, sin borrar los planes anteriores.
+
+### 7. Parte de testing
+
+Estado de los repositorios a 12/12/2026:
+- **Problema 1:** pasos 1 y 2 integrados. El paso 3 (pruebas JUnit, `hotfix 1.0.1`) está en los PR #6 (a `main`) y #7 (a `develop`), abiertos y sin integrar.
+- **Problema 2:** paso 1 integrado en `main` el 10/12 (PR #3); falta la etiqueta `v1.0.0`. Los pasos 2 y 3 están sin empezar.
+- **Problema 3:** pasos 1 (`v1.0.0`) y 3 (pruebas, integradas el 08/12) hechos. El documento del paso 2 (diseño de los casos de prueba) no está en el repositorio.
+
+| ID | Decisión | Justificación |
+| :--- | :--- | :--- |
+| **D01** | Cada CU de la Release 3 lo hace el responsable asignado en su issue; Diego se queda el CU09. | Que la planificación, las issues y el trabajo real coincidan (enunciado, coherencia entre plan, actas e issues). |
+| **D02** | Se publica el Plan v4: `v0.3.0` el 12/12 y la última release antes de la entrega, sin cambiar los planes anteriores (D-54). | Indicación de la profesora de hacer más releases, y lo que dice la D-31. |
+| **D03** | Se retira el cliente móvil y se usa el cliente web adaptable (D-52). | Aprobado por la profesora el 10/12/2026. |
+| **D04** | Los PR que tocan la versión se integran en el orden #242 → #240 → #243 (los dos primeros, ya integrados el 12/12). | Los números de versión reservados (`1.34.1`, `1.35.0` y `1.36.0`) no bajan. |
+
+## Tareas asignadas
+
+| Tarea | Responsable | Fecha límite |
+| :--- | :--- | :--- |
+| Integrar el #243 y añadir lo del CU08 en la wiki (Iteraciones, casos de prueba, Calidad e issues) | Carla | 12/12/2026 |
+| Publicar el Plan v4 (D-54 y apartado 12 de la Planificación) | Carla | 12/12/2026 |
+| Crear la rama `release/0.3.0` y publicar la `v0.3.0` | Óscar | 12/12/2026 |
+| Actualizar la fila del CU36 en Iteraciones (integrado el 11/12, PR #238) | Ángel | 12/12/2026 |
+| Pasar el motivo del retraso del CU30 a la tabla de desviaciones de Iteraciones (ahora está en la fila de la iteración) | Pablo Menchén | 12/12/2026 |
+| Añadir sus decisiones a la tabla de la página Decisiones de la wiki | Autor de cada decisión | 13/12/2026 |
+| CU09 y pasarse sus issues (#43, #93 y #94) | Diego | 13/12/2026 |
+| CU37 | Pablo Menchén | 13/12/2026 |
+| CU38 | Pablo Santillana | 13/12/2026 |
+| Informe de pruebas del problema 2 | Pablo Santillana | 14/12/2026 |
+| Confirmar el motivo del retraso del CU33 y del CU15 en el acta nº 06 (los del CU35 y el CU16 los confirmó Pablo Santillana el 12/12) | Ángel | 13/12/2026 |
+| Volver a medir el RNF-03 con los CU integrados después del CU36 | Carla | 14/12/2026 |
+| Última release (`v1.0.0`) | Óscar | 14/12/2026 |
+| Autoevaluación en la wiki y horas en el Excel | Todos | 14/12/2026 |
