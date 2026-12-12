@@ -21,7 +21,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 |---|---|---|
 | CU01 | Diego | ✅ [Ver tablas](#cu01--consulta-de-citas-programadas) |
 | CU02 | Diego | ✅ [Ver tablas](#cu02--confirmación-de-citas-programadas) |
-| CU03 | Diego | ✅ [Ver tablas](#cu03--solicitud-de-cambio-de-citas-programadas) (PR #235) |
+| CU03 | Diego | ✅ [Ver tablas](#cu03--solicitud-de-cambio-de-citas-programadas) |
 | CU04 | Pablo S. | ✅ [Ver tablas](#cu04--solicitud-de-cancelación-de-citas-programadas) |
 | CU05 | Ángel | ✅ [Ver tablas](#cu05--recepción-de-notificaciones-y-recordatorios-de-citas) |
 | CU06 | Carla | ✅ [Ver tablas](#cu06--notificación-de-disponibilidad-de-informes) |
