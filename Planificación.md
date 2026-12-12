@@ -408,7 +408,7 @@ A 30/11/2026 ya están integrados en `develop` el CU12 (28/11), el CU28 y el CU2
 
 | Release | Versión | Plan v3 | Plan v4 | Qué lleva |
 |---|---|---|---|---|
-| Release 3 | `v0.3.0` | lunes 14/12/2026 (CU08, CU09, CU22, CU37 y CU38) | **sábado 12/12/2026** | Los siete CU que no entraron en la `v0.2.0`, el CU22 (#240), el CU08 (#243 y #244) y el cliente web adaptable (D-52, #241 y #242). La rama `release/0.3.0` la crea Óscar |
+| Release 3 | `v0.3.0` | lunes 14/12/2026 (CU08, CU09, CU22, CU37 y CU38) | **sábado 12/12/2026** | Los siete CU que no entraron en la `v0.2.0`, el CU22 (#240), el CU08 (#243 y #244), el cliente web adaptable (D-52, #241 y #242) y los diagramas de análisis y diseño del CU36 (#246). La rama `release/0.3.0` la crea Óscar |
 | Entrega final | `v1.0.0` | 15/12/2026 | **domingo 13/12/2026 o, como muy tarde, lunes 14/12/2026** | El CU09, el CU37 y el CU38, con la iteración N (integración, pruebas y documentación). Se entrega el 15/12/2026 |
 
 **Versiones.** La `v0.3.0` sale con el `servidor` y el `cliente-web` en `1.36.0`. Las notas de la release en GitHub listan los CU que lleva y la versión de cada módulo. Después, como pide la D-30, la release vuelve a `develop` y el producto (pom padre) pasa a `1.0.0-SNAPSHOT`, porque la siguiente release es la de la entrega.
@@ -427,7 +427,7 @@ Cada CU lo hace la persona asignada en su issue (acta nº 07, D01).
 
 ### Lo que queda por corregir antes de la entrega
 
-Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Antes de publicar el plan ya se corrigieron la fila del CU22 en [Iteraciones (PUD)](Iteraciones-(PUD)) (Óscar) y el acta nº 07, con la PR #244 y las decisiones D-28 y D-29 del periodo (Pablo Santillana). Al corregir cada punto se marca aquí con la fecha.
+Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Antes de publicar el plan ya se corrigieron la fila del CU22 en [Iteraciones (PUD)](Iteraciones-(PUD)) (Óscar) y el acta nº 07, con la PR #244 y las decisiones D-28 y D-29 del periodo (Pablo Santillana). Además, Óscar hizo el 12/12 los diagramas de análisis y diseño del CU36 (PR #246), que era el único CU integrado que figuraba como «se diagramará cuando esté implementado». Al corregir cada punto se marca aquí con la fecha.
 
 | # | Qué falta | Dónde | Responsable | Para |
 |---|---|---|---|---|
