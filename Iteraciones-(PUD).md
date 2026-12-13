@@ -71,7 +71,7 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 | It35 | CU09 Encuestas de satisfacción | 03/12 | — | 04/12 | lun 14/12 (R3) | ⏳ | — | — | R3 en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
 | It36 | CU22 Estadísticas de solicitudes del médico | 04/12 | 10/12 | 04/12 | lun 14/12 (R3) | ✅ 12/12 | +8 días (2 días antes que el Plan v3) | servidor y cliente-web 1.35.0 | R3 en el plan; entró en la `v0.3.0` (12/12, PR #247, Plan v4) | #240 |
 | It37 | CU37 Estadísticas globales del servicio | 04/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | R3 en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
-| It38 | CU38 Reportes de uso del sistema | 07/12 | — | 07/12 | lun 14/12 (R3) | ⏳ | — | — | **R3** (cierre) en el plan; entra en la `v1.0.0` (Plan v4, fin dom 13/12) | — |
+| It38 | CU38 Reportes de uso del sistema | 07/12 | 13/12 | 07/12 | lun 14/12 (R3) | ✅ 13/12 | +6 días (1 día antes que el Plan v3; en la fecha del Plan v4) | servidor y cliente-web 1.37.0-SNAPSHOT | R3 en el plan; entra en la `v1.0.0` (Plan v4) | #249 (con la corrección del CU31, D-46) |
 
 **Release 3:** prevista el 07/12 como `v0.3.0` (Plan v3: lunes 14/12). Con el Plan v4 (D-54) se adelantó y se cerró el **12/12/2026** con la rama `release/0.3.0` → `main` (PR #247, aprobado por otra persona), la etiqueta **`v0.3.0`** y su [Release](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.3.0), con 9 CU: los siete que no entraron en la `v0.2.0` (CU02, CU03, CU06, CU10, CU30, CU31 y CU36) y el CU22 y el CU08 de la Release 3 (`servidor` y `cliente-web` 1.36.0). Lleva además el cliente web adaptable (D-52) y los diagramas de análisis y diseño del CU36 (#246). `develop` volvió a recibir la release y pasó a `1.0.0-SNAPSHOT` (PR #248). El CU09, el CU37 y el CU38 entran en la `v1.0.0`.
 
@@ -129,3 +129,4 @@ Los módulos empezaron en `1.0.0` en vez de `0.0.0` (ver [Gestión de la Configu
 | Tras la corrección de la D-52, el CU22 y el CU08 | — | 1.36.0-SNAPSHOT (12/12). El `cliente-web` pasó por la 1.34.1 (PATCH, PR #242) | 0.3.0-SNAPSHOT |
 | Release 3 (Plan v4) | 0.38.0 | 1.36.0 (en `main`, 12/12) | `v0.3.0` (12/12, `release/0.3.0`, PR #247) |
 | Tras volver a `develop` | — | 1.36.0; el siguiente CU sube a 1.37.0-SNAPSHOT | 1.0.0-SNAPSHOT (PR #248) |
+| Tras el CU38 | — | 1.37.0-SNAPSHOT (13/12, PR #249) | 1.0.0-SNAPSHOT |

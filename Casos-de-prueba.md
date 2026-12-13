@@ -56,7 +56,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU35 | Pablo S. | ✅ [Ver tablas](#cu35--auditoría-de-accesos-a-datos-clínicos) |
 | CU36 | Ángel | ✅ [Ver tablas](#cu36--gestionar-la-integración-con-sistemas-hospitalarios) |
 | CU37 | Pablo M. | Pendiente |
-| CU38 | Pablo S. | Pendiente |
+| CU38 | Pablo S. | ✅ [Ver tablas](#cu38--reportes-de-uso-del-sistema) |
 
 ---
 
@@ -2021,3 +2021,73 @@ Reloj fijo en el test: `HOY` = 09/12/2026, `AHORA` = 10:00.
 | C10 | V1 | V2 | **NV6** | V4 | V5 | V7 | `IllegalArgumentException` | `Validacion#longitudDireccion` |
 | C11 | V1 | V2 | V3 | **NV7** | V5 | V7 | `IllegalArgumentException` y no se guarda nada | `Estandares#noAdmitidos` |
 | C12 | V1 | V2 | V3 | V4 | V5 | **NV8** | `IllegalArgumentException` | `Validacion#tiempoNoValido` |
+
+---
+
+## CU38 · Reportes de uso del sistema
+
+`administrador/reportes/ReportesUsoServiceTest` · operaciones `generarReporte(idAdministrador, DatosReporteUso(desde, hasta, tipoUsuario))` y `exportarReporte(idAdministrador, DatosReporteUso, FormatoReporte)` · ficheros en `administrador/reportes/ExportadoresReporteUsoTest` · periodos rápidos del cliente en `cliente/web/administrador/reportes/ReportesUsoControladorTest`
+
+Reloj fijo en el test: `HOY` = 13/12/2026 10:00, `AYER` = 12/12/2026.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrador` | V1: administrador del sistema (`ADMIN-1`), también con espacios alrededor | NV1: vacío o solo espacios · NV2: otro rol (`MED-1`, `ADMVO-1`, `PAC-1`) · NV3: con otras mayúsculas (`admin-1`) |
+| `datos` | V2: objeto con datos | NV4: `null` |
+| `desde`, `hasta` | V3: las dos fechas, `desde` ≤ `hasta` ≤ `AYER`, como mucho 366 días | NV5: falta `desde` · NV6: falta `hasta` · NV7: `desde` posterior a `hasta` · NV8: `hasta` es hoy o posterior · NV9: más de 366 días |
+| `tipoUsuario` | V4: `null` (todos) · V5: un rol (`MEDICO`, `PACIENTE`…) | — |
+| `formato` (al descargar) | V6: `CSV` · V7: `PDF` | NV10: `null` (en el cliente, también un formato desconocido como `xlsx`) |
+| Periodo del cliente | V8: *Último mes* (mes natural anterior) · V9: *Último trimestre* (tres meses naturales anteriores) · V10: *Personalizado* con fechas | NV11: personalizado sin fechas o con fechas mal escritas |
+| Tipo de usuario del cliente | V11: vacío o el nombre de un rol, en mayúsculas o minúsculas | NV12: un tipo que no existe (`DIRECTOR`) |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `hasta` | `AYER` | Se admite | `Periodo#soloPeriodosCerrados` |
+| `hasta` | `HOY` (también con `desde` = `HOY`) | `IllegalArgumentException`: el reporte es histórico | `Periodo#soloPeriodosCerrados` |
+| Periodo | 366 días justos | Se admite | `Periodo#periodoMaximo` |
+| Periodo | 367 días | `IllegalArgumentException` | `Periodo#periodoMaximo` |
+| Periodo | Un solo día (`desde` = `hasta` = `AYER`) | 1 día, con la actividad de las 0:00 a las 23:59 | `Periodo#unSoloDia` |
+| Extremos | Un inicio de sesión del día anterior a `desde` a las 23:59 y una acción de hoy | No entran | `Periodo#extremosDelPeriodo` |
+| Actividad | Periodo sin ningún registro | Resumen a cero, listas por caso de uso y por día vacías, sin error | `Contenido#periodoSinActividad` |
+| Filtro | Tipo de usuario sin actividad | Solo su fila, a cero | `FiltroTipoUsuario#tipoSinActividad` |
+| PDF | Línea de más de 90 caracteres / 200 días de actividad | Se parte en varias líneas / sigue en varias páginas numeradas | `ExportadoresReporteUsoTest$Pdf#lineaLarga`, `#variasPaginas` |
+| Periodos rápidos | En enero | El mes y el trimestre anteriores son del año anterior | `ReportesUsoControladorTest$Periodos#cambioDeAno` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos `null` o fechas al revés | `SecurityException`: el permiso se comprueba antes que los datos | `Permisos#permisoAntesQueDatos` |
+| Un usuario que solo tiene intentos rechazados | No cuenta como usuario activo | `Contenido#rechazadosNoSonActivos` |
+| Fallos de integración del CU36 en el registro de eventos | No cuentan como uso | `Contenido#sinFallosDeIntegracion` |
+| Usuarios que no están en el directorio de roles | Salen aparte, como "Sin rol conocido" | `Contenido#porTipoUsuario` |
+| El reporte o el fichero llevan identificadores de usuarios o pacientes | No: ni el CSV ni el PDF los llevan (D-05) | `Descarga#sinIdentificadores` |
+| Generar el reporte cambia los registros o el propio reporte | No: dos generaciones seguidas dan lo mismo y no se toca el registro de accesos | `Trazabilidad#noCambiaLosRegistros` |
+| Las generaciones y los intentos rechazados no quedan en la auditoría | Quedan en el CU34 como `CORRECTO`, `DENEGADO` o `FALLIDO` | `Trazabilidad#registraGeneraciones`, `Trazabilidad#registraRechazos` |
+| Celdas del CSV que empiezan como una fórmula (`=`, `+`, `-`, `@`) o con el separador | Se neutralizan o se entrecomillan (inyección CSV) | `ExportadoresReporteUsoTest$Csv#formulas`, `#celdas` |
+| Texto del PDF con `(`, `)`, `\`, tildes, ñ o caracteres que no existen en WinAnsi | Se escapan, se codifican en WinAnsi o salen como `?` | `ExportadoresReporteUsoTest$Pdf#cadenas` |
+| Referencias del PDF mal calculadas | Cada objeto está en la posición que dice su tabla `xref` | `ExportadoresReporteUsoTest$Pdf#tablaDeReferencias` |
+| Modificar las listas del reporte o el contenido del fichero desde fuera | No se puede | `Contenido#reporteInmutable`, `Construccion#archivoInmutable` |
+| Servicio construido con dependencias `null` | `NullPointerException` | `Construccion#dependenciasObligatorias` |
+
+### Combinación
+
+| Caso | `idAdministrador` | Periodo | `tipoUsuario` | `formato` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | — | Reporte con el resumen, el uso por tipo de usuario, por caso de uso y por día | `Contenido#resumen`, `Contenido#porTipoUsuario`, `Contenido#porCasoDeUso`, `Contenido#porDia` |
+| C2 | V1 | V3 | V5 | — | Solo cuenta lo de ese tipo de usuario | `FiltroTipoUsuario#soloMedicos` |
+| C3 | V1 | V3 | V4 | V6 | CSV `reporte-uso_2026-12-01_2026-12-12.csv`, UTF-8 con marca, con los mismos datos que el reporte | `Descarga#csv`, `Descarga#mismosDatos` |
+| C4 | V1 | V3 | V5 | V7 | PDF válido `..._medico.pdf` con el texto del reporte | `Descarga#pdf` |
+| C5 | V1 | V8/V9/V10 (cliente) | V11 | — | El cliente calcula las fechas del periodo elegido y las envía al servidor | `ReportesUsoControladorTest$Periodos#mesAnterior`, `#trimestreAnterior`, `#personalizado` |
+| C6 | **NV1/NV2/NV3** | V3 | V4 | V6 | `SecurityException` al generar y al descargar | `Permisos#soloAdministrador` |
+| C7 | V1 | `datos = null` (**NV4**) o **NV5/NV6** | | | `IllegalArgumentException` | `Periodo#periodoObligatorio` |
+| C8 | V1 | **NV7** | V4 | — | `IllegalArgumentException` | `Periodo#fechasAlReves` |
+| C9 | V1 | **NV8** | V4 | — | `IllegalArgumentException` | `Periodo#soloPeriodosCerrados` |
+| C10 | V1 | **NV9** | V4 | — | `IllegalArgumentException` | `Periodo#periodoMaximo` |
+| C11 | V1 | V3 | V4 | **NV10** | `IllegalArgumentException` | `Descarga#formatoObligatorio`, `ReportesUsoControladorTest$Descarga#formatoDesconocido` |
+| C12 | V1 | **NV11** (cliente) | V4 | — | Error de validación en la página | `ReportesUsoControladorTest$Errores#periodoNoValido` |
+| C13 | V1 | V8 | **NV12** (cliente) | — | Error de validación con el tipo escrito | `ReportesUsoControladorTest$Errores#tipoDesconocido` |
