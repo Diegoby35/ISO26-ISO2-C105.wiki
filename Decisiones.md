@@ -63,6 +63,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-53 | Comunicar incidencias del paciente y gestionarlas desde Admisión (registro propio, aparte de las del CU21; aviso a Admisión simulado antes de guardar) | CU08 |
 | D-54 | Plan v4: release `v0.3.0` el 12/12/2026 y `v1.0.0` antes de la entrega; cada CU de la Release 3 lo hace el responsable de su issue (acta nº 07) | Proceso |
 | D-55 | Reportes de uso del sistema (histórico hasta ayer, a partir de los registros del CU34 y el CU35; datos agregados por tipo de usuario, caso de uso y día; descarga en CSV y PDF generada por el servidor) | CU38 |
+| D-56 | Estadísticas globales del servicio| CU37 |
 
 ## Números reservados
 
