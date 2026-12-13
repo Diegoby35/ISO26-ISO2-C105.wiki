@@ -55,7 +55,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU34 | Ángel | ✅ [Ver tablas](#cu34--auditoría-de-actividades-del-sistema) |
 | CU35 | Pablo S. | ✅ [Ver tablas](#cu35--auditoría-de-accesos-a-datos-clínicos) |
 | CU36 | Ángel | ✅ [Ver tablas](#cu36--gestionar-la-integración-con-sistemas-hospitalarios) |
-| CU37 | Pablo M. | Pendiente |
+| CU37 | Pablo M. | ✅ [Ver tablas](#cu37--estadísticas-globales-del-servicio)|
 | CU38 | Pablo S. | ✅ [Ver tablas](#cu38--reportes-de-uso-del-sistema) |
 
 ---
@@ -2021,6 +2021,57 @@ Reloj fijo en el test: `HOY` = 09/12/2026, `AHORA` = 10:00.
 | C10 | V1 | V2 | **NV6** | V4 | V5 | V7 | `IllegalArgumentException` | `Validacion#longitudDireccion` |
 | C11 | V1 | V2 | V3 | **NV7** | V5 | V7 | `IllegalArgumentException` y no se guarda nada | `Estandares#noAdmitidos` |
 | C12 | V1 | V2 | V3 | V4 | V5 | **NV8** | `IllegalArgumentException` | `Validacion#tiempoNoValido` |
+
+---
+
+## CU37 · Estadísticas globales del servicio
+
+`EstadisticasGlobalesServiceTest`, `EstadisticasGlobalesControladorTest`,
+`EstadisticasGlobalesHttpTest`, `VistaEstadisticasGlobalesHtmlTest`,
+`AplicacionClienteWebTest` y `SolicitudRepositoryEnMemoriaTest`.
+Reloj fijo: `HOY` = 13/12/2026. La tendencia cubre doce meses, desde
+01/01/2026 hasta hoy.
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idAdministrador` | V1: administrador autorizado (`ADMIN-1`) | NV1: nulo o solo espacios · NV2: usuario sin rol de administrador (`MED-1`) |
+| Datos operativos | V2: solicitudes y citas registradas, con distintos estados · V3: repositorios vacíos (consulta válida, sin actividad) | — |
+| Fecha de solicitud/cita para la tendencia | V4: fecha entre 01/01/2026 y 13/12/2026, ambas incluidas | NV3: fecha anterior al inicio o posterior a hoy; no se cuenta en la tendencia |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| Inicio de la tendencia | 01/01/2026 | Se incluye en el primer mes | `EstadisticasGlobalesServiceTest#tendenciaDoceMeses` |
+| Fecha anterior al inicio | 31/12/2025 | Se excluye de la tendencia y de la distribución por tipo | `EstadisticasGlobalesServiceTest#tendenciaDoceMeses` |
+| Fin de la tendencia | 13/12/2026 | Se incluye en el mes actual | `EstadisticasGlobalesServiceTest#tendenciaDoceMeses` |
+| Fecha posterior a hoy | 14/12/2026 | Se excluye de la tendencia y de la distribución por tipo | `EstadisticasGlobalesServiceTest#tendenciaDoceMeses` |
+| Cantidad de meses | Doce meses | Se devuelven doce puntos de tendencia | `EstadisticasGlobalesServiceTest#tendenciaDoceMeses`, `#sinActividad` |
+| Actividad | Cero solicitudes y citas | Porcentajes a cero, sin división por cero | `EstadisticasGlobalesServiceTest#sinActividad` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario nulo, en blanco o no autorizado consulta las estadísticas | `SecurityException`, antes de calcular | `EstadisticasGlobalesServiceTest#rechazaUsuariosSinPermiso` |
+| El controlador recibe `SecurityException`, `IllegalArgumentException` o `IllegalStateException` | Traduce la excepción a `PERMISOS`, `VALIDACION` o `CONFLICTO` | `EstadisticasGlobalesControladorTest#traduceErrores` |
+| Consulta sin permiso desde HTTP | Se presenta el error y un enlace para volver | `EstadisticasGlobalesHttpTest#sinPermisos`, `VistaEstadisticasGlobalesHtmlTest#formularioYError` |
+| El nombre de un tipo contiene HTML/script | Se escapa; no se inserta como marcado ejecutable | `VistaEstadisticasGlobalesHtmlTest#muestraGraficasYEscapa` |
+| Consulta global del repositorio de solicitudes | Incluye solicitudes de distintos estados y devuelve una lista inmutable | `SolicitudRepositoryEnMemoriaTest#obtieneTodasLasSolicitudes` |
+| No hay registros operativos | Se presenta una tendencia vacía de actividad, sin error | `EstadisticasGlobalesServiceTest#sinActividad` |
+
+### Combinación
+
+| Caso | Clases combinadas | Resultado esperado | Test |
+|---|---|---|---|
+| C1 | V1 + V2 + V4 | El administrador ve recuentos por rol y estado, más tendencia y uso por tipo | `EstadisticasGlobalesServiceTest#resumeEstadosYRoles`, `#tendenciaDoceMeses` |
+| C2 | V1 + V3 | La consulta autorizada sin actividad devuelve doce meses con valores cero | `EstadisticasGlobalesServiceTest#sinActividad` |
+| C3 | NV1 | Se rechaza un identificador nulo o compuesto solo por espacios | `EstadisticasGlobalesServiceTest#rechazaUsuariosSinPermiso` |
+| C4 | NV2 | Se rechaza a un usuario que no es administrador | `EstadisticasGlobalesServiceTest#rechazaUsuariosSinPermiso`, `EstadisticasGlobalesHttpTest#sinPermisos` |
+| C5 | NV3 | Las fechas fuera del periodo no alteran la tendencia ni el uso por tipo | `EstadisticasGlobalesServiceTest#tendenciaDoceMeses` |
+| C6 | V1 + resultado agregado | La ruta integrada publica la pantalla con gráficas y aparece en el menú | `EstadisticasGlobalesHttpTest#consulta`, `AplicacionClienteWebTest#rutasRegistradas` |
 
 ---
 
