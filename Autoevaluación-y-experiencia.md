@@ -47,7 +47,13 @@ Guía para cada apartado:
 *(pendiente)*
 
 ### Pablo Menchén — Experto en Programación
-*(pendiente)*
+Yo me he encargado de los casos de uso: CU30 (#234 y fix #236), CU37 (#251), CU28 (#204), CU29 (#217), CU25 (#170 y fix 193) y CU27 (#189 y fix #196)
+También estuve junto con Oscar retocando la estructura maven del sistema y los archivo pom.xml en los inicios del proyecto.
+De todas las cosas que he aprendido haciendo este trabajo, la que considero mas importante es el uso de gitflow y todo el ecosistema de git en general ya que hasta el momento apenas lo había utilizado de forma muy básica y ahora estoy totalmente familiarizado con todas las funcionalidades de git; el control de versiones, la gestión de un proyecto y las ramas.
+También he aprendido como funciona Maven y un archivo pom.xlm, dos cosas aunque no eran totalmente desconocidas había obviado completamente en todos los proyectos anteriores a este. 
+La IA ha ayudado fundamentalmente en la implementación y ha sido de gran ayuda en algunas decisiones como el tipo de comunicación que habría entre el cliente y el servidor. En este proyecto he terminado de aprender a usarla como un agente independiente y no solamente contenida en un sistema de chat.
+En lo que respecta a en que he mejorado como ingeniero del software, he entendido porque las metodologías de desarrollo como PUD son necesarias para poder construir un sistema sobre todo entre varias personas. He aprendido a valorar el hecho de tener una planificación, unas fases que seguir para implementar una nueva funcionalidad.
+En general veo el proyecto bastante bien, creo que todos nos hemos esforzado para cubrir todos los requisitos del problema, las cosas que no se consideraban en el enunciado y los problemas que iban surgiendo
 
 ### Ángel — Experto en Inteligencia Artificial
 *(pendiente)*
