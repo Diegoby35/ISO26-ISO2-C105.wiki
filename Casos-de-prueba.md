@@ -27,7 +27,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU06 | Carla | ✅ [Ver tablas](#cu06--notificación-de-disponibilidad-de-informes) |
 | CU07 | Pablo S. | ✅ [Ver tablas](#cu07--consulta-del-historial-de-pruebas-realizadas) |
 | CU08 | Carla | ✅ [Ver tablas](#cu08--comunicar-incidencias) |
-| CU09 | Ángel | Pendiente |
+| CU09 | Diego | ✅ [Ver tablas](#cu09--responder-encuesta-de-satisfacción) (PR #252) |
 | CU10 | Óscar | ✅ [Ver tablas](#cu10--acceso-a-información-sobre-pruebas-de-seguimiento-y-revisiones-periódicas) |
 | CU11 | Óscar | ✅ [Ver tablas](#cu11--solicitud-de-pruebas-diagnósticas) |
 | CU12 | Óscar | ✅ [Ver tablas](#cu12--prescripción-de-pruebas-de-seguimiento) |
@@ -528,6 +528,68 @@ Reloj fijo en los dos tests: 11/12/2026 10:00. El aviso a Admisión se simula co
 | C19 | V7 | **NV16** | V9 | `IllegalStateException` | `#yaCerrada` |
 | C20 | V7 | V8 | **NV17** | `IllegalArgumentException` | `#sinRespuesta` |
 | C21 | V7 | V8 | **NV18** | `IllegalArgumentException` | `#respuestaLimite` |
+
+---
+
+## CU09 · Responder encuesta de satisfacción
+
+`paciente/encuestas/EncuestaSatisfaccionServiceTest` · operaciones `responder(idPaciente, DatosEncuesta(idPrueba, puntuacion, comentario))` y `consultarEncuestas(idPaciente)`
+
+Reloj fijo en el test: `AHORA` = 13/12/2026 10:00. Una prueba realizada es una cita de prueba diagnóstica en estado `REALIZADA`, como en el CU07 (D-57).
+
+### Clases de equivalencia
+
+| Parámetro | Clases válidas | Clases no válidas |
+|---|---|---|
+| `idPaciente` | V1: paciente identificado (`PAC-1`) | NV1: vacío o usuario que no es paciente (`MED-1`) |
+| `datos` | V2: objeto con datos | NV2: `null` |
+| `idPrueba` | V3: prueba del propio paciente | NV3: vacío · NV4: prueba de otro paciente (`PAC-2`) · NV5: prueba inexistente |
+| Tipo de la cita | V4: prueba diagnóstica | NV6: consulta médica |
+| Estado de la prueba | V5: `REALIZADA` | NV7: `PROGRAMADA`, `REPROGRAMADA` o `CANCELADA` |
+| Respuesta previa | V6: sin respuesta | NV8: ya respondida |
+| `puntuacion` | V7: entero de 1 a 5 | NV9: `null` · NV10: menor que 1 o mayor que 5 |
+| `comentario` | V8: vacío o `null` (sin comentario) · V9: de 1 a 500 caracteres | NV11: más de 500 caracteres |
+
+### Valores límite
+
+| Parámetro | Valor | Resultado esperado | Test |
+|---|---|---|---|
+| `puntuacion` | 1 y 5 | Se acepta | `Puntuacion#puntuacionEnLosLimites` |
+| `puntuacion` | 0, 6 y −1 | `IllegalArgumentException` y no se guarda nada | `Puntuacion#puntuacionFueraDeLimites` |
+| `comentario` | 500 caracteres | Se acepta entero | `Puntuacion#longitudDelComentario` |
+| `comentario` | 501 caracteres | `IllegalArgumentException` | `Puntuacion#longitudDelComentario` |
+| `comentario` | Solo espacios | Se guarda como sin comentario | `Puntuacion#sinComentario` |
+| Listado | Pruebas realizadas de distintas fechas | De la más reciente a la más antigua | `SoloRealizadas#listado` |
+
+### Conjetura de errores
+
+| Caso | Resultado esperado | Test |
+|---|---|---|
+| Usuario sin permisos **y** datos `null` | `SecurityException`: el permiso se comprueba antes que los datos | `Permisos#noPaciente` |
+| Prueba de otro paciente frente a prueba inexistente | El mismo error, sin el identificador, y no se guarda nada (D-39) | `Permisos#pruebaAjenaOInexistente` |
+| Valorar dos veces la misma prueba | La segunda falla y se conserva la primera | `UnaPorPrueba#segundaRespuesta` |
+| 8 respuestas a la vez a la misma prueba | Solo se registra una | `UnaPorPrueba#respuestasSimultaneas` |
+| Consulta médica realizada | No tiene encuesta: `IllegalArgumentException` | `SoloRealizadas#consulta` |
+| Prueba sin registro de realización o con un tipo fuera del catálogo | Usa la fecha de la cita y un nombre genérico, sin fallar | `SoloRealizadas#datosIncompletos` |
+| Registro con identificadores vacíos o respuesta `null` | Listas vacías y `NullPointerException`; rechaza una segunda respuesta | `UnaPorPrueba#registro` |
+| Servicio o resultados con datos obligatorios `null` o puntuación fuera de 1 a 5 | `NullPointerException` / `IllegalArgumentException` | `FabricaYModelo#obligatorios` |
+
+### Combinación
+
+| Caso | `idPaciente` | `idPrueba` | Tipo | Estado | Previa | `puntuacion` | `comentario` | Resultado esperado | Test |
+|---|---|---|---|---|---|---|---|---|---|
+| C1 | V1 | V3 | V4 | V5 | V6 | V7 | V9 | Respuesta guardada con el momento; la prueba pasa a valoradas | `Puntuacion#conComentario`, `UnaPorPrueba#pasaARespondidas` |
+| C2 | V1 | V3 | V4 | V5 | V6 | V7 | V8 | Se guarda sin comentario | `Puntuacion#sinComentario` |
+| C3 | **NV1** | V3 | V4 | V5 | V6 | V7 | V8 | `SecurityException` | `Permisos#noPaciente` |
+| C4 | V1 | `datos = null` (**NV2**) | | | | | | `IllegalArgumentException` | `Puntuacion#faltanDatos` |
+| C5 | V1 | **NV3** | | | | V7 | V8 | `IllegalArgumentException` | `Puntuacion#faltanDatos` |
+| C6 | V1 | **NV4/NV5** | V4 | V5 | V6 | V7 | V8 | `SecurityException` (el mismo mensaje en los dos) | `Permisos#pruebaAjenaOInexistente` |
+| C7 | V1 | V3 | **NV6** | V5 | V6 | V7 | V8 | `IllegalArgumentException` | `SoloRealizadas#consulta` |
+| C8 | V1 | V3 | V4 | **NV7** | V6 | V7 | V8 | `IllegalStateException` | `SoloRealizadas#noRealizada` |
+| C9 | V1 | V3 | V4 | V5 | **NV8** | V7 | V8 | `IllegalStateException` | `UnaPorPrueba#segundaRespuesta` |
+| C10 | V1 | V3 | V4 | V5 | V6 | **NV9** | V8 | `IllegalArgumentException` | `Puntuacion#faltanDatos` |
+| C11 | V1 | V3 | V4 | V5 | V6 | **NV10** | V8 | `IllegalArgumentException` | `Puntuacion#puntuacionFueraDeLimites` |
+| C12 | V1 | V3 | V4 | V5 | V6 | V7 | **NV11** | `IllegalArgumentException` | `Puntuacion#longitudDelComentario` |
 
 ---
 

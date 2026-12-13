@@ -421,7 +421,7 @@ Cada CU lo hace la persona asignada en su issue (acta nº 07, D01).
 |---|---|---|---|---|
 | CU08 - Comunicar incidencias | Diego | Carla | — | ✅ Integrado el 12/12 (#243 y #244, `1.36.0`) |
 | CU22 - Estadísticas de solicitudes del médico | Pablo Santillana | Óscar | — | ✅ Integrado el 12/12 (#240, `1.35.0`) |
-| CU09 - Encuestas de satisfacción | Diego (issue asignada a Ángel) | Diego | domingo 13/12 | ⏳ Pendiente |
+| CU09 - Encuestas de satisfacción | Diego (issue asignada a Ángel) | Diego | domingo 13/12 | 🔍 PR #252 abierto el 13/12 (`1.39.0`, D-57); issues #43, #93 y #94 ya a nombre de Diego |
 | CU37 - Estadísticas globales del servicio | Pablo Santillana | Pablo Menchén | domingo 13/12 | ⏳ Pendiente |
 | CU38 - Reportes de uso del sistema | Pablo Santillana | Pablo Santillana | domingo 13/12 | ⏳ Pendiente |
 
