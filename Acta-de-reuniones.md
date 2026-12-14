@@ -371,3 +371,115 @@ Al revisar la planificación se vio que el responsable de varios CU de la Releas
 | Volver a medir el RNF-03 con los CU integrados después del CU36 | Carla | 14/12/2026 |
 | Última release (`v1.0.0`) | Óscar | 14/12/2026 |
 | Autoevaluación en la wiki y horas en el Excel | Todos | 14/12/2026 |
+
+---
+
+# Acta de reunión nº 08 — Cierre de la Release 3 y preparación de la entrega final (`v1.0.0`)
+
+**Fecha:** 14/12/2026 · **Tipo:** registro de seguimiento y cierre antes de la release `v1.0.0`, preparado a partir de los acuerdos del grupo del equipo, del historial del repositorio y de la wiki.
+**Redacta el acta:** Pablo Santillana (secretario), a partir de un guion del equipo. Publicada el 14/12/2026.
+**Periodo que recoge:** desde el acta nº 07 (12/12/2026, antes de la `v0.3.0`) hasta el 14/12/2026.
+
+## Orden del día
+
+1. Trabajo integrado en `develop` desde el acta nº 07.
+2. Releases: la `v0.3.0` y la `v1.0.0`.
+3. Desviaciones de la Release 3 sobre el Plan v4.
+4. Calidad: aprobación de las métricas de la D-08, estrategia de pruebas y nueva medición del RNF-03.
+5. Límites conocidos que quedan fuera de la entrega.
+6. Estado de la wiki y autoevaluación.
+7. Decisiones y tareas hasta la entrega.
+
+## Desarrollo y decisiones
+
+### 1. Trabajo integrado desde el acta nº 07
+
+Todos los PR del periodo los ha aprobado y fusionado Carla, que en ninguno es la autora.
+
+| Fecha | Responsable | Qué se ha integrado | PR |
+| :--- | :--- | :--- | :--- |
+| 12/12 | Óscar | Release `v0.3.0`: rama `release/0.3.0` → `main` y etiqueta `v0.3.0` | #247 |
+| 12/12 | Óscar | Vuelta de la `v0.3.0` a `develop` (D-30); `develop` pasa a `1.0.0-SNAPSHOT` | #248 |
+| 13/12 | Pablo Santillana | CU38 - Reportes de uso del sistema (`1.37.0`, D-55) y corrección del CU31 (D-46) | #249 |
+| 13/12 | Pablo Menchén | CU37 - Estadísticas globales del servicio (`1.38.0`, D-56) | #251 |
+| 14/12 | Diego | CU09 - Responder encuesta de satisfacción (`1.39.0`, D-57) | #252 |
+| 14/12 | Óscar | Diagramas de análisis y diseño de los 28 CU que faltaban: con el #239 y el #246 ya están los 38 | #250 |
+
+**Abiertos a 14/12/2026:** #253 (Óscar, README de la raíz del repositorio) y #254 (Carla, medición del RNF-03 del 14/12 en `docs/WIKI_CALIDAD_ISO25010.md`). Los dos son solo de documentación y tienen que entrar antes de la `v1.0.0`.
+
+**Issues cerradas en el periodo:** CU08 (#42, #91 y #92), CU22 (#18, #119 y #120), CU38 (#56, #152 y #153), CU37 (#20, #150 y #151), CU03 (#60, cerrada el 13/12 con la parte de Admisión pendiente, ver punto 5), CU09 (#43, #93 y #94) y las del CU05 y el CU34 de Ángel (#62, #85, #86, #144 y #145). No queda ninguna issue abierta.
+
+**Decisiones registradas en el periodo:** D-55 (CU38), D-56 (CU37) y D-57 (CU09) en [`DECISIONS.md`](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md), las tres con su fila en [Decisiones](Decisiones).
+
+**Con esto los 38 CU están integrados en `develop`** (`servidor` y `cliente-web` 1.39.0).
+
+### 2. Releases
+
+- **`v0.3.0`:** publicada el 12/12/2026, como decía el Plan v4 (#247), con su vuelta a `develop` (#248). Lleva 9 CU: los siete que no entraron en la `v0.2.0` (CU02, CU03, CU06, CU10, CU30, CU31 y CU36), el CU22 y el CU08, además del cliente web adaptable (D-52) y los diagramas del CU36.
+- **`v1.0.0`:** el Plan v4 la ponía el 13/12 o, como muy tarde, el 14/12. A la hora de cerrar esta acta todavía no está publicada, porque faltaban por integrar el CU09 (14/12, 02:49) y los diagramas (#250, 14/12). La crea Óscar desde `develop` con la rama `release/1.0.0` → `main`, la aprueba otra persona, se etiqueta `v1.0.0` y se vuelve a `develop` (D-30). Lleva el CU09, el CU37, el CU38 y los diagramas de los 38 CU, y es la versión que se entrega el 15/12/2026.
+
+### 3. Desviaciones de la Release 3 sobre el Plan v4
+
+Datos de [Iteraciones (PUD)](Iteraciones-(PUD)), comparando con el fin previsto en el plan original, el Plan v3 (D-31) y el Plan v4 (D-54):
+
+| CU | Fin real | Plan original | Plan v3 (14/12) | Plan v4 (13/12) |
+| :--- | :--- | :--- | :--- | :--- |
+| CU38 (Pablo Santillana) | 13/12 | +6 días | 1 día antes | En fecha |
+| CU37 (Pablo Menchén) | 13/12 | +6 días | 1 día antes | En fecha |
+| CU09 (Diego) | 14/12, 02:49 | +10 días | En fecha | +1 día |
+
+- El CU09 se retrasó porque Diego se lo quedó en el acta nº 07 (D01) para dar más tiempo a Ángel, y lo empezó el 13/12.
+- Los diagramas de análisis y diseño de todos los CU (punto 7 del Plan v4) se terminaron el 14/12 con el #250.
+- La `v1.0.0` sale más tarde que en el Plan v4 (punto 2), pero antes de la entrega del 15/12.
+
+### 4. Calidad
+
+- **Métricas de la D-08:** el 14/12 se midieron las tres métricas propuestas en [Calidad (ISO 25010)](Calidad-(ISO-25010)) y se cumplen todas:
+  - criterios de aceptación con al menos un test: 38 de 38 CU;
+  - servicios con test de acceso denegado: 38 de 38;
+  - servicios con datos clínicos auditados: 26 de 26.
+
+  Se aprueban en esta acta (D01).
+- **Estrategia de pruebas de integración y sistema** (la otra parte pendiente de la D-08): se deja escrita la que se ha seguido de verdad (D02):
+  - `mvn verify` en la CI de cada PR, con las pruebas unitarias de los dos módulos y el mínimo del 75 % de JaCoCo;
+  - pruebas de la parte web en local (controlador, HTTP y vista de cada CU, y el arranque de `AplicacionClienteWeb` con todas las rutas);
+  - la medición del RNF-03 sobre `develop` con los 38 CU.
+
+  Las pruebas de carga y rendimiento, el empaquetado y el despliegue en preproducción que la iteración N tenía en la [Planificación](Planificación) no se hacen antes del 15/12.
+- **RNF-03 (cliente web adaptable):** nueva medición del 14/12 con los 38 CU: 39 páginas a seis anchos, ninguna se sale del ancho y no hay controles pequeños (Carla). Con esto está hecho el punto 8 del Plan v4. Falta pasarla al repositorio (#254).
+
+### 5. Límites conocidos (fuera de la entrega)
+
+- **CU03:** la pantalla de Admisión para gestionar las peticiones de cambio no está hecha (D-48). El registro ya ofrece `buscarPendientes()`.
+- **CU08:** avisar a Admisión antes de guardar la incidencia (límite de la D-53, #244).
+- **RNF-03:** medido con el modo de dispositivo del navegador, no en teléfonos reales ni en Safari de iOS.
+- **Iteración N:** sin pruebas de carga y rendimiento, empaquetado ni despliegue (punto 4).
+
+### 6. Wiki y autoevaluación
+
+- [Autoevaluación y experiencia](Autoevaluación-y-experiencia): ya están el diario del proyecto, la autoevaluación del grupo (nota 8,5 y traza del RF20 hasta la release), la evaluación de la asignatura, los consejos y **las autoevaluaciones individuales de los seis**.
+- [Casos de prueba](Casos-de-prueba): los 38 CU tienen su tabla (punto 6 del Plan v4).
+- [Planificación](Planificación): la tabla de la Release 3 ya tiene el CU09, el CU37 y el CU38 integrados, y los puntos 4, 5, 7 y 8 del Plan v4 están hechos.
+- [Iteraciones (PUD)](Iteraciones-(PUD)): están las filas del CU09, el CU37 y el CU38. En la del CU37 la desviación pone "-1 día", que es respecto al Plan v3; respecto al fin previsto, que es lo que pone el resto de la columna, son +6 días.
+
+### 7. Decisiones
+
+| ID | Decisión | Justificación |
+| :--- | :--- | :--- |
+| **D01** | Se aprueban las tres métricas de calidad propuestas en la D-08, que el 14/12 se midieron y se cumplen. | Lo dejaba pendiente la D-08; con esto se cierra esa parte. |
+| **D02** | La estrategia de pruebas de integración y sistema de la Transición es la del punto 4: CI con `mvn verify` y JaCoCo ≥ 75 %, pruebas de la web en local y medición del RNF-03. Las pruebas de carga y el despliegue quedan fuera. | La otra parte pendiente de la D-08; se registra lo que se ha hecho de verdad. |
+| **D03** | La `v1.0.0` es la versión que se entrega el 15/12, con los 38 CU. | Plan v4 (D-54). |
+| **D04** | La pantalla de Admisión del CU03 queda como límite conocido y no entra en la entrega. | D-48; no da tiempo antes del 15/12. |
+
+## Tareas asignadas
+
+| Tarea | Responsable | Fecha límite |
+| :--- | :--- | :--- |
+| Revisar y fusionar el #253 (README de la raíz) | Otra persona distinta de Óscar | 14/12/2026 |
+| Revisar y fusionar el #254 (RNF-03 en `docs/WIKI_CALIDAD_ISO25010.md`) | Otra persona distinta de Carla | 14/12/2026 |
+| Crear `release/1.0.0`, publicar la `v1.0.0` y hacer la vuelta a `develop` | Óscar | 15/12/2026 |
+| Poner la versión en el título de la #60 (CU03, `v1.32.0`) y marcar sus casillas RADIT | Diego | 15/12/2026 |
+| Corregir la desviación del CU37 en Iteraciones (+6 días sobre el fin previsto) | Pablo Menchén | 15/12/2026 |
+| Quitar "Aprobación formal del equipo pendiente" de las tres métricas en Calidad, enlazando esta acta | Carla | 15/12/2026 |
+| Apuntar la `v1.0.0` en Iteraciones y en la Planificación cuando se publique | Óscar | 15/12/2026 |
+| Revisar cada uno sus horas en el Excel | Todos | 15/12/2026 |

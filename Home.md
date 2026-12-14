@@ -38,6 +38,7 @@ Proyecto de **Ingeniería del Software II** (curso 2026/27, ESI - UCLM). Desarro
 | [Acta 05](Acta-de-reuniones#acta-de-reunión-nº-05--arranque-de-programación-y-relaciones-entre-casos-de-uso) | 17/11/2026 | Arranque de la programación y relaciones entre casos de uso |
 | [Acta 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones) | 24/11/2026 | Seguimiento de la Release 1 y registro de desviaciones |
 | [Acta 07](Acta-de-reuniones#acta-de-reunión-nº-07--seguimiento-de-la-release-2-cambio-de-alcance-y-plan-v4) | 12/12/2026 | Seguimiento de la Release 2, cambio de alcance y Plan v4 |
+| [Acta 08](Acta-de-reuniones#acta-de-reunión-nº-08--cierre-de-la-release-3-y-preparación-de-la-entrega-final-v100) | 14/12/2026 | Cierre de la Release 3 y preparación de la entrega final |
 
 ## 🧩 Diagrama general de casos de uso
 
