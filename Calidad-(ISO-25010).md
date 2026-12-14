@@ -27,14 +27,14 @@ Características de calidad que el equipo seleccionó para el sistema y cómo se
 | Métrica | Característica | Umbral | Estado |
 |---|---|---|---|
 | Cobertura de líneas (JaCoCo) por módulo | Mantenibilidad (testabilidad) | ≥ 75 % | ✅ Vigente: `mvn verify` y la CI fallan por debajo (D-08) |
-| Criterios de aceptación con al menos un test | Adecuación funcional | 100 % de los CU integrados | Propuesta, pendiente de aprobar en reunión |
-| Operaciones de cada servicio con test de acceso denegado | Seguridad | 100 % | Propuesta, pendiente de aprobar en reunión |
-| Operaciones sobre datos clínicos que quedan auditadas | Seguridad (responsabilidad) | 100 % de los servicios clínicos montados con su decorador | Propuesta, pendiente de aprobar en reunión |
+| Criterios de aceptación con al menos un test | Adecuación funcional | 100 % de los CU integrados | ✅ Se cumple, medido el 14/12/2026: los 38 CU tienen su tabla en [Casos de prueba](Casos-de-prueba), con el test de cada criterio, y cada PR lo marca en su lista de comprobación. Aprobación formal del equipo pendiente |
+| Operaciones de cada servicio con test de acceso denegado | Seguridad | 100 % | ✅ Se cumple, medido el 14/12/2026 por servicio: los 38 servicios lanzan `SecurityException` y los 38 tienen al menos un test que lo comprueba. Aprobación formal del equipo pendiente |
+| Operaciones sobre datos clínicos que quedan auditadas | Seguridad (responsabilidad) | 100 % de los servicios clínicos montados con su decorador | ✅ Se cumple, medido el 14/12/2026: los 26 servicios con datos de pacientes tienen su decorador `*ServiceAuditado` montado en `AplicacionClienteWeb`. Los 12 restantes no tocan datos clínicos (CU16, CU17, CU22, CU27, CU31, CU32, CU33 y CU37), registran en la auditoría del sistema (CU34, CU36 y CU38) o son la propia auditoría (CU35). Aprobación formal del equipo pendiente |
 | PR integrados con la CI en verde y una revisión aprobada | Adecuación funcional y mantenibilidad | 100 % | ✅ Vigente: regla del repositorio |
 | Páginas que se salen del ancho de la pantalla, de 360 a 1920 px | Usabilidad y portabilidad (adaptabilidad) | 0 | ✅ 0 de 39 páginas el 14/12/2026, con los 38 CU (RNF-03, D-52) |
 | Botones y campos de menos de 44 px de alto y casillas de menos de 24 px, hasta 768 px | Usabilidad (operabilidad y accesibilidad) | 0 | ✅ 0 el 14/12/2026 (RNF-03, D-52) |
 
-> **Pendiente del equipo (D-08):** aprobar las métricas propuestas y la estrategia de pruebas de integración y sistema para la Transición.
+> **Pendiente del equipo (D-08):** aprobar las métricas propuestas y la estrategia de pruebas de integración y sistema para la Transición. *(14/12/2026: las tres métricas propuestas ya se han medido y se cumplen; falta registrar su aprobación en el acta de la reunión final.)*
 
 ## RNF-03 · Cliente web adaptable: cómo se comprueba
 
