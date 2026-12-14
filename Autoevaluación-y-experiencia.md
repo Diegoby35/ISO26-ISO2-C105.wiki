@@ -72,7 +72,32 @@ Guía para cada apartado:
 6. **Valoración del proyecto** (cómo lo veo en general).
 
 ### Diego Pérez — Coordinador
-*(pendiente)*
+
+**Qué he hecho.** Como coordinador he llevado el seguimiento del proyecto y de la wiki, y he sido el responsable de siete casos de uso, cada uno con su parte de servidor y de cliente web: CU32 (#188), CU23 (#192; el primer PR, #180, se cerró sin integrar y hubo que rehacerlo), CU24 (#220 con el cambio del modelo compartido de pacientes y #221 con el caso de uso), CU01 (#224), CU02 (#232), CU03 (#235) y CU09 (#252), que pasó de Ángel a mí en el acta nº 07. Después de la revisión de la profesora del 30/11 me encargué de las correcciones de coordinación: la vuelta de la `v0.1.0` a `develop`, el registro de desviaciones y el acta nº 06, el Plan v3 (D-31) y la correspondencia de las cuentas de los commits con el `.mailmap` (D-33) (#209, #210 y #213). También he mantenido coherentes la wiki y las issues de mis casos de uso (Iteraciones, Decisiones, Casos de prueba y tablero).
+
+---
+
+**Qué he aprendido.** Al principio me costó coger el ritmo y entender cómo encajaba todo: las ramas, las versiones, las decisiones, las issues y la wiki. Poco a poco lo fui pillando, hasta que al final seguía el mismo proceso en cada caso de uso casi de forma automática: reservar el número de decisión y la versión, crear la rama `feature` desde `develop`, implementar el servidor y el cliente con sus pruebas, pasar `mvn clean verify`, abrir el PR con la plantilla y, al integrarlo, actualizar la wiki y el tablero. He aprendido Git Flow de verdad (cada caso de uso en su rama y su PR, a `main` solo desde `release` o `hotfix`), el versionado MINOR por caso de uso, a trabajar con un proyecto Maven multimódulo y a diseñar las pruebas con clases de equivalencia, valores límite y conjetura de errores. También he entendido por qué un cambio en un modelo compartido va en su propio PR (D-15) y por qué conviene no tocar el código de los demás si se puede evitar.
+
+---
+
+**Uso de la IA.** He usado Claude Code para implementar los casos de uso, sus pruebas y la documentación. Mi forma de trabajar ha sido revisar todo antes de hacer el commit y pedirle que consultara antes de decidir nada que no fuera suyo. Le he tenido que corregir y frenar varias veces: no dejé que añadiera un estado nuevo a `EstadoCita` en el CU02, porque obligaba a cambiar el código de seis casos de uso de mis compañeros, y lo resolvimos con un registro propio de confirmaciones; decidí yo el alcance del CU03 (solo la parte del paciente); y, tras la revisión de Carla, aprendí a no dar por confirmado en el acta nada que el equipo no hubiera confirmado.
+
+---
+
+**Problemas y cómo los resolví.** Los problemas más repetidos fueron los conflictos entre PR abiertos a la vez y la numeración de decisiones y versiones. En el CU03 el PR entró en conflicto con el CU30, que se integró antes, y lo entregué un día tarde: lo resolví trayendo `develop` a mi rama y reordenando las decisiones. Para evitarlo empecé a reservar la decisión y la versión en la wiki al empezar cada caso de uso. También hubo un caso en el que mis datos de ejemplo ocupaban el mismo hueco que los de otro caso de uso y rompían su test; lo arreglé cambiando mis datos, sin tocar su test.
+
+---
+
+**Autocrítica.** Empecé despacio y mis casos de uso de la Release 2 terminaron tarde respecto al plan original, en parte porque antes dediqué tiempo a las correcciones de coordinación que pidió la profesora. Como coordinador debería haber organizado antes la numeración y el orden de integración de los PR, en vez de ir resolviendo los conflictos cuando aparecían. Aun así, creo que sí he mejorado como ingeniero del software: ahora entiendo para qué sirve planificar, documentar las decisiones y que cada cambio pase pruebas y la revisión de otra persona antes de entrar.
+
+---
+
+**Nota individual que creo que merezco: 8,5.** He terminado mis siete casos de uso con sus pruebas, he asumido el caso de uso que se reasignó en la última semana y me he encargado de las correcciones de coordinación del 30/11. No me pongo más porque al principio me costó arrancar y varios de mis casos de uso terminaron tarde.
+
+---
+
+**Valoración del proyecto.** El proyecto me parece muy completo: están implementados todos los casos de uso con sus pruebas y hay trazabilidad desde el requisito y la issue hasta el PR, la versión y la release. Ha sido exigente por la cantidad de casos de uso y por coordinar a seis personas, pero es el trabajo en el que más he aprendido cómo funciona un equipo de desarrollo real.
 
 ### Pablo Santillana — Secretario
 *(pendiente)*
