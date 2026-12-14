@@ -135,7 +135,7 @@ También he revisado PR de compañeros, como el #212 y el #251 del CU37. En el #
 
 ---
 
-**Nota individual que creo que merezco: 8.** He terminado mis siete casos de uso con sus pruebas, he cumplido como secretario con las actas y he mantenido al día la parte de la wiki que me tocaba, además de revisar el trabajo de compañeros. No me pongo más por los retrasos de mis primeros CU y porque parte de la documentación de mis issues se completó al final.
+**Nota individual que creo que merezco: 8,5.** He terminado mis siete casos de uso con sus pruebas, he cumplido como secretario con las actas y he mantenido al día la parte de la wiki que me tocaba, además de revisar el trabajo de compañeros. No me pongo más por los retrasos de mis primeros CU y porque parte de la documentación de mis issues se completó al final.
 
 ---
 
