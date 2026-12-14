@@ -431,15 +431,15 @@ Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Antes 
 
 | # | Qué falta | Dónde | Responsable | Para |
 |---|---|---|---|---|
-| 1 | Pasar el motivo del retraso del CU30 a la tabla de motivos de la Release 2 (ahora está en la fila de la iteración) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Pablo Menchén | `v0.3.0` |
-| 2 | Confirmar el motivo del retraso del CU33 y del CU15 (siguen «pendiente de confirmar») | [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones) | Ángel | 13/12 |
-| 3 | Cerrar las issues ya integradas del CU05 (#62, #85 y #86) y del CU34 (#144 y #145), y la #60 del CU03, que además sigue con «vX.Y.Z» en el título. *La #60 se cerró el 13/12 con una nota (Diego).* | Issues | Ángel y Diego | 13/12 |
+| 1 | ✅ **Hecho el 13/12/2026** (Pablo Menchén lo pasó a la tabla de motivos de la Release 2). Pasar el motivo del retraso del CU30 a la tabla de motivos de la Release 2 (ahora está en la fila de la iteración) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Pablo Menchén | `v0.3.0` |
+| 2 | ✅ **Hecho el 14/12/2026** (Ángel lo confirmó en el acta nº 06). Confirmar el motivo del retraso del CU33 y del CU15 (siguen «pendiente de confirmar») | [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones) | Ángel | 13/12 |
+| 3 | ⚠️ **Casi hecho (14/12/2026):** las issues del CU05 y del CU34 ya están cerradas; falta la versión y las casillas RADIT de la #60 (Diego, acta nº 08). Cerrar las issues ya integradas del CU05 (#62, #85 y #86) y del CU34 (#144 y #145), y la #60 del CU03, que además sigue con «vX.Y.Z» en el título. *La #60 se cerró el 13/12 con una nota (Diego).* | Issues | Ángel y Diego | 13/12 |
 | 4 | ✅ **Hecho el 13/12/2026.** Pasar las issues del CU09 (#43, #93 y #94) a Diego | Issues | Diego | 13/12 |
 | 5 | ✅ **Hecho el 14/12/2026** (#43 `v1.39.0`, #20 `v1.38.0` y #56 `v1.37.0`). Poner la versión en el título de las issues del CU09, el CU37 y el CU38 al terminarlos | Issues | Responsable de cada CU | `v1.0.0` |
-| 6 | Tablas de casos de prueba del CU09, el CU37 y el CU38 | [Casos de prueba](Casos-de-prueba) | Responsable de cada CU | `v1.0.0` |
+| 6 | ✅ **Hecho el 14/12/2026** (los 38 CU tienen su tabla). Tablas de casos de prueba del CU09, el CU37 y el CU38 | [Casos de prueba](Casos-de-prueba) | Responsable de cada CU | `v1.0.0` |
 | 7 | ✅ **Hecho el 14/12/2026.** Diagramas de análisis y diseño de los 38 CU: el PR #250, con los 28 que no estaban en el #239 ni en el #246 (incluidos el CU09 y el CU37), se fusionó el 14/12 | [Diagramas de análisis y diseño](Diagramas-de-análisis-y-diseño) | Equipo | `v1.0.0` |
 | 8 | ✅ **Hecho el 14/12/2026.** Volver a medir el RNF-03 con las pantallas de los CU integrados después del CU36 (CU22, CU08, CU09, CU37 y CU38): 39 páginas, ninguna se sale del ancho ni tiene controles pequeños | [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Carla | `v1.0.0` |
-| 9 | Autoevaluación de los seis miembros (todas siguen «pendiente») | [Autoevaluación y experiencia](Autoevaluación-y-experiencia) | Todos | 14/12 |
-| 10 | Horas de cada CU en el Excel | Excel de horas | Todos | 14/12 |
+| 9 | ✅ **Hecho el 14/12/2026** (las seis autoevaluaciones están publicadas). Autoevaluación de los seis miembros (todas siguen «pendiente») | [Autoevaluación y experiencia](Autoevaluación-y-experiencia) | Todos | 14/12 |
+| 10 | ✅ **Hecho el 14/12/2026** (38 de 38 CU con su tiempo real). Horas de cada CU en el Excel | Excel de horas | Todos | 14/12 |
 
 **Cómo se sigue:** igual que en el Plan v3. Al integrar cada CU se apunta su fin real, su versión y su release en [Iteraciones (PUD)](Iteraciones-(PUD)). Si una fecha del Plan v4 deja de ser viable, se decide en reunión, se registra en `DECISIONS.md` y se publica una nueva versión del plan, sin borrar las anteriores.
