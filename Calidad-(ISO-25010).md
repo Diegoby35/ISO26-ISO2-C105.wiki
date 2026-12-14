@@ -31,8 +31,8 @@ Características de calidad que el equipo seleccionó para el sistema y cómo se
 | Operaciones de cada servicio con test de acceso denegado | Seguridad | 100 % | Propuesta, pendiente de aprobar en reunión |
 | Operaciones sobre datos clínicos que quedan auditadas | Seguridad (responsabilidad) | 100 % de los servicios clínicos montados con su decorador | Propuesta, pendiente de aprobar en reunión |
 | PR integrados con la CI en verde y una revisión aprobada | Adecuación funcional y mantenibilidad | 100 % | ✅ Vigente: regla del repositorio |
-| Páginas que se salen del ancho de la pantalla, de 360 a 1920 px | Usabilidad y portabilidad (adaptabilidad) | 0 | ✅ 0 de 33 páginas el 11/12/2026 (RNF-03, D-52) |
-| Botones y campos de menos de 44 px de alto y casillas de menos de 24 px, hasta 768 px | Usabilidad (operabilidad y accesibilidad) | 0 | ✅ 0 el 11/12/2026 (RNF-03, D-52) |
+| Páginas que se salen del ancho de la pantalla, de 360 a 1920 px | Usabilidad y portabilidad (adaptabilidad) | 0 | ✅ 0 de 39 páginas el 14/12/2026, con los 38 CU (RNF-03, D-52) |
+| Botones y campos de menos de 44 px de alto y casillas de menos de 24 px, hasta 768 px | Usabilidad (operabilidad y accesibilidad) | 0 | ✅ 0 el 14/12/2026 (RNF-03, D-52) |
 
 > **Pendiente del equipo (D-08):** aprobar las métricas propuestas y la estrategia de pruebas de integración y sistema para la Transición.
 
@@ -52,17 +52,19 @@ El test `PaginaHtmlTest.cabeceraAdaptable` comprueba que la cabecera lleva estas
 
 **Medición (11/12/2026, `develop` con el CU36):** 33 páginas (el inicio y los 32 enlaces del menú) y 31 páginas de error, a 360, 375, 768, 1024, 1280 y 1920 px.
 
-| Ancho | Dispositivo | Antes del cambio (28 páginas) | Ahora (33 páginas) | Botones y campos de menos de 44 px | Casillas de menos de 24 px |
-|---|---|---|---|---|---|
-| 360 px | Móvil pequeño | 19 se salían | **0** | 0 | 0 |
-| 375 px | Móvil | — | **0** | 0 | 0 |
-| 768 px | Tableta | — | **0** | 0 | 0 |
-| 1024 px | Tableta horizontal | — | **0** | — | — |
-| 1280 px | Escritorio | 1 (`/lista-espera`) | **0** | — | — |
-| 1920 px | Escritorio grande | — | **0** | — | — |
+**Nueva medición (14/12/2026, `develop` con los 38 CU, `servidor` y `cliente-web` 1.39.0):** se repite con las pantallas de los CU integrados después del CU36 (CU22, CU08 del paciente y de Admisión, CU09, CU37 y CU38). Son **39 páginas** (el inicio y los 38 enlaces del menú), tal como se abren y con los datos de ejemplo, a los mismos seis anchos. Ninguna se sale del ancho, ningún botón, desplegable o campo baja de 44 px de alto hasta 768 px, ningún botón baja de 44 px de ancho y las 56 casillas y botones de opción (30 de ellos del CU09) miden al menos 24 px. Las 41 tablas que salen son de datos, con cabeceras (`th`). Además se abrieron las **37 páginas que reciben parámetros** con identificadores que no existen y muy largos, sin espacios: 32 muestran su mensaje de error, las otras 5 (`/estadisticas-solicitudes`, `/citas`, `/agenda-diaria`, `/informes-operativos` y `/reportes-uso`) muestran la pantalla sin datos, y ninguna se sale del ancho ni tiene controles pequeños a 360 y 768 px.
+
+| Ancho | Dispositivo | Antes del cambio (28 páginas) | 11/12 (33 páginas) | 14/12 (39 páginas) | Botones y campos de menos de 44 px | Casillas de menos de 24 px |
+|---|---|---|---|---|---|---|
+| 360 px | Móvil pequeño | 19 se salían | 0 | **0** | 0 | 0 |
+| 375 px | Móvil | — | 0 | **0** | 0 | 0 |
+| 768 px | Tableta | — | 0 | **0** | 0 | 0 |
+| 1024 px | Tableta horizontal | — | 0 | **0** | — | — |
+| 1280 px | Escritorio | 1 (`/lista-espera`) | 0 | **0** | — | — |
+| 1920 px | Escritorio grande | — | 0 | **0** | — | — |
 
 | Móvil (375 px) | Tabla desplazada en el móvil | Tableta (768 px) | Escritorio (1280 px) |
 |---|---|---|---|
 | ![CU01 en el móvil](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/movil-375-cu01-mis-citas.jpg?raw=true) | ![CU04: columna Cancelar](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/movil-375-cu04-tabla-desplazada.jpg?raw=true) | ![CU17 en la tableta](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/tableta-768-cu17-agendas.jpg?raw=true) | ![CU01 en el escritorio](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/capturas/rnf-03/escritorio-1280-cu01-mis-citas.jpg?raw=true) |
 
-**Límites:** se ha medido con el modo de dispositivo del navegador (Chromium), no en teléfonos reales, y falta Safari de iOS. No se midieron los resultados de enviar cada formulario. Las pantallas de los CU que faltan (CU22, CU08…) hay que medirlas antes de la `v1.0.0`.
+**Límites:** se ha medido con el modo de dispositivo del navegador (Chromium), no en teléfonos reales, y falta Safari de iOS. No se midieron los resultados de enviar cada formulario. Las pantallas de los CU integrados después del CU36 (CU22, CU08, CU09, CU37 y CU38) ya se midieron el 14/12/2026, antes de la `v1.0.0`.

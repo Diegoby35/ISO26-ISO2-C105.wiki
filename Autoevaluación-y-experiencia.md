@@ -62,7 +62,32 @@ Como ingeniero, he entendido bien los pasos que debe seguir un equipo para lleva
 Del resultado final me gusta el producto, pero lo que más me gusta es la wiki: cogimos ideas y referencias de los trabajos anteriores mejor valorados y quisimos añadir fotos y referencias y mantener una documentación cuidada. En general, estoy muy satisfecho con el trabajo del equipo.
 
 ### Carla — Experta en Maven
-*(pendiente)*
+
+**Qué he hecho.** Me he encargado de siete casos de uso: CU17 (#181), CU20 (#183), CU18 (#185), CU21 (#215), CU19 (#227), CU06 (#237) y CU08 (#243 y la corrección #244), además de las correcciones del CU17 y el CU20 tras la revisión (#186). Como experta en Maven configuré JaCoCo para que el build falle si la cobertura baja del 75 % (#201) e hice el hotfix `1.13.0` con su vuelta a `develop` (#202 y #203). También preparé la release `v0.2.0` (#228) y su vuelta a `develop` (#230), el cliente web adaptable con la retirada del cliente móvil (RNF-03, D-52, #241 y #242), la D-54 con el Plan v4 (#245) y el cierre de decisiones pendientes (#197). Al principio del proyecto hice la página de Planificación de la wiki y después el Excel de horas por caso de uso. He revisado unas veinte PR de mis compañeros.
+
+---
+
+**Qué he aprendido.** Empecé muy perdida. Cuando hubo que ponerse con el código no sabía ni abrir el proyecto en Visual Studio Code ni hacer una pull request, y al principio no entendía cosas como qué significa `-SNAPSHOT` en el `pom.xml` o por qué hay que subir la versión en cada caso de uso. Poco a poco he ido entendiendo Git Flow de verdad: que cada caso de uso va en su rama y en su propia PR aunque sea un arreglo, que a `main` solo llega lo que pasa por una rama `release` o `hotfix`, cuándo se cierra un hotfix y cómo se devuelve a `develop`, y que los commits tienen que ir con la cuenta de la universidad. Con Maven he aprendido a leer y tocar el `pom.xml` padre y el de cada módulo, a usar `mvn clean verify` antes de subir nada y a configurar Surefire y JaCoCo. Al final del proyecto hacía yo sola cosas que al principio me parecían imposibles, como preparar la release `v0.2.0` o revisar la PR de un compañero y decirle exactamente qué le faltaba.
+
+---
+
+**Uso de la IA.** He usado Claude Code para implementar mis casos de uso, sus pruebas y la documentación, y GitHub Copilot como segunda opinión para revisar las PR. Lo que me ha funcionado ha sido no aceptar nada sin entenderlo: le pedía que me explicara cada cambio, que me lo abriera en Visual Studio Code para revisarlo antes de hacer el commit y que lo comprobara contra el enunciado, la teoría y lo que ya había en el repositorio, sin inventarse nada. Muchas veces pasaba las observaciones de Copilot a Claude y al revés, y así salieron correcciones de concurrencia y de coherencia de estados en el CU18, el CU20 y el CU21. También he tenido que frenarla o corregirla: por ejemplo, no dejé que creara mi rama a partir de la de un compañero en vez de desde `develop`, rehíce las estimaciones de horas porque las primeras no eran realistas y le pedí comprobar si de verdad hacía falta el cliente móvil, lo que acabó en la D-52.
+
+---
+
+**Problemas y cómo los resolví.** Lo que más me costó fueron las versiones y los conflictos entre PR. Varias veces dos PR abiertas a la vez subían la misma versión o tocaban el mismo `DECISIONS.md`, y había que acordar el orden de fusión, traer `develop` a la rama y resolver los conflictos sin perder lo del otro. También tuve dudas sobre qué podía arreglar yo de otros casos de uso y qué tenía que pedir a su responsable; lo resolví hablándolo con el equipo y apuntándolo en `DECISIONS.md` y en las actas. Al principio mezclé en una sola PR arreglos de varios casos de uso y mis compañeros me dijeron que debía ir uno por PR; desde entonces lo he hecho así.
+
+---
+
+**Autocrítica.** Al principio dependía mucho de preguntar cada paso y tardaba más que mis compañeros en los primeros casos de uso, porque necesitaba entender todo antes de subirlo. También me habría venido bien leer el enunciado con más calma antes de algunas decisiones. Aun así, creo que sí he mejorado como ingeniera del software: ahora entiendo para qué sirve tener una planificación y revisarla cuando no se cumple, por qué se documentan las decisiones y por qué cada cambio tiene que estar probado y revisado por otra persona antes de entrar.
+
+---
+
+**Nota individual que creo que merezco: 9,5.** He terminado mis siete casos de uso con sus pruebas, he asumido tareas de integración del equipo como la release `v0.2.0`, el hotfix `1.13.0`, el cliente web adaptable (RNF-03) y su medición, y he revisado y ayudado a corregir mucho trabajo de mis compañeros, sobre todo en los últimos días antes de la entrega. Mis primeros casos de uso tuvieron retrasos y necesitaron correcciones, pero la mejora desde entonces ha sido muy grande y creo que se ve en el trabajo de las últimas semanas.
+
+---
+
+**Valoración del proyecto.** Lo veo bastante completo: los casos de uso están implementados con sus pruebas, hay trazabilidad desde el requisito hasta la release y hemos ido corrigiendo lo que nos indicaba la profesora. Ha sido un proyecto exigente por la cantidad de casos de uso y la coordinación entre seis personas, pero es el que más me ha enseñado sobre cómo se trabaja en un equipo de desarrollo real.
 
 ### Pablo Menchén — Experto en Programación
 Yo me he encargado de los casos de uso: CU30 (#234 y fix #236), CU37 (#251), CU28 (#204), CU29 (#217), CU25 (#170 y fix 193) y CU27 (#189 y fix #196)
