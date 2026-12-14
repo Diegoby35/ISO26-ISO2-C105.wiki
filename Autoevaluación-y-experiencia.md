@@ -212,7 +212,48 @@ En lo que respecta a en que he mejorado como ingeniero del software, he entendid
 En general veo el proyecto bastante bien, creo que todos nos hemos esforzado para cubrir todos los requisitos del problema, las cosas que no se consideraban en el enunciado y los problemas que iban surgiendo
 
 ### Ángel — Experto en Inteligencia Artificial
-*(pendiente)*
+
+**Qué he hecho.** Me he encargado de cinco casos de uso, cada uno con su parte de servidor, su cliente web y sus pruebas:
+- CU33, gestión de roles y permisos (#177, 17/11). El primer PR (#175) lo cerré sin integrar y lo rehíce.
+- CU15, consulta de solicitudes de pruebas por el médico (#190, 25/11), con la corrección #198 para usar el modelo común de solicitudes (D-10).
+- CU34, auditoría de actividades del sistema (#218, 07/12), con su propio registro de eventos, separado de la auditoría clínica del CU35.
+- CU05, notificaciones y recordatorios de citas (#216, 08/12). En la corrección #226 recuperé su decisión (D-43), que se había perdido al integrarlo, y apliqué lo que salió en la revisión.
+- CU36, integración con los sistemas hospitalarios (#238, 11/12). Configura las conexiones con el SSO, la HCE, Admisión y el RIS/PACS, avisa de los fallos de conexión y los deja en la auditoría del CU34. Además, implementa el `IRisPacs` que dejó preparado el CU19.
+
+En la wiki he hecho:
+- la fila de cada uno de mis CU en Iteraciones, con su desviación y su motivo;
+- las tablas de casos de prueba de mis cinco CU;
+- mis decisiones (D-27, D-38, D-43 y D-50) en la página de Decisiones, con la reserva de números antes de cada PR;
+- la página de la Parte Testing.
+
+Al empezar el proyecto también redacté las notas de las primeras reuniones.
+
+---
+
+**Qué he aprendido.** Lo que más me ha servido es entender cómo se trabaja con Git Flow en un equipo: cada caso de uso en su rama desde `develop`, su PR con la plantilla y sus `Closes`, la CI en verde y la revisión de un compañero antes de entrar. He aprendido a resolver conflictos trayendo `develop` a mi rama cuando otros PR se integraban antes. Con el CU36 tuve que hacerlo con el CU03, el CU06 y el cliente web adaptable, sin quitar nada de lo suyo. También he aprendido a conectar mi caso de uso con el de otro a través de su interfaz sin cambiar su lógica: el CU36 usa el mismo contrato del RIS/PACS que el CU19. En pruebas, he aprendido a diseñar los casos con clases de equivalencia, valores límite y conjetura de errores y a que cada fila de la tabla apunte a un test real.
+
+---
+
+**Uso de la IA.** He usado Claude Code para generar el código de mis casos de uso, tanto del servidor como del cliente web, y sus pruebas, además de la documentación (`DECISIONS.md` y los README) y las tablas de casos de prueba de la wiki. Lo que mejor me ha funcionado ha sido pedirle que siguiera el estilo de lo que ya habían hecho mis compañeros y que me enseñara qué ficheros cambiaba y el resultado de `mvn clean verify` antes de subir nada. También he tenido que frenarla y corregirla:
+- En el CU36 tocó una línea de la fábrica del CU19. No la subí hasta hablarlo con Carla, y además pidió que se corrigiera un comentario.
+- En el CU34 se usó la numeración que nos indicaron en la revisión sin comprobar las PR abiertas.
+- En los commits se ponía como coautora, y le pedí que no lo hiciera.
+
+---
+
+**Problemas y cómo los resolví.** El mayor problema fue la numeración del CU34. Al actualizar la rama usé la D-38 y la 1.22.0 sin ver que el PR del CU07 ya las tenía, y hubo que renumerar el CU07 y el CU04. Además, abrí el PR contra `main` por error, falló el check de Git Flow y tuve que cambiarlo a `develop` y cerrar el duplicado (#219). Desde entonces reviso las PR abiertas y anuncio por el grupo la decisión y la versión antes de empezar, como hice con la D-50 del CU36. En el CU05, la decisión se perdió al resolver conflictos y la recuperé en un PR de corrección. También hubo un error en la planificación: el CU09 aparecía a mi nombre y al final lo hizo Diego.
+
+---
+
+**Autocrítica.** Mis primeros casos de uso llegaron tarde. El CU33 (+14 días) y el CU15 (+13) se retrasaron en parte por causas de todo el equipo, la estructura Maven y la estrategia del cliente, pero en la Release 2 empecé el CU34 y el CU05 más tarde de lo planificado. Debería haber comprobado la numeración y las PR abiertas desde el principio, no después de que chocara el CU34. Buena parte del código la generó la IA y mi trabajo fue sobre todo dirigirla, revisarla y comprobarla. Aun así, creo que sí he mejorado como ingeniero del software: ahora entiendo por qué se reserva cada número, se documenta cada decisión y nada entra en `develop` sin pruebas y sin revisión.
+
+---
+
+**Nota individual que creo que merezco: 9.** Creo que he trabajado bien: he terminado mis cinco casos de uso con sus pruebas, su documentación y su parte de la wiki, y el CU36 conecta con el trabajo de otros sin romperlo. He tenido algunos retrasos, pero he ido corrigiendo lo que me indicaban mis compañeros y la profesora, y desde el CU34 he cambiado mi forma de trabajar para no volver a chocar con los demás.
+
+---
+
+**Valoración del proyecto.** Lo veo completo y bien trazado, desde el requisito hasta la release. Lo más difícil ha sido coordinarnos con tantos PR abiertos a la vez, y lo que más me llevo es haber trabajado como en un equipo de desarrollo real, con revisiones, releases y documentación al día.
 
 ---
 ## Evaluación de la asignatura
