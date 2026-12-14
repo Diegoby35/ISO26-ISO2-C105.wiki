@@ -376,8 +376,8 @@ Al revisar la planificación se vio que el responsable de varios CU de la Releas
 
 # Acta de reunión nº 08 — Cierre de la Release 3 y preparación de la entrega final (`v1.0.0`)
 
-**Fecha:** 14/12/2026 · **Tipo:** registro de seguimiento y cierre antes de la release `v1.0.0`, preparado a partir de los acuerdos del grupo del equipo, del historial del repositorio y de la wiki.
-**Redacta el acta:** Pablo Santillana (secretario), a partir de un guion del equipo. Publicada el 14/12/2026.
+**Fecha:** 14/12/2026 · **Tipo:** registro de seguimiento y cierre de la release `v1.0.0`, preparado a partir de los acuerdos del grupo del equipo, del historial del repositorio y de la wiki.
+**Redacta el acta:** Pablo Santillana (secretario), a partir de un guion del equipo. Publicada el 14/12/2026 y actualizada ese mismo día con la `v1.0.0`.
 **Periodo que recoge:** desde el acta nº 07 (12/12/2026, antes de la `v0.3.0`) hasta el 14/12/2026.
 
 ## Orden del día
@@ -394,7 +394,7 @@ Al revisar la planificación se vio que el responsable de varios CU de la Releas
 
 ### 1. Trabajo integrado desde el acta nº 07
 
-Todos los PR del periodo los ha aprobado y fusionado Carla, que en ninguno es la autora.
+Todos los PR los ha aprobado y fusionado una persona distinta del autor: Carla todos menos el #254, que es suyo y lo fusionó Óscar.
 
 | Fecha | Responsable | Qué se ha integrado | PR |
 | :--- | :--- | :--- | :--- |
@@ -404,8 +404,12 @@ Todos los PR del periodo los ha aprobado y fusionado Carla, que en ninguno es la
 | 13/12 | Pablo Menchén | CU37 - Estadísticas globales del servicio (`1.38.0`, D-56) | #251 |
 | 14/12 | Diego | CU09 - Responder encuesta de satisfacción (`1.39.0`, D-57) | #252 |
 | 14/12 | Óscar | Diagramas de análisis y diseño de los 28 CU que faltaban: con el #239 y el #246 ya están los 38 | #250 |
+| 14/12 | Carla | Medición del RNF-03 del 14/12 en `docs/WIKI_CALIDAD_ISO25010.md`, fusionado por Óscar | #254 |
+| 14/12 | Óscar | README de la raíz del repositorio | #253 |
+| 14/12 | Óscar | Release `v1.0.0`: rama `release/1.0.0` → `main` y etiqueta `v1.0.0` | #255 |
+| 14/12 | Óscar | Vuelta de la `v1.0.0` a `develop` (D-30); `develop` pasa a `1.1.0-SNAPSHOT` | #256 |
 
-**Abiertos a 14/12/2026:** #253 (Óscar, README de la raíz del repositorio) y #254 (Carla, medición del RNF-03 del 14/12 en `docs/WIKI_CALIDAD_ISO25010.md`). Los dos son solo de documentación y tienen que entrar antes de la `v1.0.0`.
+**Abiertos a 14/12/2026:** ninguno.
 
 **Issues cerradas en el periodo:** CU08 (#42, #91 y #92), CU22 (#18, #119 y #120), CU38 (#56, #152 y #153), CU37 (#20, #150 y #151), CU03 (#60, cerrada el 13/12 con la parte de Admisión pendiente, ver punto 5), CU09 (#43, #93 y #94) y las del CU05 y el CU34 de Ángel (#62, #85, #86, #144 y #145). No queda ninguna issue abierta.
 
@@ -416,7 +420,7 @@ Todos los PR del periodo los ha aprobado y fusionado Carla, que en ninguno es la
 ### 2. Releases
 
 - **`v0.3.0`:** publicada el 12/12/2026, como decía el Plan v4 (#247), con su vuelta a `develop` (#248). Lleva 9 CU: los siete que no entraron en la `v0.2.0` (CU02, CU03, CU06, CU10, CU30, CU31 y CU36), el CU22 y el CU08, además del cliente web adaptable (D-52) y los diagramas del CU36.
-- **`v1.0.0`:** el Plan v4 la ponía el 13/12 o, como muy tarde, el 14/12. A la hora de cerrar esta acta todavía no está publicada, porque faltaban por integrar el CU09 (14/12, 02:49) y los diagramas (#250, 14/12). La crea Óscar desde `develop` con la rama `release/1.0.0` → `main`, la aprueba otra persona, se etiqueta `v1.0.0` y se vuelve a `develop` (D-30). Lleva el CU09, el CU37, el CU38 y los diagramas de los 38 CU, y es la versión que se entrega el 15/12/2026.
+- **`v1.0.0`:** publicada el 14/12/2026, el último día que permitía el Plan v4, con la rama `release/1.0.0` → `main` (#255, creada por Óscar y aprobada por Carla), la etiqueta `v1.0.0` y su [Release](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v1.0.0). Después volvió a `develop` (#256, D-30), que pasa a `1.1.0-SNAPSHOT`. Lleva el CU09, el CU37 y el CU38 (`servidor` y `cliente-web` 1.39.0), los diagramas de los 38 CU, el README de la raíz y la medición del RNF-03. Es la versión que se entrega el 15/12/2026.
 
 ### 3. Desviaciones de la Release 3 sobre el Plan v4
 
@@ -430,7 +434,7 @@ Datos de [Iteraciones (PUD)](Iteraciones-(PUD)), comparando con el fin previsto 
 
 - El CU09 se retrasó porque Diego se lo quedó en el acta nº 07 (D01) para dar más tiempo a Ángel, y lo empezó el 13/12.
 - Los diagramas de análisis y diseño de todos los CU (punto 7 del Plan v4) se terminaron el 14/12 con el #250.
-- La `v1.0.0` sale más tarde que en el Plan v4 (punto 2), pero antes de la entrega del 15/12.
+- La `v1.0.0` salió el 14/12, en el último día que permitía el Plan v4 y antes de la entrega del 15/12.
 
 ### 4. Calidad
 
@@ -446,7 +450,7 @@ Datos de [Iteraciones (PUD)](Iteraciones-(PUD)), comparando con el fin previsto 
   - la medición del RNF-03 sobre `develop` con los 38 CU.
 
   Las pruebas de carga y rendimiento, el empaquetado y el despliegue en preproducción que la iteración N tenía en la [Planificación](Planificación) no se hacen antes del 15/12.
-- **RNF-03 (cliente web adaptable):** nueva medición del 14/12 con los 38 CU: 39 páginas a seis anchos, ninguna se sale del ancho y no hay controles pequeños (Carla). Con esto está hecho el punto 8 del Plan v4. Falta pasarla al repositorio (#254).
+- **RNF-03 (cliente web adaptable):** nueva medición del 14/12 con los 38 CU: 39 páginas a seis anchos, ninguna se sale del ancho y no hay controles pequeños (Carla). Con esto está hecho el punto 8 del Plan v4, y la medición ya está también en el repositorio (#254).
 
 ### 5. Límites conocidos (fuera de la entrega)
 
@@ -473,13 +477,10 @@ Datos de [Iteraciones (PUD)](Iteraciones-(PUD)), comparando con el fin previsto 
 
 ## Tareas asignadas
 
+Al actualizar el acta con la `v1.0.0` ya estaban hechas la revisión del #253 y del #254, la `v1.0.0` con su vuelta a `develop`, la aprobación de las métricas en Calidad (Carla) y la `v1.0.0` en Iteraciones y en la Planificación (Óscar). Quedan:
+
 | Tarea | Responsable | Fecha límite |
 | :--- | :--- | :--- |
-| Revisar y fusionar el #253 (README de la raíz) | Otra persona distinta de Óscar | 14/12/2026 |
-| Revisar y fusionar el #254 (RNF-03 en `docs/WIKI_CALIDAD_ISO25010.md`) | Otra persona distinta de Carla | 14/12/2026 |
-| Crear `release/1.0.0`, publicar la `v1.0.0` y hacer la vuelta a `develop` | Óscar | 15/12/2026 |
 | Poner la versión en el título de la #60 (CU03, `v1.32.0`) y marcar sus casillas RADIT | Diego | 15/12/2026 |
 | Corregir la desviación del CU37 en Iteraciones (+6 días sobre el fin previsto) | Pablo Menchén | 15/12/2026 |
-| Quitar "Aprobación formal del equipo pendiente" de las tres métricas en Calidad, enlazando esta acta | Carla | 15/12/2026 |
-| Apuntar la `v1.0.0` en Iteraciones y en la Planificación cuando se publique | Óscar | 15/12/2026 |
 | Revisar cada uno sus horas en el Excel | Todos | 15/12/2026 |
