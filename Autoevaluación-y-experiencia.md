@@ -63,7 +63,7 @@ Del resultado final me gusta el producto, pero lo que más me gusta es la wiki: 
 
 ---
 
-**Nota que me pongo: 9 / 10.** He cumplido con mis seis casos de uso (servidor y cliente web), con la estructura Maven, las releases y toda la documentación y diagramas que me tocaban, y he ayudado al equipo a entender Git Flow. Me quito un punto por los dos fallos de la primera entrega, que debí detectar antes, y por las veces que la documentación fue por detrás del código.
+**Nota que me pongo: 8,5 / 10.** He cumplido con mis seis casos de uso (servidor y cliente web), con la estructura Maven, las releases y los diagramas y la documentación que me tocaban, y he ayudado al equipo a entender Git Flow. No me pongo más porque, siendo el experto en Git, los dos fallos de la primera entrega (subir de `develop` a `main` sin `release` y subir poco a `main`) eran de mi área y debí evitarlos desde el principio, no corregirlos después. Además, buena parte del código la generó la IA y mi aportación fue sobre todo supervisarlo.
 
 ### Carla — Experta en Maven
 
