@@ -75,6 +75,8 @@ Seguimiento real de cada iteración frente a la [Planificación](Planificación)
 
 **Release 3:** prevista el 07/12 como `v0.3.0` (Plan v3: lunes 14/12). Con el Plan v4 (D-54) se adelantó y se cerró el **12/12/2026** con la rama `release/0.3.0` → `main` (PR #247, aprobado por otra persona), la etiqueta **`v0.3.0`** y su [Release](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.3.0), con 9 CU: los siete que no entraron en la `v0.2.0` (CU02, CU03, CU06, CU10, CU30, CU31 y CU36) y el CU22 y el CU08 de la Release 3 (`servidor` y `cliente-web` 1.36.0). Lleva además el cliente web adaptable (D-52) y los diagramas de análisis y diseño del CU36 (#246). `develop` volvió a recibir la release y pasó a `1.0.0-SNAPSHOT` (PR #248). El CU09, el CU37 y el CU38 entran en la `v1.0.0`.
 
+**Entrega final:** prevista el 15/12 como `v1.0.0` (Plan v4: 13/12 o 14/12). Se cerró el **14/12/2026** con la rama `release/1.0.0` → `main` (PR #255, aprobado por Carla), la etiqueta **`v1.0.0`** y su [Release](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v1.0.0), con los 3 CU que faltaban (CU38, CU37 y CU09; `servidor` y `cliente-web` 1.39.0), los diagramas de análisis y diseño de los 38 CU (#250), el README de la raíz (#253) y la medición final del RNF-03 (#254). Con ella el sistema tiene los 38 CU integrados. `develop` vuelve a recibir la release en el PR #256, que lo pasa a `1.1.0-SNAPSHOT`.
+
 > Las fechas previstas de las iteraciones pendientes (It14 – It38) son las del plan original. Si dejan de ser viables, las nuevas fechas se deciden en reunión, se registran en `DECISIONS.md` y se publican en una **nueva versión del plan**, sin borrar la original. Desde el 30/11/2026 la columna **Fin replanificado (Plan v3)** recoge las fechas nuevas ([Plan v3](Planificación#10-plan-v3-replanificación-del-30112026), D-31); el fin previsto original no se toca.
 
 ## Desviaciones observadas
@@ -131,3 +133,6 @@ Los módulos empezaron en `1.0.0` en vez de `0.0.0` (ver [Gestión de la Configu
 | Release 3 (Plan v4) | 0.38.0 | 1.36.0 (en `main`, 12/12) | `v0.3.0` (12/12, `release/0.3.0`, PR #247) |
 | Tras volver a `develop` | — | 1.36.0; el siguiente CU sube a 1.37.0-SNAPSHOT | 1.0.0-SNAPSHOT (PR #248) |
 | Tras el CU38 | — | 1.37.0-SNAPSHOT (13/12, PR #249) | 1.0.0-SNAPSHOT |
+| Tras el CU37 y el CU09 | — | 1.38.0 (13/12, PR #251) y 1.39.0 (14/12, PR #252) | 1.0.0-SNAPSHOT |
+| Entrega final | — | 1.39.0 (en `main`, 14/12) | `v1.0.0` (14/12, `release/1.0.0`, PR #255) |
+| Tras volver a `develop` | — | 1.39.0; el siguiente CU sube a 1.40.0-SNAPSHOT | 1.1.0-SNAPSHOT (PR #256) |
