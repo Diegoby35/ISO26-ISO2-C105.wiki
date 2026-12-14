@@ -1,9 +1,9 @@
 # Diagramas de análisis y diseño
 
-Diagramas hechos en **Visual Paradigm 18.1** para los 36 casos de uso ya implementados. El CU09 y el CU37 todavía no están en `develop` y quedan pendientes.
+Diagramas hechos en **Visual Paradigm 18.1** para los 38 casos de uso.
 
 - **Proyecto de Visual Paradigm:** [`docs/diagramas/SESCAM-analisis-diseno.vpp`](https://github.com/Diegoby35/ISO26-ISO2-C105/tree/develop/docs/diagramas), con un paquete por CU.
-- **Diagramas de diseño:** salen del código de `develop`: los 9 primeros CU, del 10/12/2026; el CU36, del 12/12/2026, y los otros 26, del 13/12/2026: las clases, los métodos públicos y las relaciones reales del cliente web y del servidor.
+- **Diagramas de diseño:** salen del código de `develop`: los 9 primeros CU, del 10/12/2026; el CU36, del 12/12/2026, los otros 26, del 13/12/2026, y el CU09 y el CU37, del 14/12/2026: las clases, los métodos públicos y las relaciones reales del cliente web y del servidor.
 - **Diagramas de análisis:** usan los estereotipos *boundary*, *control* y *entity* del PUD.
 
 Para cada CU hay 5 diagramas:
@@ -16,7 +16,7 @@ Para cada CU hay 5 diagramas:
 
 Pulsa una imagen para verla a tamaño completo.
 
-> **Auditoría de accesos clínicos (CU35, D-22).** En los CU cuyo servicio se registra envuelto en un decorador `*ServiceAuditado` (CU01 a CU08, CU10 a CU15, CU18 a CU21, CU23 a CU26, CU28 a CU30), las secuencias de diseño dibujan ese decorador entre el controlador y el `*ServiceImpl`, con su llamada a `IAuditoriaClinica.registrar(...)` tras la operación y el registro `DENEGADO` cuando el servicio lanza `SecurityException`. El diagrama de clases de diseño incluye el decorador e `IAuditoriaClinica`, y en el análisis aparece como la clase de control `AuditoriaAccesosClinicos`. El CU29 usa el decorador del CU28 (`GestionListaEsperaServiceAuditado`), que registra el cambio de prioridad con el código `CU29` (D-36). El CU13 registra como usuario `SISTEMA` las necesidades de cita que crea el temporizador. No tienen decorador en el cableado real el CU16, el CU17, el CU22, el CU27, el CU31, el CU32 y el CU33, y el CU35 es la propia auditoría.
+> **Auditoría de accesos clínicos (CU35, D-22).** En los CU cuyo servicio se registra envuelto en un decorador `*ServiceAuditado` (CU01 a CU15, CU18 a CU21, CU23 a CU26, CU28 a CU30), las secuencias de diseño dibujan ese decorador entre el controlador y el `*ServiceImpl`, con su llamada a `IAuditoriaClinica.registrar(...)` tras la operación y el registro `DENEGADO` cuando el servicio lanza `SecurityException`. El diagrama de clases de diseño incluye el decorador e `IAuditoriaClinica`, y en el análisis aparece como la clase de control `AuditoriaAccesosClinicos`. El CU29 usa el decorador del CU28 (`GestionListaEsperaServiceAuditado`), que registra el cambio de prioridad con el código `CU29` (D-36). El CU09 registra la valoración como `CREAR` sobre la cita de la prueba (`CITA`). El CU13 registra como usuario `SISTEMA` las necesidades de cita que crea el temporizador. No tienen decorador en el cableado real el CU16, el CU17, el CU22, el CU27, el CU31, el CU32, el CU33 y el CU37 (que solo muestra datos agregados), y el CU35 es la propia auditoría.
 >
 > **Auditoría del sistema (CU34).** El CU34, el CU36 y el CU38 no tocan datos clínicos: registran sus eventos en la auditoría del sistema a través de `IRegistroActividad`.
 >
@@ -34,7 +34,7 @@ Pulsa una imagen para verla a tamaño completo.
 | [CU06](#cu06--notificación-de-disponibilidad-de-informes) | Notificación de disponibilidad de informes | Paciente / sistema | Un temporizador avisa al paciente de cada informe firmado una sola vez por versión, y el paciente consulta sus avisos. |
 | [CU07](#cu07--consulta-del-historial-de-pruebas-realizadas) | Consulta del historial de pruebas realizadas | Paciente | El paciente ve sus pruebas realizadas y el resultado de cada una: fecha de realización y versión firmada vigente del informe. |
 | [CU08](#cu08--comunicar-incidencias) | Comunicar incidencias | Paciente / Administrativo | El paciente comunica una incidencia sobre una cita suya, se avisa a Admisión y el administrativo la cierra con una respuesta. |
-| CU09 | Responder encuesta de satisfacción | Paciente | Pendiente: aún no está implementado en `develop`. Sus diagramas se añadirán cuando se integre. |
+| [CU09](#cu09--responder-encuesta-de-satisfacción) | Responder encuesta de satisfacción | Paciente | El paciente ve sus pruebas realizadas y valora cada una de 1 a 5 con un comentario opcional; solo las suyas, solo las ya realizadas y una sola vez por prueba, y cada acceso queda en la auditoría clínica. |
 | [CU10](#cu10--acceso-a-información-sobre-pruebas-de-seguimiento-y-revisiones-periódicas) | Acceso a información sobre pruebas de seguimiento y revisiones periódicas | Paciente | Plan de seguimiento del paciente: cada prescripción con su periodicidad, las próximas revisiones calculadas desde hoy y las indicaciones de preparación. |
 | [CU11](#cu11--solicitud-de-pruebas-diagnósticas) | Solicitud de pruebas diagnósticas | Médico | El médico solicita una prueba para un paciente a su cargo; se comprueba el catálogo y se crea la solicitud PENDIENTE con los requisitos de preparación. |
 | [CU12](#cu12--prescripción-de-pruebas-de-seguimiento) | Prescripción de pruebas de seguimiento | Médico | El médico prescribe una prueba periódica (motivo, cada cuántas semanas o meses y número de revisiones) para un paciente a su cargo. |
@@ -62,7 +62,7 @@ Pulsa una imagen para verla a tamaño completo.
 | [CU34](#cu34--auditoría-de-actividades-del-sistema) | Auditoría de actividades del sistema | Administrador | Consulta filtrada de los eventos del sistema (sesiones, cambios de administración y fallos de integración); la propia consulta queda registrada. |
 | [CU35](#cu35--auditoría-de-accesos-a-datos-clínicos) | Auditoría de accesos a datos clínicos | Administrador | Decoradores `*ServiceAuditado` que registran cada acceso en un registro de solo lectura, y consulta de ese registro por el administrador. |
 | [CU36](#cu36--integración-con-los-sistemas-hospitalarios) | Integración con los sistemas hospitalarios | Administrador | Configuración validada de la conexión con SSO, HCE, Admisión y RIS/PACS, y comprobación de las conexiones activas: un sistema que no responde deja una alerta y un evento en la auditoría del sistema. |
-| CU37 | Estadísticas globales del servicio | Administrador | Pendiente: aún no está implementado en `develop`. Sus diagramas se añadirán cuando se integre. |
+| [CU37](#cu37--estadísticas-globales-del-servicio) | Estadísticas globales del servicio | Administrador | Indicadores agregados del hospital sin datos personales: usuarios por rol, solicitudes y citas por estado, tendencia de los últimos doce meses y solicitudes por tipo de prueba. |
 | [CU38](#cu38--reportes-de-uso-del-sistema) | Reportes de uso del sistema | Administrador | Reporte de uso de un periodo a partir de los eventos del sistema y los accesos clínicos, por tipo de usuario, caso de uso y día, descargable en CSV o PDF. |
 
 ## CU01 · Consulta de citas programadas
@@ -256,6 +256,30 @@ Pulsa una imagen para verla a tamaño completo.
 ### Boceto de pantalla
 
 <a href="diagramas/analisis-y-diseno/CU08-5-boceto.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU08-5-boceto.jpg?v=1" alt="CU08 Boceto de pantalla" width="100%"/></a>
+
+## CU09 · Responder encuesta de satisfacción
+
+**Actor:** Paciente. El paciente ve sus pruebas realizadas y valora cada una de 1 a 5 con un comentario opcional; solo las suyas, solo las ya realizadas y una sola vez por prueba, y cada acceso queda en la auditoría clínica.
+
+### Clases de análisis
+
+<a href="diagramas/analisis-y-diseno/CU09-1-clases-analisis.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU09-1-clases-analisis.jpg?v=1" alt="CU09 Clases de análisis" width="100%"/></a>
+
+### Secuencia de análisis
+
+<a href="diagramas/analisis-y-diseno/CU09-2-secuencia-analisis.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU09-2-secuencia-analisis.jpg?v=1" alt="CU09 Secuencia de análisis" width="100%"/></a>
+
+### Clases de diseño
+
+<a href="diagramas/analisis-y-diseno/CU09-3-clases-diseno.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU09-3-clases-diseno.jpg?v=1" alt="CU09 Clases de diseño" width="100%"/></a>
+
+### Secuencia de diseño
+
+<a href="diagramas/analisis-y-diseno/CU09-4-secuencia-diseno.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU09-4-secuencia-diseno.jpg?v=1" alt="CU09 Secuencia de diseño" width="100%"/></a>
+
+### Boceto de pantalla
+
+<a href="diagramas/analisis-y-diseno/CU09-5-boceto.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU09-5-boceto.jpg?v=1" alt="CU09 Boceto de pantalla" width="100%"/></a>
 
 ## CU10 · Acceso a información sobre pruebas de seguimiento y revisiones periódicas
 
@@ -904,6 +928,30 @@ Pulsa una imagen para verla a tamaño completo.
 ### Boceto de pantalla
 
 <a href="diagramas/analisis-y-diseno/CU36-5-boceto.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU36-5-boceto.jpg?v=1" alt="CU36 Boceto de pantalla" width="100%"/></a>
+
+## CU37 · Estadísticas globales del servicio
+
+**Actor:** Administrador. Indicadores agregados del hospital sin datos personales: usuarios por rol, solicitudes y citas por estado, tendencia de los últimos doce meses y solicitudes por tipo de prueba.
+
+### Clases de análisis
+
+<a href="diagramas/analisis-y-diseno/CU37-1-clases-analisis.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU37-1-clases-analisis.jpg?v=1" alt="CU37 Clases de análisis" width="100%"/></a>
+
+### Secuencia de análisis
+
+<a href="diagramas/analisis-y-diseno/CU37-2-secuencia-analisis.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU37-2-secuencia-analisis.jpg?v=1" alt="CU37 Secuencia de análisis" width="100%"/></a>
+
+### Clases de diseño
+
+<a href="diagramas/analisis-y-diseno/CU37-3-clases-diseno.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU37-3-clases-diseno.jpg?v=1" alt="CU37 Clases de diseño" width="100%"/></a>
+
+### Secuencia de diseño
+
+<a href="diagramas/analisis-y-diseno/CU37-4-secuencia-diseno.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU37-4-secuencia-diseno.jpg?v=1" alt="CU37 Secuencia de diseño" width="100%"/></a>
+
+### Boceto de pantalla
+
+<a href="diagramas/analisis-y-diseno/CU37-5-boceto.jpg?v=1"><img src="diagramas/analisis-y-diseno/CU37-5-boceto.jpg?v=1" alt="CU37 Boceto de pantalla" width="100%"/></a>
 
 ## CU38 · Reportes de uso del sistema
 
