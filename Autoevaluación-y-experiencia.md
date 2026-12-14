@@ -100,7 +100,46 @@ Guía para cada apartado:
 **Valoración del proyecto.** El proyecto me parece muy completo: están implementados todos los casos de uso con sus pruebas y hay trazabilidad desde el requisito y la issue hasta el PR, la versión y la release. Ha sido exigente por la cantidad de casos de uso y por coordinar a seis personas, pero es el trabajo en el que más he aprendido cómo funciona un equipo de desarrollo real.
 
 ### Pablo Santillana — Secretario
-*(pendiente)*
+
+**Qué he hecho.** Me he encargado de siete casos de uso, cada uno con su parte de servidor, su cliente web y sus pruebas:
+- CU16, gestión de agendas de realización (#174, 17/11).
+- CU35, auditoría de accesos a datos clínicos (#184, 23/11), con los decoradores que dejan la traza de los demás casos de uso.
+- CU26, cancelación de una cita (#208, 30/11).
+- CU07, historial de pruebas del paciente (#222, 07/12).
+- CU04, solicitud de cancelación por el paciente (#223, 07/12).
+- CU31, informes operativos (#233, 09/12).
+- CU38, reportes de uso del sistema con descarga en CSV y PDF (#249, 13/12). En el mismo PR corregí el filtro de incidencias del CU31 que salió en la revisión.
+
+Al principio redacté las issues del bloque de estadísticas y auditoría (RF22, RF31, RF34, RF35, RF37 y RF38). Como secretario he redactado y publicado las actas nº 01 a 05 y la nº 07, y he llevado buena parte de la wiki:
+- la fila de cada CU en Iteraciones, con su desviación y su motivo;
+- las tablas de casos de prueba de mis siete CU;
+- las decisiones en la página de Decisiones y la reserva de números antes de cada PR.
+
+También he revisado PR de compañeros, como el #212 y el #251 del CU37. En el #251 subí yo las correcciones de la revisión: el `.gitignore`, la dependencia con el CU38 y la D-56.
+
+---
+
+**Qué he aprendido.** Lo que más me ha servido es entender el flujo completo de un caso de uso en un equipo: reservar la decisión y la versión, crear la rama desde `develop`, abrir el PR con su descripción y sus `Closes`, esperar a la CI y a la revisión, y después cerrar la documentación (issue con su versión, iteración, casos de prueba y horas). He aprendido a resolver conflictos trayendo `develop` a mi rama cuando otro PR se fusionaba antes que el mío, como pasó con el CU07 y el CU04 frente al CU34 y con el CU31 frente al CU02. También he aprendido a diseñar contratos entre servidor y cliente reutilizando modelos compartidos sin romper los de otros. Por ejemplo, el CU38 lee los registros del CU34 y del CU35 sin tener datos propios. En pruebas, he aprendido a escribir las tablas de clases de equivalencia, valores límite y conjetura de errores a partir de los tests reales, y no al revés.
+
+---
+
+**Uso de la IA.** He usado Claude Code para implementar mis casos de uso y sus pruebas, para preparar las actas a partir del historial del repositorio y para las tablas de casos de prueba. También lo he usado para revisar lo que me pasaban los compañeros antes de publicarlo. Por ejemplo, el borrador del acta nº 07 traía cosas del trabajo de teoría y PR que no estaban bien, y se corrigieron antes de subirla. Lo que he intentado es no aceptar nada sin comprobarlo contra GitHub: qué PR estaban realmente fusionados, qué tests existían o qué versión tocaba. He tenido que corregir o rechazar cosas, como una descripción de PR que daba por hecha una prueba manual que yo no había hecho, o datos de un acta que no coincidían con el repositorio.
+
+---
+
+**Problemas y cómo los resolví.** Mis primeros casos de uso se retrasaron respecto al plan original, el CU35 bastante (+18 días), y el CU04 y el CU07 se me juntaron con el trabajo de teoría de Testing. Lo resolví con el Plan v3 y dejando registrado el motivo de cada retraso en Iteraciones y en las actas. Otro problema fue que no tenía Maven instalado en mi ordenador, así que dependía de la integración continua para saber si el build pasaba. Por eso revisaba siempre que el PR saliera en verde antes de pedir la revisión.
+
+---
+
+**Autocrítica.** Debería haber empezado antes los casos de uso de la Release 2 y no dejar que se me acumularan con las entregas de otras asignaturas. También debería haber revisado antes la coherencia entre el plan, las issues y las actas: algunas cosas, como los responsables de la tabla de requisitos o las casillas RADIT de las issues, se corrigieron al final. Buena parte del código la generó la IA y mi trabajo fue sobre todo dirigirla, revisarla y comprobarla. Aun así, creo que sí he mejorado como ingeniero del software: ahora entiendo por qué se planifica, se documenta cada decisión y nada entra en `develop` sin pruebas y sin revisión.
+
+---
+
+**Nota individual que creo que merezco: 8.** He terminado mis siete casos de uso con sus pruebas, he cumplido como secretario con las actas y he mantenido al día la parte de la wiki que me tocaba, además de revisar el trabajo de compañeros. No me pongo más por los retrasos de mis primeros CU y porque parte de la documentación de mis issues se completó al final.
+
+---
+
+**Valoración del proyecto.** Lo veo completo y bien trazado, desde el requisito hasta la release. Lo más difícil ha sido coordinarnos seis personas con tantos PR a la vez, y lo que más me llevo es haber trabajado como en un equipo real, con revisiones, releases y documentación viva.
 
 ### Óscar — Experto en Git
 Mi rol en el equipo ha sido doble: Experto en Git y Secretario. Como experto en Git me encargué del diseño de ramas y de las releases: abrí `release/0.1.0`, `release/0.2.0` y `release/0.3.0` (#207, #225, #247) y la vuelta a `develop` (#248), y dejé escritos el criterio de ramas y versiones (D-29, D-30), la plantilla de *pull request* y el check que impide llegar a `main` desde una rama que no sea `release/*` o `hotfix/*` (#206).
