@@ -421,7 +421,7 @@ Cada CU lo hace la persona asignada en su issue (acta nº 07, D01).
 |---|---|---|---|---|
 | CU08 - Comunicar incidencias | Diego | Carla | — | ✅ Integrado el 12/12 (#243 y #244, `1.36.0`) |
 | CU22 - Estadísticas de solicitudes del médico | Pablo Santillana | Óscar | — | ✅ Integrado el 12/12 (#240, `1.35.0`) |
-| CU09 - Encuestas de satisfacción | Diego (issue asignada a Ángel) | Diego | domingo 13/12 | 🔍 PR #252 abierto el 13/12 (`1.39.0`, D-57); issues #43, #93 y #94 ya a nombre de Diego |
+| CU09 - Encuestas de satisfacción | Diego (issue asignada a Ángel) | Diego | domingo 13/12 | ✅ Integrado el 14/12 a las 02:49 (#252, `1.39.0`, D-57) |
 | CU37 - Estadísticas globales del servicio | Pablo Santillana | Pablo Menchén | domingo 13/12 | ✅ Integrado el 13/12 (#251, `1.38.0`) |
 | CU38 - Reportes de uso del sistema | Pablo Santillana | Pablo Santillana | domingo 13/12 | ✅ Integrado el 13/12 (#249, `1.37.0`) |
 
@@ -433,9 +433,9 @@ Lista revisada el 12/12/2026 contra el repositorio, las issues y la wiki. Antes 
 |---|---|---|---|---|
 | 1 | Pasar el motivo del retraso del CU30 a la tabla de motivos de la Release 2 (ahora está en la fila de la iteración) | [Iteraciones (PUD)](Iteraciones-(PUD)) | Pablo Menchén | `v0.3.0` |
 | 2 | Confirmar el motivo del retraso del CU33 y del CU15 (siguen «pendiente de confirmar») | [Acta nº 06](Acta-de-reuniones#acta-de-reunión-nº-06--seguimiento-de-la-release-1-y-registro-de-desviaciones) | Ángel | 13/12 |
-| 3 | Cerrar las issues ya integradas del CU05 (#62, #85 y #86) y del CU34 (#144 y #145), y la #60 del CU03, que además sigue con «vX.Y.Z» en el título | Issues | Ángel y Diego | 13/12 |
-| 4 | Pasar las issues del CU09 (#43, #93 y #94) a Diego | Issues | Diego | 13/12 |
-| 5 | Poner la versión en el título de las issues del CU09, el CU37 y el CU38 al terminarlos | Issues | Responsable de cada CU | `v1.0.0` |
+| 3 | Cerrar las issues ya integradas del CU05 (#62, #85 y #86) y del CU34 (#144 y #145), y la #60 del CU03, que además sigue con «vX.Y.Z» en el título. *La #60 se cerró el 13/12 con una nota (Diego).* | Issues | Ángel y Diego | 13/12 |
+| 4 | ✅ **Hecho el 13/12/2026.** Pasar las issues del CU09 (#43, #93 y #94) a Diego | Issues | Diego | 13/12 |
+| 5 | ✅ **Hecho el 14/12/2026** (#43 `v1.39.0`, #20 `v1.38.0` y #56 `v1.37.0`). Poner la versión en el título de las issues del CU09, el CU37 y el CU38 al terminarlos | Issues | Responsable de cada CU | `v1.0.0` |
 | 6 | Tablas de casos de prueba del CU09, el CU37 y el CU38 | [Casos de prueba](Casos-de-prueba) | Responsable de cada CU | `v1.0.0` |
 | 7 | ✅ **Hecho el 14/12/2026.** Diagramas de análisis y diseño de los 38 CU: el PR #250, con los 28 que no estaban en el #239 ni en el #246 (incluidos el CU09 y el CU37), se fusionó el 14/12 | [Diagramas de análisis y diseño](Diagramas-de-análisis-y-diseño) | Equipo | `v1.0.0` |
 | 8 | ✅ **Hecho el 14/12/2026.** Volver a medir el RNF-03 con las pantallas de los CU integrados después del CU36 (CU22, CU08, CU09, CU37 y CU38): 39 páginas, ninguna se sale del ancho ni tiene controles pequeños | [Calidad (ISO 25010)](Calidad-(ISO-25010)) | Carla | `v1.0.0` |

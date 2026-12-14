@@ -27,7 +27,7 @@ Después, en el índice, se cambia "Pendiente" por el enlace a la sección.
 | CU06 | Carla | ✅ [Ver tablas](#cu06--notificación-de-disponibilidad-de-informes) |
 | CU07 | Pablo S. | ✅ [Ver tablas](#cu07--consulta-del-historial-de-pruebas-realizadas) |
 | CU08 | Carla | ✅ [Ver tablas](#cu08--comunicar-incidencias) |
-| CU09 | Diego | ✅ [Ver tablas](#cu09--responder-encuesta-de-satisfacción) (PR #252) |
+| CU09 | Diego | ✅ [Ver tablas](#cu09--responder-encuesta-de-satisfacción) |
 | CU10 | Óscar | ✅ [Ver tablas](#cu10--acceso-a-información-sobre-pruebas-de-seguimiento-y-revisiones-periódicas) |
 | CU11 | Óscar | ✅ [Ver tablas](#cu11--solicitud-de-pruebas-diagnósticas) |
 | CU12 | Óscar | ✅ [Ver tablas](#cu12--prescripción-de-pruebas-de-seguimiento) |

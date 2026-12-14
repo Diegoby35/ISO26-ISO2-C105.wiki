@@ -64,6 +64,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-54 | Plan v4: release `v0.3.0` el 12/12/2026 y `v1.0.0` antes de la entrega; cada CU de la Release 3 lo hace el responsable de su issue (acta nº 07) | Proceso |
 | D-55 | Reportes de uso del sistema (histórico hasta ayer, a partir de los registros del CU34 y el CU35; datos agregados por tipo de usuario, caso de uso y día; descarga en CSV y PDF generada por el servidor) | CU38 |
 | D-56 | Estadísticas globales del servicio| CU37 |
+| D-57 | Responder encuesta de satisfacción (una respuesta por prueba realizada, puntuación de 1 a 5 y comentario opcional; las consultas no tienen encuesta) | CU09 |
 
 ## Números reservados
 
@@ -77,7 +78,7 @@ Las decisiones de diseño y de proceso del proyecto se registran en el fichero *
 | D-54 (sin versión) | Plan v4: release `v0.3.0` y reparto real de la Release 3 (Carla), rama `feature/plan-v4` | Reservada el 12/12/2026 en el acta nº 07. Es de planificación, como la D-31, así que no cambia la versión de ningún módulo. Integrada el 12/12/2026 ([PR #245](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/245)) |
 | D-55 y versión `1.37.0` | CU38 - Reportes de uso del sistema (Pablo Santillana), PR #249 | Reservadas el 13/12/2026, después de la `v0.3.0`. El CU09 y el CU37 toman las siguientes libres (D-56 y `1.38.0`, D-57 y `1.39.0`) en el orden en que las reserven. Integradas el 13/12/2026 ([PR #249](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/249)). |
 | D-56 y versión `1.38.0` | CU37 - Estadísticas globales del servicio (Pablo Menchén), PR #251 | La D-55 y la `1.37.0` son del CU38 (PR #249). Añadida el 13/12/2026 en la revisión del #251 |
-| D-57 y versión `1.39.0` | CU09 - Responder encuesta de satisfacción (Diego), PR #252 | Reservadas el 13/12/2026: `develop` está en la D-56 y la `1.38.0` (CU37, PR #251) |
+| D-57 y versión `1.39.0` | CU09 - Responder encuesta de satisfacción (Diego), PR #252 | Reservadas el 13/12/2026: `develop` está en la D-56 y la `1.38.0` (CU37, PR #251). Integrada el 14/12/2026 (PR #252) |
 
 ## Cómo se registra una decisión
 
