@@ -61,6 +61,10 @@ Los problemas que tuvimos son los ya descritos arriba: las dos subidas erróneas
 Como ingeniero, he entendido bien los pasos que debe seguir un equipo para llevar a cabo un proyecto. Sobre todo he aprendido que no se trata solo de generar código, sino de construir a su alrededor un sistema útil y funcional, y de coordinarse con un equipo grande.
 Del resultado final me gusta el producto, pero lo que más me gusta es la wiki: cogimos ideas y referencias de los trabajos anteriores mejor valorados y quisimos añadir fotos y referencias y mantener una documentación cuidada. En general, estoy muy satisfecho con el trabajo del equipo.
 
+---
+
+**Nota que me pongo: 9 / 10.** He cumplido con mis seis casos de uso (servidor y cliente web), con la estructura Maven, las releases y toda la documentación y diagramas que me tocaban, y he ayudado al equipo a entender Git Flow. Me quito un punto por los dos fallos de la primera entrega, que debí detectar antes, y por las veces que la documentación fue por detrás del código.
+
 ### Carla — Experta en Maven
 
 **Qué he hecho.** Me he encargado de siete casos de uso: CU17 (#181), CU20 (#183), CU18 (#185), CU21 (#215), CU19 (#227), CU06 (#237) y CU08 (#243 y la corrección #244), además de las correcciones del CU17 y el CU20 tras la revisión (#186). Como experta en Maven configuré JaCoCo para que el build falle si la cobertura baja del 75 % (#201) e hice el hotfix `1.13.0` con su vuelta a `develop` (#202 y #203). También preparé la release `v0.2.0` (#228) y su vuelta a `develop` (#230), el cliente web adaptable con la retirada del cliente móvil (RNF-03, D-52, #241 y #242), la D-54 con el Plan v4 (#245) y el cierre de decisiones pendientes (#197). Al principio del proyecto hice la página de Planificación de la wiki y después el Excel de horas por caso de uso. He revisado unas veinte PR de mis compañeros.
