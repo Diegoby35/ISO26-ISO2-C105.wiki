@@ -2,6 +2,24 @@
 
 El enunciado pide que **todos los miembros del grupo** incorporen aquí una autoevaluación y una autocrítica de su experiencia en el proyecto. La autocrítica no tiene por qué ser negativa: se trata de identificar si hemos mejorado como ingenieros software.
 
+## Diario del proyecto
+
+Lo más importante que nos ha pasado, por orden, con los errores que nos hicieron cambiar la planificación y lo que aprendimos de GitHub y de Maven.
+
+| Fecha | Qué pasó | Qué cambió o qué aprendimos |
+|---|---|---|
+| 03/10/2026 | Se crea el repositorio y la primera estructura del proyecto. | Primer contacto con GitHub en equipo: permisos, ramas y *pull requests*. A varios nos costó al principio hasta clonar el proyecto y abrirlo en Visual Studio Code. |
+| 26/10/2026 | Planificación inicial en la wiki: casos de uso por prioridad, iteraciones del PUD, responsables y estimación de tiempo y de tokens. | La estimación se hizo pensando en trabajar sin IA, y luego la realidad fue muy distinta, unas veces más rápida y otras mucho más lenta. |
+| 09/11/2026 | `pom.xml` padre con los módulos `servidor` y `cliente` (#162) y CI de Maven en GitHub Actions (#165). | Aprendimos a organizar un proyecto Maven multimódulo y a que cada PR pase `mvn verify` en la CI antes de fusionarse. |
+| 16/11/2026 | Se integra el primer caso de uso, el CU11 (#168), con la convención de paquetes por actor y funcionalidad y JaCoCo al 75 %. | Quedó fijado el patrón que seguimos en todos los CU: contrato en el servidor, implementación, fábrica con datos de ejemplo, cliente web y pruebas. |
+| 17–24/11/2026 | Muchas PR abiertas a la vez: varias subían la misma versión o tocaban el mismo `DECISIONS.md`, y al fusionarlas en otro orden aparecieron saltos de versión y conflictos. | Acordamos reservar en la wiki el número de decisión y de versión antes de abrir cada PR y fusionar en el orden en que se abren. |
+| 27/11/2026 | Cerramos la Release 1 integrando `develop` directamente en `main` (#199) y corregimos la versión con un `hotfix/1.13.0` (#202). | Fue nuestro error de Git Flow más importante: a `main` solo debe llegar una rama `release/*` o `hotfix/*`. Además, JaCoCo pasó a hacer fallar el build por debajo del 75 % (#201). |
+| 30/11/2026 | Revisión de la profesora: faltaban releases y varios commits no se habían hecho con la cuenta de la UCLM. Rehicimos la entrega con `release/0.1.0` y la etiqueta `v0.1.0` (D-30, #207), creamos el `.mailmap` y publicamos el Plan v3. | Desde entonces todas las subidas a `main` se hacen desde una rama `release`, con su etiqueta, sus notas y su vuelta a `develop`, y el check del repositorio impide hacerlo de otra forma (#206). |
+| 08/12/2026 | Release `v0.2.0` (#228) con 13 CU. | Siete CU de la Release 2 no llegaron a tiempo y entraron después en `develop`. |
+| 10–11/12/2026 | La profesora aprueba quitar el cliente móvil y hacer un único cliente web adaptable (D-52, RNF-03, #241). Se mide en el navegador a seis anchos. | Cambio de alcance documentado en la planificación sin borrar el plan anterior. Aprendimos a medir un requisito no funcional en lugar de darlo por hecho. |
+| 12/12/2026 | La profesora nos indica que deberíamos haber hecho más releases. Publicamos el Plan v4 (D-54) y la `v0.3.0` (#247) con los siete CU que faltaban, el CU22 y el CU08. | Más releases y más pequeñas, y cada CU de la Release 3 lo hace la persona asignada en su issue. |
+| 13–14/12/2026 | Se integran el CU38 (#249), el CU37 (#251) y el CU09 (#252), los diagramas de los 38 CU (#250) y la nueva medición del RNF-03. | Con todos los CU integrados preparamos la release de la entrega, `v1.0.0`. |
+
 ## Experiencia general del equipo
 
 ### Por fases
@@ -23,6 +41,24 @@ En esta parte no hemos sufrido muchos problemas, todo ha ido bien con las integr
 | --- | --- | --- |
 | Surgió un desfase con las versiones: teníamos dos *pull requests*, cada una con un versionado diferente, que cuando fueron aprobadas descolocaron las versiones provocando saltos en ellas. | Se modificó la versión "al vuelo" directamente en cada rama problemática, pero tardamos demasiado en llegar a un consenso para la modificación de las versiones. Todo esto está reflejado en [DECISIONS.md](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/DECISIONS.md) **D-24**. | Vamos a tener una visión más clara del versionado e intentaremos que haya un consenso previo para poder solventar estos problemas sin tener que debatir nada. |
 | Otro problema estaba relacionado con los conflictos que lanza una *pull request*, ya que teníamos varias abiertas. Si se hubieran mergeado en orden de llegada no habrían surgido conflictos entre ellas, pero al mergear primero las más nuevas comenzaron a salir conflictos por todos lados. | Se resolvió yendo a cada *pull request* no mergeada, bajando los cambios de `develop` a local, fusionando y resolviendo todos los conflictos. | Desde entonces intentamos que las *pull requests* se vayan mergeando a `develop` en el mismo orden en el que se van abriendo. |
+
+## Autoevaluación del grupo
+
+**Nota que creemos que vamos a sacar: 8,5.**
+
+**Por qué.** Hemos implementado los 38 casos de uso del enunciado, cada uno con su parte de servidor y de cliente web, sus pruebas JUnit y una cobertura muy por encima del 75 % que exige el build. Todo el código ha entrado por *pull request* con la CI en verde y la revisión de otro compañero, y las decisiones están documentadas y numeradas en `DECISIONS.md`. Hemos publicado tres releases antes de la entrega siguiendo Git Flow, y hay diagramas de análisis y diseño de todos los CU, casos de prueba en la wiki, actas, planificación con sus replanificaciones y medición de calidad (RNF-03). No ponemos más nota porque la primera entrega a `main` se hizo sin rama `release`, hicimos menos releases de las que debíamos, y varios CU se retrasaron mucho respecto al plan original, lo que nos obligó a replanificar dos veces (Plan v3 y Plan v4).
+
+**Traza de un requisito: RF20 (registro de la realización de la prueba).**
+
+| Paso | Dónde | Qué hay |
+|---|---|---|
+| Requisito | [Requisitos y casos de uso](Requisitos-y-Casos-de-uso) | RF20 → CU20, actor médico |
+| Planificación | [Planificación](Planificación) y [Iteraciones (PUD)](Iteraciones-(PUD)) | Iteración It12, Release 1, responsable Carla; fin real el 23/11, con su desviación registrada |
+| Issues | [#32](https://github.com/Diegoby35/ISO26-ISO2-C105/issues/32), con las sub-issues de cliente [#115](https://github.com/Diegoby35/ISO26-ISO2-C105/issues/115) y de servidor [#116](https://github.com/Diegoby35/ISO26-ISO2-C105/issues/116) | Contrato, criterios de aceptación y casillas RADIT |
+| Análisis y diseño | **D-20** en `DECISIONS.md` y [diagramas del CU20](https://github.com/Diegoby35/ISO26-ISO2-C105/blob/develop/docs/diagramas/README.md) | Reglas del registro y clases y secuencias de análisis y diseño |
+| Implementación | Rama `feature/CU20` y PR [#183](https://github.com/Diegoby35/ISO26-ISO2-C105/pull/183) (`servidor` 1.6.0) | `IRegistroRealizacionService`, `RegistroRealizacionServiceImpl`, su cliente web y su decorador de auditoría (CU35) |
+| Pruebas | `RegistroRealizacionServiceTest` y [Casos de prueba](Casos-de-prueba#cu20--registro-de-realización-de-la-prueba) | Clases de equivalencia, valores límite y errores de cada criterio; correcciones tras la revisión en el PR #186 |
+| Release | [`v0.1.0`](https://github.com/Diegoby35/ISO26-ISO2-C105/releases/tag/v0.1.0) (30/11/2026, PR #207) | El CU20 aparece en las notas de la release con su PR y su versión |
 
 ---
 ## Autoevaluación individual
@@ -87,7 +123,7 @@ Del resultado final me gusta el producto, pero lo que más me gusta es la wiki: 
 
 ---
 
-**Nota individual que creo que merezco: 9,5.** He terminado mis siete casos de uso con sus pruebas, he asumido tareas de integración del equipo como la release `v0.2.0`, el hotfix `1.13.0`, el cliente web adaptable (RNF-03) y su medición, y he revisado y ayudado a corregir mucho trabajo de mis compañeros, sobre todo en los últimos días antes de la entrega. Mis primeros casos de uso tuvieron retrasos y necesitaron correcciones, pero la mejora desde entonces ha sido muy grande y creo que se ve en el trabajo de las últimas semanas.
+**Nota individual que creo que merezco: 9.** He terminado mis siete casos de uso con sus pruebas, he asumido tareas de integración del equipo como la release `v0.2.0`, el hotfix `1.13.0`, el cliente web adaptable (RNF-03) y su medición, y he revisado y ayudado a corregir mucho trabajo de mis compañeros, sobre todo en los últimos días antes de la entrega. Mis primeros casos de uso tuvieron retrasos y necesitaron correcciones, pero la mejora desde entonces ha sido muy grande y creo que se ve en el trabajo de las últimas semanas.
 
 ---
 
@@ -113,3 +149,24 @@ En general veo el proyecto bastante bien, creo que todos nos hemos esforzado par
 
 ### Ángel — Experto en Inteligencia Artificial
 *(pendiente)*
+
+---
+## Evaluación de la asignatura
+
+**Lo que más nos ha gustado** es haber hecho un proyecto parecido a uno real: un equipo de seis personas, Git Flow con releases y hotfix, integración continua, revisión de código y documentación viva en la wiki. Hemos entendido para qué sirven el PUD, la planificación y el control de versiones porque hemos sufrido lo que pasa cuando no se siguen. También nos ha gustado poder usar la IA como herramienta de trabajo, explicando cómo la usábamos y revisando lo que generaba.
+
+**Lo que menos nos ha gustado** es la carga de trabajo de las últimas semanas, con muchas entregas de distintas asignaturas coincidiendo en las mismas fechas, y que al principio costara entender qué se esperaba exactamente en cada entrega (releases, qué va en la wiki, qué va en las actas).
+
+**Lo que cambiaríamos:** una sesión al principio dedicada solo a Git y GitHub en equipo (ramas, *pull requests*, conflictos y releases) y un ejemplo de release y de wiki bien hechas desde el primer día. Las revisiones de la profesora durante el proyecto nos han ayudado mucho; nos habría venido bien tenerlas antes.
+
+---
+## Consejos para los alumnos del año que viene
+
+1. Aprended Git y GitHub antes de escribir código: ramas, *pull requests*, conflictos y cómo se sube a `main` con una rama `release`.
+2. Haced releases pequeñas y a menudo, no una al final de cada prioridad.
+3. Configurad desde el principio los commits con la cuenta de la universidad.
+4. Reservad el número de versión y de decisión antes de abrir cada PR, y fusionad en el orden en que se abren.
+5. Documentad cada decisión en `DECISIONS.md` en el mismo PR que la aplica, y mantened la wiki al día a la vez que el código.
+6. Si usáis IA, no subáis nada que no entendáis: pedidle que os explique cada cambio, revisadlo y contrastadlo con el enunciado y la teoría.
+7. Revisad las PR de los compañeros en serio, probándolas en local con `mvn clean verify`.
+8. Cuando la planificación no se cumpla, replanificad pronto y dejad registrado por qué, sin borrar el plan anterior.
