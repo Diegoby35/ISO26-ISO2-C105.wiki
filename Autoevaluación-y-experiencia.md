@@ -42,7 +42,24 @@ Guía para cada apartado:
 *(pendiente)*
 
 ### Óscar — Experto en Git
-*(pendiente)*
+Mi rol en el equipo ha sido doble: Experto en Git y Secretario. Como experto en Git me encargué del diseño de ramas y de las releases: abrí `release/0.1.0`, `release/0.2.0` y `release/0.3.0` (#207, #225, #247) y la vuelta a `develop` (#248), y dejé escritos el criterio de ramas y versiones (D-29, D-30), la plantilla de *pull request* y el check que impide llegar a `main` desde una rama que no sea `release/*` o `hotfix/*` (#206).
+Casos de uso: CU10 (#229), CU11 (#168 y refactor #173), CU12 (#200), CU13 (#214), CU14 (#182) y CU22 (#240), cada uno con su parte de servidor y de cliente web.
+En la estructura del proyecto monté el pom padre con los módulos `servidor` y `cliente` (#162), el workflow de CI de Maven (#165), los módulos `cliente-web` y `cliente-movil` (#154, #169) y JaCoCo con cobertura mínima del 75 % (#173). Definí también la estrategia del cliente web y su esqueleto común (#178, #179, D-17). En documentación, hice los diagramas de análisis y diseño de los 38 CU con Visual Paradigm (#239, #246, #250), la página de calidad ISO 25010 y el borrador de iteraciones (PUD).
+Además he ayudado a los compañeros cuando tenían dudas sobre cómo subir a `main`. En la primera entrega cometimos dos fallos: subimos de `develop` a `main` sin pasar por una rama `release`, y subimos a `main` muy pocas veces, solo al terminar los casos de uso de cada prioridad, cuando lo correcto era subir cada vez que se añadía una funcionalidad nueva. Me encargué de que el equipo entendiera esos errores y, a partir de ahí, se subió a `main` mucho más a menudo y siempre desde una rama `release`.
+
+---
+
+Gracias a esta responsabilidad sobre el diseño de ramas he entendido con claridad qué es y para qué sirve cada tipo de rama (`feature`, `develop`, `release`, `hotfix`, `main`) y cuándo hay que pasar de unas a otras. También he aprendido a organizar un proyecto Maven multimódulo, a mantener una cobertura mínima de pruebas unitarias y a trabajar con contratos explícitos entre servidor y cliente.
+
+---
+
+La IA ha sido fundamental en la generación de código, con las personas supervisándolo, y también ha ayudado bastante en los diagramas y la documentación. Eso nos ha permitido centrarnos en seguir la planificación y en comprobar que el código y la documentación generados eran de calidad.
+Los problemas que tuvimos son los ya descritos arriba: las dos subidas erróneas a `main` en la primera entrega, que se corrigieron a tiempo, y los de versionado y conflictos entre *pull requests*.
+
+---
+
+Como ingeniero, he entendido bien los pasos que debe seguir un equipo para llevar a cabo un proyecto. Sobre todo he aprendido que no se trata solo de generar código, sino de construir a su alrededor un sistema útil y funcional, y de coordinarse con un equipo grande.
+Del resultado final me gusta el producto, pero lo que más me gusta es la wiki: cogimos ideas y referencias de los trabajos anteriores mejor valorados y quisimos añadir fotos y referencias y mantener una documentación cuidada. En general, estoy muy satisfecho con el trabajo del equipo.
 
 ### Carla — Experta en Maven
 *(pendiente)*
