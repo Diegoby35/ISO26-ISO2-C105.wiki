@@ -15,7 +15,8 @@ Asentamos la línea base de la arquitectura separando `servidor` y `cliente-web`
 - **Construcción:**
 Hemos ido sufriendo retrasos con respecto a la planificación porque al inicio no teníamos bien decididos los detalles del sistema, también aparecían errores o cosas que estaban incompletas en el código lo que aparte de obligarte a modificar las líneas de código te obligaba a crear nuevos test que cubrieran la parte nueva del sistema. También había por ejemplo restricciones que no se contemplaban en la implementación y que permitían acciones ilegales dentro de la aplicación, eso también había que irlo arreglando y testeando de nuevo.
 
-- **Transición:** *(integración final, pruebas, entrega)*
+- **Transición:** 
+En esta parte no hemos sufrido muchos problemas, todo ha ido bien con las integraciones a main execepto en la primera release donde por desconocimiento subimos directamente de develop a main sin pasar por una rama release pero fué solucionado a tiempo y a partir de ahí se hizo correctamente siempre 
 
 ### Problemas del equipo y cómo los resolvimos
 | Problema | Cómo lo resolvimos | Qué haríamos distinto |
