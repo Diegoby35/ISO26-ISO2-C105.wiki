@@ -216,7 +216,7 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 
 | Iteración | CU | Fin previsto | Fin real | Desviación | Motivo |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| It1 | CU33 | 03/11 | 17/11 | +14 d | C1 y C3: empezó el 14/11, en cuanto hubo estructura Maven, y se integró el 17/11 con la parte del cliente. *(pendiente de confirmar por su responsable)* |
+| It1 | CU33 | 03/11 | 17/11 | +14 d | C1 y C3: empezó el 14/11, en cuanto hubo estructura Maven, y se integró el 17/11 con la parte del cliente. *Confirmado por Ángel el 14/12.* |
 | It2 | CU32 | 04/11 | 23/11 | +19 d | C4: reutiliza el control de acceso del administrador del CU35 (`IControlAccesoAdministrador`, D-25), integrado el 23/11, y aplica el horario de citación al CU25 (16/11). |
 | It3 | CU35 | 05/11 | 23/11 | +18 d | C4: la auditoría decora los servicios de los demás CU, así que se hizo cuando estos estaban integrados. *Confirmado por Pablo Santillana el 12/12.* |
 | It4 | CU23 | 06/11 | 25/11 | +19 d | C4: el primer PR (#180) se cerró por conflictos con `develop` y hubo que rehacerlo (#191 y #192), con la ficha del paciente auditable. |
@@ -224,7 +224,7 @@ Las fechas previstas son las de la [Planificación](Planificación) original, qu
 | It6 | CU27 | 10/11 | 24/11 | +14 d | La agenda diaria es un modelo propio, distinto de las agendas del CU16 y del CU17, según la D-24. Hubo que plantear un nuevo sistema de agendas, además después de ser terminado esta agenda no estaba  correctamente vinculada al resto del sistema y hubo que realizar modificaciones en ese aspecto asi como rehacer los test con nuevos casos y valores de prueba |
 | It7 | CU11 | 11/11 | 16/11 | +5 d | C1: empezó el 14/11, al tener la estructura Maven. Además, el responsable no pudo avanzar antes por el límite de uso de la herramienta de IA (tokens). *Confirmado por Óscar el 30/11.* |
 | It8 | CU14 | 11/11 | 21/11 | +10 d | C4: gestiona las solicitudes que crea el CU11, integrado el 16/11. Además, el responsable no pudo dedicarle tiempo antes por la preparación de un examen parcial de otra asignatura. *Confirmado por Óscar el 30/11.* |
-| It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). *(pendiente de confirmar por su responsable)* |
+| It9 | CU15 | 12/11 | 25/11 | +13 d | C4: hubo que adaptarlo al modelo común de solicitudes (D-10), con una corrección posterior (#198). *Confirmado por Ángel el 14/12.* |
 | It10 | CU16 | 12/11 | 17/11 | +5 d | C1 y C3. *Confirmado por Pablo Santillana el 12/12.* |
 | It11 | CU17 | 13/11 | 18/11 | +5 d | C1, C3 y C4: empezó el 17/11, el día en que se cerró la estrategia del cliente web (D-17) y se integró el CU16 (#174), cuyas agendas consulta el CU17. *Confirmado por Carla el 30/11.* |
 | It12 | CU20 | 13/11 | 23/11 | +10 d | C4: dependía de los cambios acordados en el CU25 y en el modelo común `Cita`. Además, CU17, CU20 y CU18 los hizo la misma responsable, uno detrás de otro: el CU20 empezó el 21/11, después de terminar el CU17. *Confirmado por Carla el 30/11.* |
