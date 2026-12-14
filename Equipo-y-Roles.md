@@ -1,30 +1,4 @@
-<p>Esta página recoge quién forma parte del equipo, qué rol desempeña cada persona y cómo nos organizamos para trabajar en el proyecto.</p>
-<hr>
-## 👨‍💻 Miembros del Proyecto
-
-
-| 👤 Miembro | 🎯 Rol | Correo Electrónico |
-| :--- | :--- | :--- |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="diego png" src="https://github.com/user-attachments/assets/4bbf5bef-c9d6-4e7c-9d42-122ba8baeced"/> **Diego Pérez** | Coordinador | Diego.Perez22@alu.uclm.es |
-| <img width="200" height="200" style="border-radius: 80; object-fit: cover;" alt="Fotografía " src="https://github.com/user-attachments/assets/5f4b8d58-0fcd-4610-bf20-84e8ace013db" /> **Pablo Santillana** | Secretario | Pablo.Santillana@alu.uclm.es |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="oscar png" src="https://github.com/user-attachments/assets/d0fab1fe-f0b1-42e5-b868-7195070d6d39" /> **Oscar** | Experto en Git | Oscar.Puebla1@alu.uclm.es |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="carla png" src="https://github.com/user-attachments/assets/9b56cfe2-621b-48cd-89fd-13f6cf8a1d0b" /> **Carla** | Experto en Maven | Carla.Rodriguez8@alu.uclm.es |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="menchen png" src="https://github.com/user-attachments/assets/ce99360f-e3af-4304-824c-3fc1cac4d938" /> **Pablo Menchén** | Experto en Programación | Pablo.Menchen1@alu.uclm.es |
-| <img width="200" height="200" style="border-radius: 50%; object-fit: cover;" alt="angel png" src="https://github.com/user-attachments/assets/7c235f7b-23b6-4978-9625-9e408f244634" /> **Ángel** | Experto en Inteligencia Artificial | Angel.Sanchez31@alu.uclm.es |
----
-
-<hr>
-<h2>💬 Comunicación</h2>
-<ul>
-<li><strong>Canal principal:</strong> grupo del equipo para el día a día.</li>
-<li><strong>GitHub Issues:</strong> para tareas, errores y propuestas.</li>
-<li><strong>Reuniones:</strong> semanales, con acta redactada por el Secretario y publicada en la Wiki.</li>
-</ul>
-<blockquote>
-<p>💡 Si tienes cualquier duda sobre tu tarea, coméntala en el <em>issue</em> correspondiente o consúltala con el Coordinador.</p>
-</blockquote></body></html><!--EndFragment-->
-</body>
-</html># 👥 Equipo y Roles
+# 👥 Equipo y Roles
 
 Esta página recoge quién forma parte del equipo, qué rol desempeña cada persona y cómo nos organizamos para trabajar en el proyecto.
 
@@ -32,8 +6,16 @@ Esta página recoge quién forma parte del equipo, qué rol desempeña cada pers
 
 ## 🧑‍💻 Miembros del equipo
 
-| | Miembro | Rol | GitHub |
-|:-:|---|:-:|---|
+| | Miembro | Rol | GitHub | Correo |
+|:-:|---|:-:|---|---|
+| <img src="https://github.com/Diegoby35.png" width="45"> | **Diego Pérez Camacho** | 🧭 Coordinador | [@Diegoby35](https://github.com/Diegoby35) | Diego.Perez22@alu.uclm.es |
+| <img src="https://github.com/pablosky40.png" width="45"> | **Pablo Santillana Fernández** | 📝 Secretario | [@pablosky40](https://github.com/pablosky40) | Pablo.Santillana@alu.uclm.es |
+| <img src="https://github.com/oscarpl06.png" width="45"> | **Óscar Puebla López** | 🌿 Experto en Git | [@oscarpl06](https://github.com/oscarpl06) | Oscar.Puebla1@alu.uclm.es |
+| <img src="https://github.com/carlarr19.png" width="45"> | **Carla Rodríguez Romero** | 📦 Experta en Maven | [@carlarr19](https://github.com/carlarr19) | Carla.Rodriguez8@alu.uclm.es |
+| <img src="https://github.com/pabloMenchen06.png" width="45"> | **Pablo Menchén Sánchez** | 💻 Experto en Programación | [@pabloMenchen06](https://github.com/pabloMenchen06) | Pablo.Menchen1@alu.uclm.es |
+| <img src="https://github.com/Angel35-2006.png" width="45"> | **Ángel Sánchez-Mateos Camacho** | 🤖 Experto en Inteligencia Artificial | [@Angel35-2006](https://github.com/Angel35-2006) | Angel.Sanchez31@alu.uclm.es |
+
+---|:-:|---|
 | <img src="https://github.com/Diegoby35.png" width="45"> | **Diego Pérez Camacho** | 🧭 Coordinador | [[@Diegoby35](https://github.com/Diegoby35)](https://github.com/Diegoby35) |
 | <img src="https://github.com/oscarpl06.png" width="45"> | **Óscar Puebla López** | 📝 Secretario | [[@oscarpl06](https://github.com/oscarpl06)](https://github.com/oscarpl06) |
 | <img src="https://github.com/pablosky40.png" width="45"> | **Pablo Santillana Fernández** | 🤝 Colaborador | [[@pablosky40](https://github.com/pablosky40)](https://github.com/pablosky40) |
@@ -60,8 +42,29 @@ Responsable de la documentación y la comunicación interna.
 - Registra las decisiones importantes y los cambios de planificación.
 - Convoca las reuniones y recuerda las fechas de entrega.
 
-### 🤝 Colaborador/a
-Responsable del desarrollo de las tareas asignadas.
+### 🌿 Experto en Git
+Responsable del control de versiones.
+- Diseña el flujo de ramas (Git Flow) y el criterio de versiones.
+- Prepara las ramas `release/x.y.z`, las etiquetas y la vuelta de cada release a `develop`.
+- Ayuda al resto del equipo con las dudas de Git.
+
+### 📦 Experto en Maven
+Responsable de la construcción del proyecto.
+- Mantiene el pom padre y los módulos `servidor` y `cliente`.
+- Configura la cobertura mínima con JaCoCo y la integración continua.
+
+### 💻 Experto en Programación
+Responsable de la calidad del código.
+- Cuida la estructura del código y las convenciones de programación.
+- Ayuda a resolver los problemas de implementación del equipo.
+
+### 🤖 Experto en Inteligencia Artificial
+Responsable del uso de la IA en el proyecto.
+- Mantiene las guías y el contexto que sigue el agente de IA.
+- Ayuda a revisar y corregir el código y la documentación que genera.
+
+### 🤝 Todos los miembros (colaboradores)
+Además de su rol, cada miembro desarrolla los CU que se le asignan.
 - Implementa las funcionalidades asignadas en su *issue* correspondiente.
 - Sigue las convenciones de código y de commits acordadas.
 - Documenta su trabajo y abre *Pull Requests* para su revisión.
