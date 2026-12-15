@@ -63,14 +63,6 @@ En esta parte no hemos sufrido muchos problemas, todo ha ido bien con las integr
 ---
 ## Autoevaluación individual
 
-Guía para cada apartado:
-1. **Qué he hecho:** CU, issues y PR propios, rol en el equipo.
-2. **Qué he aprendido:** PUD, Git Flow, Maven, pruebas, diseño de contratos…
-3. **Uso de la IA:** en qué me ha ayudado, qué he tenido que corregir o rechazar y cómo lo he revisado.
-4. **Problemas y cómo los resolví.**
-5. **Autocrítica:** qué haría mejor, y si creo que he mejorado como ingeniero software.
-6. **Valoración del proyecto** (cómo lo veo en general).
-
 ### Diego Pérez — Coordinador
 
 **Qué he hecho.** Como coordinador he llevado el seguimiento del proyecto y de la wiki, y he sido el responsable de siete casos de uso, cada uno con su parte de servidor y de cliente web: CU32 (#188), CU23 (#192; el primer PR, #180, se cerró sin integrar y hubo que rehacerlo), CU24 (#220 con el cambio del modelo compartido de pacientes y #221 con el caso de uso), CU01 (#224), CU02 (#232), CU03 (#235) y CU09 (#252), que pasó de Ángel a mí en el acta nº 07. Después de la revisión de la profesora del 30/11 me encargué de las correcciones de coordinación: la vuelta de la `v0.1.0` a `develop`, el registro de desviaciones y el acta nº 06, el Plan v3 (D-31) y la correspondencia de las cuentas de los commits con el `.mailmap` (D-33) (#209, #210 y #213). También he mantenido coherentes la wiki y las issues de mis casos de uso (Iteraciones, Decisiones, Casos de prueba y tablero).
